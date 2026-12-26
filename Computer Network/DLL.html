@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GATE Computer Networks study notes: switching and functions of the Data Link Layer.">
+<title>Computer Networks &mdash; Data Link Layer</title>
+<style>
+    :root { --ink: #111; --muted: #555; --line: #d9dce1; --paper: #fff; --page: #f1f2f4; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.68; }
+    a { color: inherit; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: #fff; background: #111; }
+    .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
+    .topbar-meta { display: flex; align-items: center; gap: 12px; }
+    .author-credit { color: #bbb; font-size: 12px; }
+    .author-credit strong { color: #fff; }
+    .course-tag { padding: 3px 9px; border: 1px solid #666; border-radius: 999px; color: #ddd; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; width: min(1280px, calc(100% - 40px)); margin: 24px auto; }
+    .sidebar { position: sticky; top: 74px; align-self: start; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px 14px 12px 0; border-right: 1px solid var(--line); }
+    .sidebar-title { margin: 0 0 10px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .sidebar a { display: block; padding: 8px 10px; border-left: 3px solid transparent; font-size: 13.5px; font-weight: 650; text-decoration: none; }
+    .sidebar a.sub-link { padding-left: 25px; color: var(--muted); font-size: 12.5px; }
+    .sidebar a.nested-link { padding-left: 40px; font-size: 12px; }
+    .sidebar a:hover, .sidebar a:focus-visible { background: var(--paper); border-left-color: var(--ink); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    main { min-width: 0; padding: clamp(24px, 4vw, 46px); background: var(--paper); border-radius: 3px; box-shadow: 0 3px 14px rgb(0 0 0 / 4%); }
+    .page-heading { margin-top: 24px; }
+    .eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -1.4px; }
+    .rule { margin-top: 28px; padding-top: 25px; border-top: 2px solid var(--ink); scroll-margin-top: 82px; }
+    .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .section-number { color: var(--muted); font: 700 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    h2 { margin: 0; font-size: 22px; letter-spacing: -0.4px; }
+    h3 { margin: 0 0 12px; font-size: 18px; }
+    h4 { margin: 20px 0 10px; font-size: 16px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0; padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    .subtopic { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 82px; }
+    .subtopic > h4 { margin-top: 0; font-size: 17px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    .truth-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .truth-table th, .truth-table td { padding: 7px 12px; border: 1px solid var(--line); vertical-align: top; }
+    .truth-table th { background: var(--page); }
+    .truth-table td:first-child { font-weight: 650; }
+    .worked-result { margin-top: 16px; padding: 12px 14px; background: #f8fafd; }
+    .key-concept { margin: 18px 0; padding: 14px 16px; border-left: 3px solid #395575; background: #edf3fa; }
+    .key-concept p:last-child { margin-bottom: 0; }
+    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: #edf3fa; scroll-margin-top: 82px; }
+    .practice-question h4, .practice-question h5 { margin: 0 0 12px; font-size: 16px; }
+    .question-options { margin: 12px 0; padding-left: 24px; }
+    .practice-question details { margin-top: 14px; }
+    .practice-question summary { width: fit-content; cursor: pointer; font-size: 13px; font-weight: 650; }
+    .practice-question details p { margin: 8px 0 0; }
+    @media (max-width: 760px) {
+      .topbar { padding: 10px 16px; }
+      .author-credit { display: none; }
+      .layout { grid-template-columns: 1fr; width: calc(100% - 24px); gap: 16px; margin: 12px auto; }
+      .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
+      main { padding: 24px 18px; }
+    }
+    @media print {
+      .topbar, .sidebar { display: none; }
+      .layout { display: block; width: 100%; margin: 0; }
+      main { padding: 0; box-shadow: none; }
+      body { background: white; }
+      .table-wrap { overflow: visible; }
+      .practice-question { break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Computer Networks</div>
+  <div class="topbar-meta">
+    <span class="author-credit">By <strong>ProFonCoDe</strong></span>
+    <span class="course-tag">GATE &middot; CN</span>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Table of contents">
+    <p class="sidebar-title">Topic Index</p>
+    <nav aria-label="Sections">
+      <a href="#switching">1. Switching</a>
+      <a class="sub-link" href="#circuit-switching">1.1 Circuit Switching</a>
+      <a class="sub-link" href="#packet-switching">1.2 Packet Switching</a>
+      <a class="sub-link nested-link" href="#virtual-circuit-switching">1.2.1 Virtual Circuit Switching</a>
+      <a class="sub-link" href="#switching-questions">Practice Questions (6)</a>
+      <a href="#dll">2. DLL &mdash; Data Link Layer</a>
+      <a class="sub-link" href="#dll-functions">2.1 Functions of DLL</a>
+      <a class="sub-link" href="#framing">2.2 Framing</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="page-heading">
+      <p class="eyebrow">GATE Study Notes</p>
+      <h1>Data Link Layer</h1>
+    </header>
+    <section class="rule" id="switching" aria-labelledby="switching-heading">
+      <div class="section-heading"><span class="section-number">01</span><h2 id="switching-heading">Switching</h2></div>
+      <p><strong>Switching</strong> forwards data from a source to a destination through intermediate network devices.</p>
+
+      <section class="subtopic" id="circuit-switching" aria-labelledby="circuit-heading">
+        <h3 id="circuit-heading">1.1 Circuit Switching</h3>
+        <ul>
+          <li><strong>Setup required:</strong> reserve bandwidth along the entire path before sending data.</li>
+          <li><strong>Guaranteed bandwidth:</strong> allocated capacity stays reserved for the session, even when idle.</li>
+          <li><strong>Blocking:</strong> reject a new call if no path has sufficient free capacity.</li>
+          <li><strong>Drawback:</strong> idle reserved capacity is wasted; other users cannot automatically use it.</li>
+          <li><strong>Example:</strong> traditional telephone network.</li>
+        </ul>
+        <div class="worked-result"><strong>Capacity example:</strong> 10 Mbps &divide; 2 Mbps per call = <strong>5 simultaneous calls</strong>. A sixth call cannot use this fully reserved link.</div>
+      </section>
+
+      <section class="subtopic" id="packet-switching" aria-labelledby="packet-heading">
+        <h3 id="packet-heading">1.2 Packet Switching</h3>
+        <ul>
+          <li><strong>Shared links:</strong> split data into packets; senders take turns using link capacity.</li>
+          <li><strong>Efficient for bursty traffic:</strong> others can use the link when a sender is idle.</li>
+          <li><strong>Header + payload:</strong> the header carries forwarding information; the payload is the actual data.</li>
+          <li><strong>No general guarantee</strong> of bandwidth, zero delay or zero packet loss.</li>
+          <li><strong>Example:</strong> Internet. Network-layer packets are encapsulated into data-link-layer frames.</li>
+        </ul>
+
+        <h4>When a Packet Arrives</h4>
+        <div class="table-wrap">
+          <table class="truth-table">
+            <thead><tr><th scope="col">Outgoing link / buffer</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><td>Link available</td><td>Transmit.</td></tr>
+              <tr><td>Link busy, buffer has space</td><td>Queue the packet.</td></tr>
+              <tr><td>Link busy, buffer full</td><td>Arriving packet may be dropped.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Types of Packet Switching</h4>
+        <div class="table-wrap">
+          <table class="truth-table">
+            <thead><tr><th scope="col">Feature</th><th scope="col">Datagram</th><th scope="col">Virtual Circuit (VC)</th></tr></thead>
+            <tbody>
+              <tr><td>Setup</td><td>Not required.</td><td>Logical path setup required.</td></tr>
+              <tr><td>Forwarding</td><td>Destination address; each router chooses the next hop independently.</td><td>Short VC identifier / label.</td></tr>
+              <tr><td>Route</td><td>Packets may take different routes.</td><td>Packets normally follow the established route.</td></tr>
+              <tr><td>Bandwidth</td><td>Shared.</td><td>Dedicated bandwidth is not necessarily reserved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key-concept"><p><strong>Remember:</strong> Circuit switching reserves resources; packet switching shares resources. A <strong>virtual circuit is packet switching</strong>, even though it requires setup.</p></div>
+
+        <section class="subtopic" id="virtual-circuit-switching" aria-labelledby="vc-heading">
+          <h4 id="vc-heading">1.2.1 Virtual Circuit Switching</h4>
+          <ul>
+            <li><strong>Incoming port:</strong> physical interface through which a packet enters the switch.</li>
+            <li><strong>Outgoing port:</strong> physical interface through which the packet leaves.</li>
+            <li><strong>VCI (Virtual Circuit Identifier):</strong> packet label identifying the virtual circuit on a link.</li>
+            <li><strong>Forwarding:</strong> look up the incoming port + VCI, select the outgoing port and replace the VCI with the outgoing VCI.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table class="truth-table">
+              <caption>Virtual-circuit forwarding table</caption>
+              <thead><tr><th scope="col">Incoming port</th><th scope="col">Incoming VCI</th><th scope="col">Outgoing port</th><th scope="col">Outgoing VCI</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>14</td><td>3</td><td>22</td></tr>
+                <tr><td>1</td><td>77</td><td>2</td><td>41</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>(1, 14) &rarr; (3, 22):</strong> enter port 1 with VCI 14; leave port 3 with VCI 22.<br><strong>(1, 77) &rarr; (2, 41):</strong> enter port 1 with VCI 77; leave port 2 with VCI 41.</p>
+          <div class="key-concept"><p><strong>GATE tip:</strong> Lookup key = <strong>(incoming port, incoming VCI)</strong>. Use the pair; either value alone is insufficient.</p></div>
+
+          <article class="practice-question" id="vc-quick-check" aria-labelledby="vc-quick-check-heading">
+            <h5 id="vc-quick-check-heading">Quick Check. A packet enters through Port 1 with VCI 77. Which port will it leave through, and what will its new VCI be?</h5>
+            <ol class="question-options" type="A">
+              <li>Port 3, VCI 22</li>
+              <li>Port 2, VCI 41</li>
+              <li>Port 1, VCI 77</li>
+            </ol>
+            <details><summary>Show answer</summary><p><strong>B. Port 2, VCI 41</strong></p></details>
+          </article>
+        </section>
+      </section>
+
+      <section class="subtopic" id="switching-questions" aria-labelledby="questions-heading">
+        <h3 id="questions-heading">Practice Questions</h3>
+        <article class="practice-question" id="switching-q1" aria-labelledby="switching-q1-heading">
+          <h4 id="switching-q1-heading">Q1. A circuit-switched link has a capacity of 12 Mbps. Each call requires a reserved bandwidth of 3 Mbps. How many simultaneous calls can it support?</h4>
+          <ol class="question-options" type="A">
+            <li>3</li>
+            <li>4</li>
+            <li>6</li>
+            <li>12</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>B. 4</strong></p></details>
+        </article>
+        <article class="practice-question" id="switching-q2" aria-labelledby="switching-q2-heading">
+          <h4 id="switching-q2-heading">Q2. In circuit switching, a user has 2 Mbps reserved but sends no data for 10 seconds. What happens to that reserved bandwidth?</h4>
+          <ol class="question-options" type="A">
+            <li>It is automatically given to another user</li>
+            <li>It remains reserved for that user</li>
+            <li>The connection immediately terminates</li>
+            <li>It becomes packet-switched bandwidth</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>B. It remains reserved for that user</strong></p></details>
+        </article>
+        <article class="practice-question" id="switching-q3" aria-labelledby="switching-q3-heading">
+          <h4 id="switching-q3-heading">Q3. In packet switching, an outgoing link is busy, but the router has free buffer space. What normally happens to an arriving packet?</h4>
+          <ol class="question-options" type="A">
+            <li>The packet is immediately discarded</li>
+            <li>The whole connection is rejected</li>
+            <li>The packet is queued</li>
+            <li>The link bandwidth is permanently reserved</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>C. The packet is queued</strong></p></details>
+        </article>
+        <article class="practice-question" id="switching-q4" aria-labelledby="switching-q4-heading">
+          <h4 id="switching-q4-heading">Q4. A packet arrives at a router whose required outgoing link is busy and whose relevant packet buffer is full. What may happen?</h4>
+          <ol class="question-options" type="A">
+            <li>The packet is dropped</li>
+            <li>A dedicated circuit is established automatically</li>
+            <li>The router guarantees immediate delivery</li>
+            <li>The packet is transmitted without using the link</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>A. The packet is dropped</strong></p></details>
+        </article>
+        <article class="practice-question" id="switching-q5" aria-labelledby="switching-q5-heading">
+          <h4 id="switching-q5-heading">Q5. Which statement about datagram packet switching is correct?</h4>
+          <ol class="question-options" type="A">
+            <li>All packets must follow the same predetermined route</li>
+            <li>A dedicated physical path must be reserved</li>
+            <li>Each packet is forwarded using destination information</li>
+            <li>Packets cannot travel through intermediate routers</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>C. Each packet is forwarded using destination information</strong></p></details>
+        </article>
+        <article class="practice-question" id="switching-q6" aria-labelledby="switching-q6-heading">
+          <h4 id="switching-q6-heading">Q6. Which statement about virtual-circuit packet switching is correct?</h4>
+          <ol class="question-options" type="A">
+            <li>It requires no logical path setup</li>
+            <li>It uses a setup phase, but dedicated bandwidth is not always reserved</li>
+            <li>It cannot forward packets using labels</li>
+            <li>It requires a separate physical wire for every sender</li>
+          </ol>
+          <details><summary>Show answer</summary><p><strong>B. It uses a setup phase, but dedicated bandwidth is not always reserved</strong></p></details>
+        </article>
+      </section>
+    </section>
+    <section class="rule" id="dll" aria-labelledby="dll-heading">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="dll-heading">DLL &mdash; Data Link Layer</h2></div>
+      <p><strong>DLL</strong> handles node-to-node delivery of <strong>frames</strong> over a link.</p>
+
+      <section class="subtopic" id="dll-functions" aria-labelledby="dll-functions-heading">
+        <h3 id="dll-functions-heading">2.1 Functions of DLL</h3>
+        <div class="table-wrap">
+          <table class="truth-table">
+            <thead><tr><th scope="col">Function</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Framing</td><td>Encapsulate network-layer packets into frames and mark frame boundaries.</td></tr>
+              <tr><td>Error Control (Detection)</td><td>Detect corrupted frames using error-detection bits.</td></tr>
+              <tr><td>Flow Control</td><td>Prevent a fast sender from overwhelming a slow receiver.</td></tr>
+              <tr><td>Medium Access Control (MAC)</td><td>Decide which device can transmit on a shared medium.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key-concept"><p><strong>ARQ (Automatic Repeat reQuest):</strong> uses acknowledgements, timeouts and retransmissions to recover from lost or damaged frames. ARQ protocols can also provide flow control.</p></div>
+      </section>
+
+      <section class="subtopic" id="framing" aria-labelledby="framing-heading">
+        <h3 id="framing-heading">2.2 Framing</h3>
+        <p><strong>Framing</strong> marks the start and end of each frame so the receiver can separate frames in a data stream.</p>
+        <div class="table-wrap">
+          <table class="truth-table">
+            <caption>Three ways to identify frame boundaries</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">How it works</th><th scope="col">Key point / drawback</th></tr></thead>
+            <tbody>
+              <tr><td>1. Time Gaps (Time Lapse)</td><td>Leave a time gap between consecutive frames.</td><td><strong>Unreliable boundaries:</strong> the network may shrink or remove gaps during transmission.</td></tr>
+              <tr><td>2. Fixed Length</td><td>All frames have a known, equal size; the receiver counts bytes from a known starting boundary.</td><td><strong>Short data:</strong> padding wastes space.<br><strong>Long data:</strong> must be split across multiple frames.</td></tr>
+              <tr><td>3. Variable Length</td><td>Frame sizes vary; special delimiters can mark boundaries.</td><td><strong>Byte stuffing</strong> or <strong>bit stuffing</strong> prevents data from being mistaken for a delimiter.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="worked-result"><strong>Fixed-length example:</strong> With a 100-byte payload capacity per frame, 150 bytes of data needs two frames: <strong>100 bytes data</strong> + <strong>(50 bytes data + 50 bytes padding)</strong>.</div>
+      </section>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+struct B{char author[50];};int main(void){struct B b;b.author="author";}

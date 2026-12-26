@@ -1,0 +1,1357 @@
+{
+  "pages": 53,
+  "original_topics": 34,
+  "sections": 39,
+  "questions": 159,
+  "pointer_cells": 36,
+  "question_starts": {
+    "1": [],
+    "2": [
+      "q001",
+      "q002",
+      "q003"
+    ],
+    "3": [
+      "q004",
+      "q005",
+      "q006",
+      "q007"
+    ],
+    "4": [
+      "q008",
+      "q009"
+    ],
+    "5": [
+      "q010",
+      "q011",
+      "q012"
+    ],
+    "6": [
+      "q017",
+      "q018",
+      "q019",
+      "q020"
+    ],
+    "7": [
+      "q013",
+      "q014",
+      "q015",
+      "q016"
+    ],
+    "8": [
+      "q021",
+      "q022",
+      "q023",
+      "q024"
+    ],
+    "9": [
+      "q026"
+    ],
+    "10": [
+      "q028",
+      "q027",
+      "q029",
+      "q025"
+    ],
+    "11": [
+      "q030",
+      "q031"
+    ],
+    "12": [
+      "q039"
+    ],
+    "13": [
+      "q040",
+      "q041",
+      "q042",
+      "q043",
+      "q044"
+    ],
+    "14": [
+      "q045",
+      "q046",
+      "q047",
+      "q048",
+      "q049",
+      "q032"
+    ],
+    "15": [
+      "q033",
+      "q034",
+      "q050",
+      "q051"
+    ],
+    "16": [
+      "q035",
+      "q036",
+      "q037",
+      "q038",
+      "q052"
+    ],
+    "17": [
+      "q053"
+    ],
+    "18": [
+      "q054"
+    ],
+    "19": [],
+    "20": [],
+    "21": [
+      "q055",
+      "q056",
+      "q057",
+      "q058"
+    ],
+    "22": [
+      "q059",
+      "q060",
+      "q061"
+    ],
+    "23": [
+      "q062",
+      "q063",
+      "q064"
+    ],
+    "24": [
+      "q065",
+      "q066",
+      "q067",
+      "q068",
+      "q070"
+    ],
+    "25": [
+      "q069",
+      "q071"
+    ],
+    "26": [
+      "q072",
+      "q073",
+      "q074"
+    ],
+    "27": [
+      "q075",
+      "q076"
+    ],
+    "28": [
+      "q077"
+    ],
+    "29": [
+      "q078",
+      "q079",
+      "q080"
+    ],
+    "30": [
+      "q081",
+      "q082",
+      "q083"
+    ],
+    "31": [
+      "q085"
+    ],
+    "32": [
+      "q086",
+      "q087",
+      "q088",
+      "q089"
+    ],
+    "33": [
+      "q090",
+      "q091",
+      "q092"
+    ],
+    "34": [
+      "q094",
+      "q095",
+      "q096",
+      "q097"
+    ],
+    "35": [
+      "q098"
+    ],
+    "36": [
+      "q099",
+      "q093",
+      "q100"
+    ],
+    "37": [
+      "q101",
+      "q102",
+      "q103",
+      "q104",
+      "q106",
+      "q107"
+    ],
+    "38": [
+      "q108",
+      "q109",
+      "q110",
+      "q111"
+    ],
+    "39": [
+      "q112",
+      "q113",
+      "q084",
+      "q114",
+      "q115"
+    ],
+    "40": [
+      "q116"
+    ],
+    "41": [
+      "q118",
+      "q119"
+    ],
+    "42": [
+      "q120",
+      "q121",
+      "q105",
+      "q122"
+    ],
+    "43": [
+      "q123",
+      "q117",
+      "q124"
+    ],
+    "44": [
+      "q125",
+      "q126",
+      "q127",
+      "q128",
+      "q129",
+      "q130",
+      "q131",
+      "q132",
+      "q133"
+    ],
+    "45": [
+      "q134",
+      "q135"
+    ],
+    "46": [
+      "q136",
+      "q159",
+      "q137",
+      "q138",
+      "q139"
+    ],
+    "47": [
+      "q140",
+      "q141",
+      "q142",
+      "q143",
+      "q144"
+    ],
+    "48": [
+      "q145",
+      "q146",
+      "q147"
+    ],
+    "49": [],
+    "50": [
+      "q148",
+      "q149",
+      "q150"
+    ],
+    "51": [
+      "q151",
+      "q152",
+      "q153"
+    ],
+    "52": [
+      "q154",
+      "q155",
+      "q156",
+      "q157",
+      "q158"
+    ],
+    "53": []
+  },
+  "section_ids": [
+    "foundations",
+    "integers",
+    "promotions",
+    "conversions",
+    "control",
+    "loops",
+    "operators",
+    "variable-names",
+    "declarations",
+    "sequencing",
+    "functions",
+    "memory-layout",
+    "storage",
+    "recursion",
+    "pointers",
+    "arrays",
+    "pointer-arithmetic",
+    "endian",
+    "passing-1d",
+    "strings",
+    "double-pointers",
+    "multidimensional",
+    "array-storage",
+    "array-pointers",
+    "pointer-arrays",
+    "passing-2d",
+    "complex-declarations",
+    "translation",
+    "pointer-questions",
+    "void-allocation",
+    "pointer-check",
+    "allocation",
+    "memory-errors",
+    "dangling-pointers",
+    "structures",
+    "io-macros",
+    "macros",
+    "call-by-value",
+    "pointer-solutions"
+  ],
+  "reading_order": [
+    {
+      "section": "foundations",
+      "page": 1,
+      "question_id": null
+    },
+    {
+      "section": "integers",
+      "page": 1,
+      "question_id": null
+    },
+    {
+      "section": "integers",
+      "page": 2,
+      "question_id": "q001"
+    },
+    {
+      "section": "integers",
+      "page": 2,
+      "question_id": "q002"
+    },
+    {
+      "section": "integers",
+      "page": 2,
+      "question_id": null
+    },
+    {
+      "section": "integers",
+      "page": 2,
+      "question_id": "q003"
+    },
+    {
+      "section": "integers",
+      "page": 3,
+      "question_id": "q004"
+    },
+    {
+      "section": "integers",
+      "page": 3,
+      "question_id": "q005"
+    },
+    {
+      "section": "integers",
+      "page": 3,
+      "question_id": "q006"
+    },
+    {
+      "section": "integers",
+      "page": 3,
+      "question_id": "q007"
+    },
+    {
+      "section": "integers",
+      "page": 4,
+      "question_id": null
+    },
+    {
+      "section": "promotions",
+      "page": 4,
+      "question_id": null
+    },
+    {
+      "section": "promotions",
+      "page": 4,
+      "question_id": "q008"
+    },
+    {
+      "section": "promotions",
+      "page": 4,
+      "question_id": "q009"
+    },
+    {
+      "section": "promotions",
+      "page": 5,
+      "question_id": "q010"
+    },
+    {
+      "section": "promotions",
+      "page": 5,
+      "question_id": "q011"
+    },
+    {
+      "section": "promotions",
+      "page": 5,
+      "question_id": "q012"
+    },
+    {
+      "section": "conversions",
+      "page": 5,
+      "question_id": null
+    },
+    {
+      "section": "conversions",
+      "page": 6,
+      "question_id": "q017"
+    },
+    {
+      "section": "conversions",
+      "page": 6,
+      "question_id": "q018"
+    },
+    {
+      "section": "conversions",
+      "page": 6,
+      "question_id": "q019"
+    },
+    {
+      "section": "conversions",
+      "page": 6,
+      "question_id": "q020"
+    },
+    {
+      "section": "conversions",
+      "page": 7,
+      "question_id": "q013"
+    },
+    {
+      "section": "conversions",
+      "page": 7,
+      "question_id": "q014"
+    },
+    {
+      "section": "conversions",
+      "page": 7,
+      "question_id": "q015"
+    },
+    {
+      "section": "conversions",
+      "page": 7,
+      "question_id": "q016"
+    },
+    {
+      "section": "control",
+      "page": 7,
+      "question_id": null
+    },
+    {
+      "section": "control",
+      "page": 8,
+      "question_id": "q021"
+    },
+    {
+      "section": "loops",
+      "page": 8,
+      "question_id": null
+    },
+    {
+      "section": "loops",
+      "page": 8,
+      "question_id": "q022"
+    },
+    {
+      "section": "loops",
+      "page": 8,
+      "question_id": "q023"
+    },
+    {
+      "section": "loops",
+      "page": 8,
+      "question_id": "q024"
+    },
+    {
+      "section": "operators",
+      "page": 9,
+      "question_id": null
+    },
+    {
+      "section": "operators",
+      "page": 9,
+      "question_id": "q026"
+    },
+    {
+      "section": "operators",
+      "page": 9,
+      "question_id": null
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": "q028"
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": "q027"
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": null
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": "q029"
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": null
+    },
+    {
+      "section": "operators",
+      "page": 10,
+      "question_id": "q025"
+    },
+    {
+      "section": "operators",
+      "page": 11,
+      "question_id": null
+    },
+    {
+      "section": "operators",
+      "page": 11,
+      "question_id": "q030"
+    },
+    {
+      "section": "operators",
+      "page": 11,
+      "question_id": "q031"
+    },
+    {
+      "section": "variable-names",
+      "page": 11,
+      "question_id": null
+    },
+    {
+      "section": "declarations",
+      "page": 11,
+      "question_id": null
+    },
+    {
+      "section": "sequencing",
+      "page": 12,
+      "question_id": null
+    },
+    {
+      "section": "sequencing",
+      "page": 12,
+      "question_id": "q039"
+    },
+    {
+      "section": "sequencing",
+      "page": 13,
+      "question_id": "q040"
+    },
+    {
+      "section": "sequencing",
+      "page": 13,
+      "question_id": "q041"
+    },
+    {
+      "section": "sequencing",
+      "page": 13,
+      "question_id": "q042"
+    },
+    {
+      "section": "sequencing",
+      "page": 13,
+      "question_id": "q043"
+    },
+    {
+      "section": "sequencing",
+      "page": 13,
+      "question_id": "q044"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q045"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q046"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q047"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q048"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q049"
+    },
+    {
+      "section": "sequencing",
+      "page": 14,
+      "question_id": "q032"
+    },
+    {
+      "section": "sequencing",
+      "page": 15,
+      "question_id": "q033"
+    },
+    {
+      "section": "sequencing",
+      "page": 15,
+      "question_id": "q034"
+    },
+    {
+      "section": "sequencing",
+      "page": 15,
+      "question_id": "q050"
+    },
+    {
+      "section": "sequencing",
+      "page": 15,
+      "question_id": "q051"
+    },
+    {
+      "section": "sequencing",
+      "page": 16,
+      "question_id": "q035"
+    },
+    {
+      "section": "sequencing",
+      "page": 16,
+      "question_id": "q036"
+    },
+    {
+      "section": "sequencing",
+      "page": 16,
+      "question_id": "q037"
+    },
+    {
+      "section": "sequencing",
+      "page": 16,
+      "question_id": "q038"
+    },
+    {
+      "section": "functions",
+      "page": 16,
+      "question_id": null
+    },
+    {
+      "section": "functions",
+      "page": 16,
+      "question_id": "q052"
+    },
+    {
+      "section": "functions",
+      "page": 17,
+      "question_id": null
+    },
+    {
+      "section": "functions",
+      "page": 17,
+      "question_id": "q053"
+    },
+    {
+      "section": "functions",
+      "page": 18,
+      "question_id": "q054"
+    },
+    {
+      "section": "memory-layout",
+      "page": 18,
+      "question_id": null
+    },
+    {
+      "section": "storage",
+      "page": 19,
+      "question_id": null
+    },
+    {
+      "section": "storage",
+      "page": 21,
+      "question_id": "q055"
+    },
+    {
+      "section": "storage",
+      "page": 21,
+      "question_id": "q056"
+    },
+    {
+      "section": "storage",
+      "page": 21,
+      "question_id": "q057"
+    },
+    {
+      "section": "storage",
+      "page": 21,
+      "question_id": "q058"
+    },
+    {
+      "section": "storage",
+      "page": 22,
+      "question_id": "q059"
+    },
+    {
+      "section": "storage",
+      "page": 22,
+      "question_id": "q060"
+    },
+    {
+      "section": "storage",
+      "page": 22,
+      "question_id": "q061"
+    },
+    {
+      "section": "storage",
+      "page": 23,
+      "question_id": "q062"
+    },
+    {
+      "section": "storage",
+      "page": 23,
+      "question_id": "q063"
+    },
+    {
+      "section": "storage",
+      "page": 23,
+      "question_id": "q064"
+    },
+    {
+      "section": "storage",
+      "page": 24,
+      "question_id": "q065"
+    },
+    {
+      "section": "storage",
+      "page": 24,
+      "question_id": "q066"
+    },
+    {
+      "section": "storage",
+      "page": 24,
+      "question_id": "q067"
+    },
+    {
+      "section": "storage",
+      "page": 24,
+      "question_id": "q068"
+    },
+    {
+      "section": "storage",
+      "page": 24,
+      "question_id": "q070"
+    },
+    {
+      "section": "storage",
+      "page": 25,
+      "question_id": "q069"
+    },
+    {
+      "section": "recursion",
+      "page": 25,
+      "question_id": null
+    },
+    {
+      "section": "recursion",
+      "page": 25,
+      "question_id": "q071"
+    },
+    {
+      "section": "recursion",
+      "page": 26,
+      "question_id": "q072"
+    },
+    {
+      "section": "recursion",
+      "page": 26,
+      "question_id": "q073"
+    },
+    {
+      "section": "recursion",
+      "page": 26,
+      "question_id": "q074"
+    },
+    {
+      "section": "recursion",
+      "page": 27,
+      "question_id": "q075"
+    },
+    {
+      "section": "recursion",
+      "page": 27,
+      "question_id": "q076"
+    },
+    {
+      "section": "recursion",
+      "page": 28,
+      "question_id": "q077"
+    },
+    {
+      "section": "pointers",
+      "page": 28,
+      "question_id": null
+    },
+    {
+      "section": "pointers",
+      "page": 29,
+      "question_id": "q078"
+    },
+    {
+      "section": "pointers",
+      "page": 29,
+      "question_id": "q079"
+    },
+    {
+      "section": "pointers",
+      "page": 29,
+      "question_id": "q080"
+    },
+    {
+      "section": "pointers",
+      "page": 30,
+      "question_id": "q081"
+    },
+    {
+      "section": "pointers",
+      "page": 30,
+      "question_id": "q082"
+    },
+    {
+      "section": "pointers",
+      "page": 30,
+      "question_id": "q083"
+    },
+    {
+      "section": "arrays",
+      "page": 30,
+      "question_id": null
+    },
+    {
+      "section": "arrays",
+      "page": 31,
+      "question_id": null
+    },
+    {
+      "section": "arrays",
+      "page": 31,
+      "question_id": "q085"
+    },
+    {
+      "section": "arrays",
+      "page": 32,
+      "question_id": "q086"
+    },
+    {
+      "section": "arrays",
+      "page": 32,
+      "question_id": "q087"
+    },
+    {
+      "section": "arrays",
+      "page": 32,
+      "question_id": null
+    },
+    {
+      "section": "arrays",
+      "page": 32,
+      "question_id": "q088"
+    },
+    {
+      "section": "arrays",
+      "page": 32,
+      "question_id": "q089"
+    },
+    {
+      "section": "arrays",
+      "page": 33,
+      "question_id": "q090"
+    },
+    {
+      "section": "arrays",
+      "page": 33,
+      "question_id": "q091"
+    },
+    {
+      "section": "arrays",
+      "page": 33,
+      "question_id": "q092"
+    },
+    {
+      "section": "pointer-arithmetic",
+      "page": 33,
+      "question_id": null
+    },
+    {
+      "section": "pointer-arithmetic",
+      "page": 34,
+      "question_id": "q094"
+    },
+    {
+      "section": "pointer-arithmetic",
+      "page": 34,
+      "question_id": "q095"
+    },
+    {
+      "section": "pointer-arithmetic",
+      "page": 34,
+      "question_id": "q096"
+    },
+    {
+      "section": "pointer-arithmetic",
+      "page": 34,
+      "question_id": "q097"
+    },
+    {
+      "section": "endian",
+      "page": 35,
+      "question_id": null
+    },
+    {
+      "section": "endian",
+      "page": 35,
+      "question_id": "q098"
+    },
+    {
+      "section": "endian",
+      "page": 36,
+      "question_id": "q099"
+    },
+    {
+      "section": "passing-1d",
+      "page": 36,
+      "question_id": null
+    },
+    {
+      "section": "passing-1d",
+      "page": 36,
+      "question_id": "q093"
+    },
+    {
+      "section": "strings",
+      "page": 36,
+      "question_id": null
+    },
+    {
+      "section": "strings",
+      "page": 36,
+      "question_id": "q100"
+    },
+    {
+      "section": "strings",
+      "page": 37,
+      "question_id": "q101"
+    },
+    {
+      "section": "strings",
+      "page": 37,
+      "question_id": null
+    },
+    {
+      "section": "strings",
+      "page": 37,
+      "question_id": "q102"
+    },
+    {
+      "section": "strings",
+      "page": 37,
+      "question_id": "q103"
+    },
+    {
+      "section": "strings",
+      "page": 37,
+      "question_id": "q104"
+    },
+    {
+      "section": "double-pointers",
+      "page": 37,
+      "question_id": null
+    },
+    {
+      "section": "double-pointers",
+      "page": 37,
+      "question_id": "q106"
+    },
+    {
+      "section": "double-pointers",
+      "page": 37,
+      "question_id": "q107"
+    },
+    {
+      "section": "double-pointers",
+      "page": 38,
+      "question_id": "q108"
+    },
+    {
+      "section": "double-pointers",
+      "page": 38,
+      "question_id": "q109"
+    },
+    {
+      "section": "double-pointers",
+      "page": 38,
+      "question_id": "q110"
+    },
+    {
+      "section": "double-pointers",
+      "page": 38,
+      "question_id": "q111"
+    },
+    {
+      "section": "double-pointers",
+      "page": 39,
+      "question_id": "q112"
+    },
+    {
+      "section": "double-pointers",
+      "page": 39,
+      "question_id": "q113"
+    },
+    {
+      "section": "double-pointers",
+      "page": 39,
+      "question_id": "q084"
+    },
+    {
+      "section": "multidimensional",
+      "page": 39,
+      "question_id": null
+    },
+    {
+      "section": "multidimensional",
+      "page": 39,
+      "question_id": "q114"
+    },
+    {
+      "section": "multidimensional",
+      "page": 39,
+      "question_id": "q115"
+    },
+    {
+      "section": "array-storage",
+      "page": 40,
+      "question_id": null
+    },
+    {
+      "section": "array-storage",
+      "page": 40,
+      "question_id": "q116"
+    },
+    {
+      "section": "array-pointers",
+      "page": 41,
+      "question_id": null
+    },
+    {
+      "section": "array-pointers",
+      "page": 41,
+      "question_id": "q118"
+    },
+    {
+      "section": "array-pointers",
+      "page": 41,
+      "question_id": "q119"
+    },
+    {
+      "section": "array-pointers",
+      "page": 42,
+      "question_id": "q120"
+    },
+    {
+      "section": "pointer-arrays",
+      "page": 42,
+      "question_id": null
+    },
+    {
+      "section": "pointer-arrays",
+      "page": 42,
+      "question_id": "q121"
+    },
+    {
+      "section": "pointer-arrays",
+      "page": 42,
+      "question_id": null
+    },
+    {
+      "section": "pointer-arrays",
+      "page": 42,
+      "question_id": "q105"
+    },
+    {
+      "section": "pointer-arrays",
+      "page": 42,
+      "question_id": "q122"
+    },
+    {
+      "section": "passing-2d",
+      "page": 43,
+      "question_id": null
+    },
+    {
+      "section": "passing-2d",
+      "page": 43,
+      "question_id": "q123"
+    },
+    {
+      "section": "complex-declarations",
+      "page": 43,
+      "question_id": null
+    },
+    {
+      "section": "complex-declarations",
+      "page": 43,
+      "question_id": "q117"
+    },
+    {
+      "section": "translation",
+      "page": 43,
+      "question_id": null
+    },
+    {
+      "section": "translation",
+      "page": 43,
+      "question_id": "q124"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q125"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q126"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q127"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q128"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q129"
+    },
+    {
+      "section": "translation",
+      "page": 44,
+      "question_id": "q130"
+    },
+    {
+      "section": "pointer-questions",
+      "page": 44,
+      "question_id": "q131"
+    },
+    {
+      "section": "pointer-questions",
+      "page": 44,
+      "question_id": "q132"
+    },
+    {
+      "section": "pointer-questions",
+      "page": 44,
+      "question_id": "q133"
+    },
+    {
+      "section": "pointer-questions",
+      "page": 45,
+      "question_id": null
+    },
+    {
+      "section": "pointer-questions",
+      "page": 45,
+      "question_id": "q134"
+    },
+    {
+      "section": "pointer-questions",
+      "page": 45,
+      "question_id": "q135"
+    },
+    {
+      "section": "void-allocation",
+      "page": 46,
+      "question_id": null
+    },
+    {
+      "section": "void-allocation",
+      "page": 46,
+      "question_id": "q136"
+    },
+    {
+      "section": "pointer-check",
+      "page": 46,
+      "question_id": null
+    },
+    {
+      "section": "pointer-check",
+      "page": 46,
+      "question_id": "q159"
+    },
+    {
+      "section": "allocation",
+      "page": 46,
+      "question_id": null
+    },
+    {
+      "section": "allocation",
+      "page": 46,
+      "question_id": "q137"
+    },
+    {
+      "section": "allocation",
+      "page": 46,
+      "question_id": "q138"
+    },
+    {
+      "section": "allocation",
+      "page": 46,
+      "question_id": "q139"
+    },
+    {
+      "section": "memory-errors",
+      "page": 47,
+      "question_id": null
+    },
+    {
+      "section": "memory-errors",
+      "page": 47,
+      "question_id": "q140"
+    },
+    {
+      "section": "memory-errors",
+      "page": 47,
+      "question_id": "q141"
+    },
+    {
+      "section": "memory-errors",
+      "page": 47,
+      "question_id": "q142"
+    },
+    {
+      "section": "memory-errors",
+      "page": 47,
+      "question_id": "q143"
+    },
+    {
+      "section": "dangling-pointers",
+      "page": 47,
+      "question_id": null
+    },
+    {
+      "section": "dangling-pointers",
+      "page": 47,
+      "question_id": "q144"
+    },
+    {
+      "section": "dangling-pointers",
+      "page": 48,
+      "question_id": "q145"
+    },
+    {
+      "section": "dangling-pointers",
+      "page": 48,
+      "question_id": "q146"
+    },
+    {
+      "section": "dangling-pointers",
+      "page": 48,
+      "question_id": "q147"
+    },
+    {
+      "section": "structures",
+      "page": 48,
+      "question_id": null
+    },
+    {
+      "section": "structures",
+      "page": 50,
+      "question_id": "q148"
+    },
+    {
+      "section": "structures",
+      "page": 50,
+      "question_id": "q149"
+    },
+    {
+      "section": "structures",
+      "page": 50,
+      "question_id": "q150"
+    },
+    {
+      "section": "structures",
+      "page": 51,
+      "question_id": "q151"
+    },
+    {
+      "section": "structures",
+      "page": 51,
+      "question_id": "q152"
+    },
+    {
+      "section": "structures",
+      "page": 51,
+      "question_id": "q153"
+    },
+    {
+      "section": "io-macros",
+      "page": 52,
+      "question_id": null
+    },
+    {
+      "section": "io-macros",
+      "page": 52,
+      "question_id": "q154"
+    },
+    {
+      "section": "io-macros",
+      "page": 52,
+      "question_id": "q155"
+    },
+    {
+      "section": "macros",
+      "page": 52,
+      "question_id": null
+    },
+    {
+      "section": "macros",
+      "page": 52,
+      "question_id": "q156"
+    },
+    {
+      "section": "macros",
+      "page": 52,
+      "question_id": "q157"
+    },
+    {
+      "section": "macros",
+      "page": 52,
+      "question_id": "q158"
+    },
+    {
+      "section": "call-by-value",
+      "page": 53,
+      "question_id": null
+    },
+    {
+      "section": "pointer-solutions",
+      "page": 53,
+      "question_id": null
+    }
+  ]
+}

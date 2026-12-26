@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GATE Computer Networks study notes: application layer and HTTP.">
+<title>Computer Networks &mdash; Application Layer</title>
+<style>
+    :root { --ink: #111; --muted: #555; --line: #d9dce1; --paper: #fff; --page: #f1f2f4; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.68; }
+    a { color: inherit; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: #fff; background: #111; }
+    .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
+    .topbar-meta { display: flex; align-items: center; gap: 12px; }
+    .author-credit { color: #bbb; font-size: 12px; }
+    .author-credit strong { color: #fff; }
+    .course-tag { padding: 3px 9px; border: 1px solid #666; border-radius: 999px; color: #ddd; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; width: min(1280px, calc(100% - 40px)); margin: 24px auto; }
+    .sidebar { position: sticky; top: 74px; align-self: start; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px 14px 12px 0; border-right: 1px solid var(--line); }
+    .sidebar-title { margin: 0 0 10px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .sidebar a { display: block; padding: 8px 10px; border-left: 3px solid transparent; font-size: 13.5px; font-weight: 650; text-decoration: none; }
+    .sidebar a:hover, .sidebar a:focus-visible { background: var(--paper); border-left-color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    main { min-width: 0; padding: clamp(24px, 4vw, 46px); background: var(--paper); border-radius: 3px; box-shadow: 0 3px 14px rgb(0 0 0 / 4%); }
+    .page-heading { margin-top: 24px; }
+    .eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -1.4px; }
+    .rule { margin-top: 28px; padding-top: 25px; border-top: 2px solid var(--ink); scroll-margin-top: 82px; }
+    .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .section-number { color: var(--muted); font: 700 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    h2 { margin: 0; font-size: 22px; letter-spacing: -0.4px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0; padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    .sidebar a.sub-link { padding-left: 25px; color: var(--muted); font-size: 12.5px; }
+    .sidebar a.question-link { padding-left: 40px; color: var(--muted); font-size: 12px; }
+    .subtopic { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 82px; }
+    h3 { margin: 0 0 12px; font-size: 18px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    .worked-result { margin-top: 16px; padding: 12px 14px; background: #f8fafd; }
+    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: #edf3fa; scroll-margin-top: 82px; }
+    .practice-question h4 { margin: 0 0 12px; font-size: 16px; }
+    .practice-question > :last-child { margin-bottom: 0; }
+    .question-options { margin: 12px 0; padding-left: 24px; }
+    .truth-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
+    .truth-table th, .truth-table td { padding: 7px 12px; border: 1px solid var(--line); }
+    .truth-table th { background: var(--page); }
+    .graph-figure { margin: 18px 0 0; }
+    .graph-figure svg { display: block; width: 100%; max-width: 520px; height: auto; }
+    .graph-figure figcaption { color: var(--muted); font-size: 13px; }
+    .graph-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 18px 0; }
+    .graph-examples .graph-figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+    .graph-examples .graph-figure svg { margin: 0 auto; }
+    .graph-wide svg { max-width: 660px; }
+    .isomorphism-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .graph-subheading { margin: 24px 0 10px; font-size: 17px; }
+    @media (max-width: 760px) {
+      .isomorphism-options { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 16px; }
+      .author-credit { display: none; }
+      .layout { grid-template-columns: 1fr; width: calc(100% - 24px); gap: 16px; margin: 12px auto; }
+      .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
+      main { padding: 24px 18px; }
+    }
+    .compiler-diagram { margin: 22px 0; }
+    .compiler-diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fcfcfd; }
+    .compiler-diagram svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: Inter, "Segoe UI", sans-serif; }
+    .compiler-diagram figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+    @media print {
+      .compiler-diagram-scroll { overflow: visible; }
+      .compiler-diagram svg { min-width: 0; }
+      .compiler-diagram { break-inside: avoid; }
+    }
+    .recursive-descent-notes .rd-subtitle { color: var(--muted); margin-bottom: 20px; }
+    .recursive-descent-notes ul, .recursive-descent-notes ol { margin: 12px 0; }
+    .recursive-descent-notes li > p { margin-bottom: 6px; }
+    .recursive-descent-notes h4 { margin: 22px 0 10px; font-size: 16px; }
+    .recursive-descent-notes .rd-equation { overflow-x: auto; margin: 14px 0; padding: 12px 16px; background: #f8fafd; border-radius: 6px; }
+    .recursive-descent-notes .rd-equation code { white-space: pre; }
+    .recursive-descent-notes blockquote { margin: 16px 0; padding: 14px 16px; background: #edf3fa; border-radius: 6px; }
+    .recursive-descent-notes blockquote p:last-child { margin-bottom: 0; }
+    .recursive-descent-notes .rd-table { text-align: left; }
+    .recursive-descent-notes .rd-table th { min-width: 160px; }
+    .recursive-descent-notes .rd-mismatch { padding: 12px 16px; background: #f8fafd; border-radius: 6px; }
+    .stack-strip { display: inline-flex; gap: 4px; white-space: nowrap; }
+    .stack-symbol { display: inline-grid; place-items: center; min-width: 27px; height: 31px; padding: 0 6px; border: 1px solid #d9dce1; border-radius: 5px; background: #fff; font-family: Consolas, monospace; }
+    .handle-symbol { border-color: #d5a83c; background: #fff1c2; color: #674a08; font-weight: 800; }
+    .handle-trace td { vertical-align: middle; }
+  
+    .notes-table { text-align: left; }
+    .notes-table td, .notes-table th { vertical-align: top; }
+    .notes-table td:first-child { font-weight: 650; }
+    .journey-step { margin: 22px 0 10px; font-size: 16px; }
+    .key-concept { margin: 18px 0; padding: 14px 16px; border-left: 3px solid #395575; background: #edf3fa; }
+    .key-concept p:last-child { margin-bottom: 0; }
+    .packet-strip { margin: 14px 0; padding: 14px 16px; background: #f8fafd; border: 1px solid var(--line); border-radius: 6px; }
+    .packet-strip code { overflow-wrap: anywhere; }
+    .direction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 16px; }
+    .direction-card { padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: #f8fafd; }
+    .direction-card h4 { margin: 0 0 10px; font-size: 16px; }
+    @media print { .topbar, .sidebar { display: none; } .layout { display: block; width: 100%; margin: 0; } main { padding: 0; box-shadow: none; } body { background: white; } .table-wrap { overflow: visible; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Computer Networks</div>
+  <div class="topbar-meta">
+    <span class="author-credit">By <strong>ProFonCoDe</strong></span>
+    <span class="course-tag">GATE &middot; CN</span>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Table of contents">
+    <p class="sidebar-title">Topic Index</p>
+    <nav aria-label="Sections">
+      <a href="#http">1. HTTP</a>
+      <a href="#dns">2. DNS</a>
+      <a href="#email">3. Electronic Mail (E-mail)</a>
+      <a href="#ftp">4. FTP</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="page-heading">
+      <p class="eyebrow">GATE Study Notes</p>
+      <h1>Application Layer</h1>
+    </header>
+    <section class="rule" id="http" aria-labelledby="http-heading">
+      <div class="section-heading"><span class="section-number">01</span><h2 id="http-heading">HTTP &mdash; Hypertext Transfer Protocol</h2></div>
+      <p><strong>HTTP is an application-layer request-response protocol.</strong> The browser (client) requests a resource; the server returns a response, such as HTML or an image.</p>
+      <p><strong>For HTTP/1.x:</strong> transport is TCP; the default port for http URLs is <strong>80</strong> (HTTPS: <strong>443</strong>). HTTP/1.0 is non-persistent by default; HTTP/1.1 is persistent by default.</p>
+      <h3 class="graph-subheading">Non-Persistent vs. Persistent</h3>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Feature</th><th scope="col">Non-persistent</th><th scope="col">Persistent</th></tr></thead><tbody>
+      <tr><td>Connection use</td><td>New TCP connection for each object; close after its response.</td><td>Reuse a TCP connection for multiple requests and responses; close later.</td></tr>
+      <tr><td>1 HTML + N embedded objects</td><td><strong>N + 1 connections.</strong></td><td><strong>One connection is sufficient</strong> when all objects are on the same server.</td></tr>
+      <tr><td>1 HTML + 3 images</td><td>4 connections.</td><td>1 reusable connection.</td></tr>
+      <tr><td>Setup overhead</td><td>Repeated TCP handshakes.</td><td>Avoids a new handshake for each object.</td></tr>
+      </tbody></table></div>
+      <p>Assume every object must be fetched and no connection already exists. Persistence allows reuse; it does not mean a connection stays open forever or that browsers must use exactly one.</p>
+<figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="Four separate TCP connections compared with one reusable TCP connection">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 365" role="img" aria-labelledby="http-reuse-title http-reuse-desc">
+        <title id="http-reuse-title">Non-persistent versus persistent HTTP for one HTML file and three images</title><desc id="http-reuse-desc">The left panel shows four separate connections, each fetching one object and closing. The right panel shows one TCP connection remaining open across four request-response exchanges, then closing after use.</desc>
+        <g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#17212f">
+        <rect x="12" y="12" width="428" height="341" rx="12" fill="#fcfcfd" stroke="#d9dce1"/><rect x="460" y="12" width="428" height="341" rx="12" fill="#edf6f1" stroke="#b8d3c1"/>
+        <text x="226" y="44" font-size="19" font-weight="700">Non-persistent</text><text x="674" y="44" font-size="19" font-weight="700">Persistent</text>
+        <g fill="#edf3fa" stroke="#94a3b8"><rect x="32" y="70" width="388" height="44" rx="6"/><rect x="32" y="129" width="388" height="44" rx="6"/><rect x="32" y="188" width="388" height="44" rx="6"/><rect x="32" y="247" width="388" height="44" rx="6"/></g>
+        <g font-size="13"><text x="226" y="97">Connection 1: open → fetch HTML → close</text><text x="226" y="156">Connection 2: open → fetch image 1 → close</text><text x="226" y="215">Connection 3: open → fetch image 2 → close</text><text x="226" y="274">Connection 4: open → fetch image 3 → close</text></g>
+        <rect x="485" y="70" width="378" height="221" rx="8" fill="#fff" stroke="#8eaf9b"/>
+        <text x="674" y="97" font-size="14" font-weight="700">Open TCP connection once</text><path d="M674 107V119M674 156V169M674 205V219M674 254V266" stroke="#8eaf9b" stroke-width="2"/>
+        <g font-size="14"><text x="674" y="141">Request / receive HTML</text><text x="674" y="188">Request / receive image 1</text><text x="674" y="237">Request / receive images 2 and 3</text><text x="674" y="282">Close later, after use</text></g>
+        <text x="226" y="328" font-size="17" font-weight="700">4 TCP connections</text><text x="674" y="328" font-size="17" font-weight="700" fill="#30634b">1 TCP connection is sufficient</text>
+        </g></svg></div><figcaption>Each object still needs an HTTP request and response. Persistence saves repeated TCP connection setup.</figcaption></figure>
+      <h3 class="graph-subheading">Persistent Connections: With or Without Pipelining</h3>
+      <p><strong>Non-pipelined:</strong> request 1 &rarr; wait for response 1 &rarr; request 2.<br><strong>Pipelined:</strong> send requests 1, 2 and 3 without waiting for each response.</p>
+      <p>Both reuse one TCP connection. First fetch the base HTML to discover embedded objects; then request those objects sequentially or pipeline their requests.</p>
+<figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="Persistent HTTP request timelines with and without pipelining">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" role="img" aria-labelledby="http-pipeline-title http-pipeline-desc">
+        <title id="http-pipeline-title">One persistent connection: sequential requests or pipelined requests</title><desc id="http-pipeline-desc">Both panels first fetch base HTML on an established TCP connection. Non-pipelined HTTP waits for each embedded object's response before requesting the next. Pipelined HTTP sends three object requests without waiting and receives their responses in request order.</desc>
+        <defs><marker id="http-pipeline-request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#395575"/></marker><marker id="http-pipeline-response-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b45353"/></marker></defs>
+        <g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" fill="#17212f">
+        <rect x="12" y="12" width="446" height="616" rx="12" fill="#fcfcfd" stroke="#d9dce1"/><rect x="482" y="12" width="446" height="616" rx="12" fill="#edf6f1" stroke="#b8d3c1"/>
+        <text x="235" y="43" font-size="19" font-weight="700">Persistent, non-pipelined</text><text x="705" y="43" font-size="19" font-weight="700">Persistent, pipelined</text>
+        <g font-size="14"><text x="70" y="77">Client</text><text x="400" y="77">Server</text><text x="540" y="77">Client</text><text x="870" y="77">Server</text></g>
+        <path d="M70 91V576M400 91V576M540 91V576M870 91V576" stroke="#94a3b8" stroke-width="2"/>
+        <g stroke-width="2" fill="none" marker-end="url(#http-pipeline-request-arrow)" stroke="#395575"><path d="M73 115L395 145M543 115L865 145M73 260L395 290M73 370L395 400M73 480L395 510M543 260L865 295M543 295L865 330M543 330L865 365"/></g>
+        <g stroke-width="2" fill="none" marker-end="url(#http-pipeline-response-arrow)" stroke="#b45353"><path d="M397 168L75 202M867 168L545 202M397 310L75 345M397 420L75 455M397 530L75 565M867 390L545 425M867 440L545 475M867 490L545 525"/></g>
+        <g font-size="13"><text x="235" y="113" fill="#395575">Request base HTML</text><text x="705" y="113" fill="#395575">Request base HTML</text><text x="235" y="175" fill="#b45353">Base HTML response</text><text x="705" y="175" fill="#b45353">Base HTML response</text>
+        <text x="235" y="258" fill="#395575">Request 1</text><text x="235" y="316" fill="#b45353">Response 1</text><text x="235" y="369" fill="#395575">Request 2</text><text x="235" y="427" fill="#b45353">Response 2</text><text x="235" y="479" fill="#395575">Request 3</text><text x="235" y="538" fill="#b45353">Response 3</text>
+        <text x="705" y="258" fill="#395575">Request 1</text><text x="705" y="293" fill="#395575">Request 2</text><text x="705" y="328" fill="#395575">Request 3</text><text x="705" y="395" fill="#b45353">Response 1</text><text x="705" y="445" fill="#b45353">Response 2</text><text x="705" y="495" fill="#b45353">Response 3</text></g>
+        <text x="235" y="230" font-size="12" fill="#64748b">Discover objects from the HTML</text><text x="705" y="230" font-size="12" fill="#64748b">Discover objects from the HTML</text>
+        <text x="235" y="605" font-size="13" font-weight="700">Wait after each request</text><text x="705" y="605" font-size="13" font-weight="700" fill="#30634b">Send requests without waiting</text>
+        </g></svg></div><figcaption>Time flows downward. Both panels reuse one TCP connection; arrow spacing is schematic, not a quantitative timing calculation.</figcaption></figure>
+      <p><strong>HTTP/1.1 pipelining preserves response order.</strong> Responses are sent in request order, so a slow first response can delay later ones. Persistent does not automatically mean pipelined.</p>
+      <div class="key-concept"><p><strong>HTTP remains stateless.</strong> Persistence concerns connection reuse, not remembering a user's earlier requests. Cookies, tokens and sessions can maintain user state separately.</p></div>
+      <p style="color: var(--muted); font-size: 13px;">Reference: <a href="https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3">RFC 9112 &mdash; Persistence and Pipelining</a>.</p>
+    </section>
+    <section class="rule" id="dns" aria-labelledby="dns-heading">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="dns-heading">DNS &mdash; Domain Name System</h2></div>
+      <p><strong>DNS translates domain names into IP addresses</strong>, helping your browser find a server using a name such as <code>www.google.com</code>.</p>
+      <p><strong>Read the hierarchy from right to left:</strong> root (.) &rarr; com (TLD) &rarr; google &rarr; www. The final root dot is usually omitted.</p>
+<figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="DNS hierarchy and illustrative administrative zones"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 510" role="img" aria-labelledby="dns-tree-title dns-tree-desc"><title id="dns-tree-title">DNS namespace: root, generic domains, country domains and zones</title><desc id="dns-tree-desc">Selected branches from the supplied tree: generic com edu org net and country au jp nl. Examples descend to google www, washington cs robot, acm jack jill, edu uwa, ac keio and co nec, and vu cs law flits fluit. Dashed outlines illustrate separately administered portions.</desc><g font-family="Inter, Segoe UI, sans-serif" fill="#17212f" text-anchor="middle"><rect x="45" y="217" width="130" height="171" rx="22" fill="#edf6f1" stroke="#8eaf9b" stroke-dasharray="6 4"/><rect x="337" y="217" width="130" height="171" rx="22" fill="#edf3fa" stroke="#94a3b8" stroke-dasharray="6 4"/><rect x="903" y="217" width="190" height="242" rx="22" fill="#fff8e6" stroke="#d5a83c" stroke-dasharray="6 4"/><path d="M560 64L110 136" stroke="#94a3b8" fill="none"/><path d="M560 64L270 136" stroke="#94a3b8" fill="none"/><path d="M560 64L410 136" stroke="#94a3b8" fill="none"/><path d="M560 64L550 136" stroke="#94a3b8" fill="none"/><path d="M560 64L690 136" stroke="#94a3b8" fill="none"/><path d="M560 64L830 136" stroke="#94a3b8" fill="none"/><path d="M560 64L990 136" stroke="#94a3b8" fill="none"/><path d="M110 170L110 233" stroke="#94a3b8" fill="none"/><path d="M110 267L110 331" stroke="#94a3b8" fill="none"/><path d="M270 170L270 233" stroke="#94a3b8" fill="none"/><path d="M270 267L230 331" stroke="#94a3b8" fill="none"/><path d="M270 267L305 331" stroke="#94a3b8" fill="none"/><path d="M230 365L230 413" stroke="#94a3b8" fill="none"/><path d="M410 170L380 233" stroke="#94a3b8" fill="none"/><path d="M410 170L470 233" stroke="#94a3b8" fill="none"/><path d="M380 267L365 331" stroke="#94a3b8" fill="none"/><path d="M380 267L425 331" stroke="#94a3b8" fill="none"/><path d="M690 170L690 233" stroke="#94a3b8" fill="none"/><path d="M690 267L690 331" stroke="#94a3b8" fill="none"/><path d="M830 170L800 233" stroke="#94a3b8" fill="none"/><path d="M830 170L870 233" stroke="#94a3b8" fill="none"/><path d="M800 267L800 331" stroke="#94a3b8" fill="none"/><path d="M870 267L870 331" stroke="#94a3b8" fill="none"/><path d="M990 170L990 233" stroke="#94a3b8" fill="none"/><path d="M990 267L955 331" stroke="#94a3b8" fill="none"/><path d="M990 267L1050 331" stroke="#94a3b8" fill="none"/><path d="M955 365L935 413" stroke="#94a3b8" fill="none"/><path d="M955 365L1000 413" stroke="#94a3b8" fill="none"/><rect x="527.0" y="30" width="66" height="34" rx="17" fill="#dcecf9" stroke="#64748b"/><text x="560" y="52" font-size="13">.</text><rect x="77.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="110" y="158" font-size="13">com</text><rect x="237.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="270" y="158" font-size="13">edu</text><rect x="377.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="410" y="158" font-size="13">org</text><rect x="517.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="550" y="158" font-size="13">net</text><rect x="657.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="690" y="158" font-size="13">au</text><rect x="797.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="830" y="158" font-size="13">jp</text><rect x="957.0" y="136" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="990" y="158" font-size="13">nl</text><rect x="77.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="110" y="255" font-size="13">google</text><rect x="77.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="110" y="353" font-size="13">www</text><rect x="224.0" y="233" width="92" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="270" y="255" font-size="13">washington</text><rect x="197.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="230" y="353" font-size="13">cs</text><rect x="272.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="305" y="353" font-size="13">eng</text><rect x="197.0" y="413" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="230" y="435" font-size="13">robot</text><rect x="347.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="380" y="255" font-size="13">acm</text><rect x="437.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="470" y="255" font-size="13">ieee</text><rect x="332.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="365" y="353" font-size="13">jack</text><rect x="392.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="425" y="353" font-size="13">jill</text><rect x="657.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="690" y="255" font-size="13">edu</text><rect x="657.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="690" y="353" font-size="13">uwa</text><rect x="767.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="800" y="255" font-size="13">ac</text><rect x="837.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="870" y="255" font-size="13">co</text><rect x="767.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="800" y="353" font-size="13">keio</text><rect x="837.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="870" y="353" font-size="13">nec</text><rect x="957.0" y="233" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="990" y="255" font-size="13">vu</text><rect x="922.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="955" y="353" font-size="13">cs</text><rect x="1017.0" y="331" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="1050" y="353" font-size="13">law</text><rect x="902.0" y="413" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="935" y="435" font-size="13">flits</text><rect x="967.0" y="413" width="66" height="34" rx="17" fill="#fff" stroke="#64748b"/><text x="1000" y="435" font-size="13">fluit</text><text x="560" y="19" font-size="14" font-weight="700">Root</text><text x="290" y="109" font-size="15" font-weight="700">Generic TLDs</text><text x="850" y="109" font-size="15" font-weight="700">Country-code TLDs</text><text x="110" y="371" font-size="11" fill="#30634b">google.com zone</text><text x="402" y="371" font-size="11">acm.org zone</text><text x="997" y="481" font-size="11">Illustrative zone boundary</text></g></svg></div><figcaption>Selected branches from the supplied tree; dashed outlines illustrate possible zones.</figcaption></figure>
+      <p><strong>Generic TLDs:</strong> .com, .edu, .gov, .org, .net, .museum, .aero.<br><strong>Country-code TLDs:</strong> .in, .au, .jp, .uk, .us, .nl.</p>
+      <p><strong>Domain vs. zone:</strong> A domain is an entire subtree; a zone is the portion managed by one DNS authority. Delegating a child creates a separate zone, as illustrated by the outlines.</p>
+      <h3 class="graph-subheading">The Four DNS Server Roles</h3>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Server</th><th scope="col">What it does</th><th scope="col">For www.google.com</th></tr></thead><tbody>
+      <tr><td><strong>Root</strong></td><td>Refers the resolver to the relevant TLD servers.</td><td>&ldquo;Ask a .com server.&rdquo;</td></tr>
+      <tr><td><strong>TLD</strong></td><td>Refers the resolver to the domain's authoritative servers.</td><td>&ldquo;These servers manage google.com.&rdquo;</td></tr>
+      <tr><td><strong>Authoritative</strong></td><td>Supplies records for its zone, such as an address or alias.</td><td>&ldquo;Here is the record for www.google.com.&rdquo;</td></tr>
+      <tr><td><strong>Local resolver</strong></td><td>Searches on the host's behalf and caches answers; may be ISP, organisational or public.</td><td>&ldquo;I will find the answer for you.&rdquo;</td></tr>
+      </tbody></table></div>
+      <p><strong>Root-server fact:</strong> There are <strong>13 logical identities (A&ndash;M)</strong>, backed by many distributed instances&mdash;not only 13 physical machines. <a href="https://www.iana.org/domains/root/servers">IANA reference</a>.</p>
+<h3 class="graph-subheading">Iterative vs. Recursive DNS</h3>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Mode</th><th scope="col">Meaning</th><th scope="col">Who asks the next server?</th></tr></thead><tbody><tr><td><strong>Iterative</strong></td><td>&ldquo;I cannot finish the answer; ask this server next.&rdquo;</td><td>The querying resolver follows the referral.</td></tr><tr><td><strong>Recursive</strong></td><td>&ldquo;Find the final answer for me.&rdquo;</td><td>The server providing recursion does the remaining work and returns an answer or error.</td></tr></tbody></table></div>
+<figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="Iterative and recursive DNS query paths"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-labelledby="dns-query-modes-title dns-query-modes-desc"><title id="dns-query-modes-title">Iterative resolution and a fully recursive teaching example</title><desc id="dns-query-modes-desc">Left: host asks local resolver; resolver separately queries root, TLD and authoritative servers, following referrals. Right: assuming every server offers recursion, the query passes from host to local to root to TLD to authoritative, with the final answer returning along the reverse chain. Each panel numbers eight messages.</desc><defs><marker id="dns-mode-query" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#395575"/></marker><marker id="dns-mode-answer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#30634b"/></marker></defs><g font-family="Inter, Segoe UI, sans-serif" fill="#17212f" text-anchor="middle"><rect x="10" y="10" width="480" height="510" rx="12" fill="#fcfcfd" stroke="#d9dce1"/><text x="250" y="42" font-size="18" font-weight="700">Iterative: resolver follows referrals</text><rect x="152" y="73" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="225" y="97" font-size="14" font-weight="700">Root DNS</text><text x="225" y="117" font-size="11">Root zone</text><rect x="17" y="233" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="90" y="257" font-size="14" font-weight="700">Local resolver</text><text x="90" y="277" font-size="11">dns.poly.edu</text><rect x="297" y="233" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="370" y="257" font-size="14" font-weight="700">TLD DNS</text><text x="370" y="277" font-size="11">.edu</text><rect x="17" y="408" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="90" y="432" font-size="14" font-weight="700">Host</text><text x="90" y="452" font-size="11">cis.poly.edu</text><rect x="297" y="408" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="370" y="432" font-size="14" font-weight="700">Authoritative</text><text x="370" y="452" font-size="11">dns.umass.edu</text><path d="M77 405L77 292" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="77.0" cy="348.5" r="12" fill="#fff" stroke="#395575"/><text x="77.0" y="352.5" font-size="12" fill="#395575">1</text><path d="M103 292L103 405" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="103.0" cy="348.5" r="12" fill="#fff" stroke="#30634b"/><text x="103.0" y="352.5" font-size="12" fill="#30634b">8</text><path d="M108 229L208 132" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="148.0" cy="180.5" r="12" fill="#fff" stroke="#395575"/><text x="148.0" y="184.5" font-size="12" fill="#395575">2</text><path d="M235 132L133 229" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="196.0" cy="180.5" r="12" fill="#fff" stroke="#30634b"/><text x="196.0" y="184.5" font-size="12" fill="#30634b">3</text><path d="M167 246L292 246" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="229.5" cy="246.0" r="12" fill="#fff" stroke="#395575"/><text x="229.5" y="250.0" font-size="12" fill="#395575">4</text><path d="M292 274L167 274" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="229.5" cy="274.0" r="12" fill="#fff" stroke="#30634b"/><text x="229.5" y="278.0" font-size="12" fill="#30634b">5</text><path d="M135 291L342 402" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="238.5" cy="334.5" r="12" fill="#fff" stroke="#395575"/><text x="238.5" y="338.5" font-size="12" fill="#395575">6</text><path d="M321 408L114 297" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="217.5" cy="364.5" r="12" fill="#fff" stroke="#30634b"/><text x="217.5" y="368.5" font-size="12" fill="#30634b">7</text><text x="250" y="495" font-size="12" fill="#64748b">Queries: 1, 2, 4, 6; replies: 3, 5, 7, 8.</text><rect x="510" y="10" width="480" height="510" rx="12" fill="#fcfcfd" stroke="#d9dce1"/><text x="750" y="42" font-size="18" font-weight="700">Recursive chain: each server asks next</text><rect x="652" y="73" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="725" y="97" font-size="14" font-weight="700">Root DNS</text><text x="725" y="117" font-size="11">Root zone</text><rect x="517" y="233" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="590" y="257" font-size="14" font-weight="700">Local resolver</text><text x="590" y="277" font-size="11">dns.poly.edu</text><rect x="797" y="233" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="870" y="257" font-size="14" font-weight="700">TLD DNS</text><text x="870" y="277" font-size="11">.edu</text><rect x="517" y="408" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="590" y="432" font-size="14" font-weight="700">Host</text><text x="590" y="452" font-size="11">cis.poly.edu</text><rect x="797" y="408" width="146" height="54" rx="8" fill="#edf3fa" stroke="#94a3b8"/><text x="870" y="432" font-size="14" font-weight="700">Authoritative</text><text x="870" y="452" font-size="11">dns.umass.edu</text><path d="M577 405L577 292" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="577.0" cy="348.5" r="12" fill="#fff" stroke="#395575"/><text x="577.0" y="352.5" font-size="12" fill="#395575">1</text><path d="M603 292L603 405" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="603.0" cy="348.5" r="12" fill="#fff" stroke="#30634b"/><text x="603.0" y="352.5" font-size="12" fill="#30634b">8</text><path d="M608 229L708 132" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="648.0" cy="180.5" r="12" fill="#fff" stroke="#395575"/><text x="648.0" y="184.5" font-size="12" fill="#395575">2</text><path d="M735 132L633 229" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="696.0" cy="180.5" r="12" fill="#fff" stroke="#30634b"/><text x="696.0" y="184.5" font-size="12" fill="#30634b">7</text><path d="M747 132L850 229" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="808.5" cy="180.5" r="12" fill="#fff" stroke="#395575"/><text x="808.5" y="184.5" font-size="12" fill="#395575">3</text><path d="M827 229L725 132" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="763.0" cy="180.5" r="12" fill="#fff" stroke="#30634b"/><text x="763.0" y="184.5" font-size="12" fill="#30634b">6</text><path d="M857 292L857 405" stroke="#395575" stroke-width="2" fill="none" marker-end="url(#dns-mode-query)"/><circle cx="857.0" cy="348.5" r="12" fill="#fff" stroke="#395575"/><text x="857.0" y="352.5" font-size="12" fill="#395575">4</text><path d="M883 405L883 292" stroke="#30634b" stroke-width="2" fill="none" marker-end="url(#dns-mode-answer)"/><circle cx="883.0" cy="348.5" r="12" fill="#fff" stroke="#30634b"/><text x="883.0" y="352.5" font-size="12" fill="#30634b">5</text><text x="750" y="495" font-size="12" fill="#64748b">Queries: 1, 2, 3, 4; answers: 5, 6, 7, 8.</text></g></svg></div><figcaption>Find gaia.cs.umass.edu. Blue arrows are queries; green arrows are replies. The right panel is a conceptual fully recursive chain, assuming every contacted server offers recursion.</figcaption></figure>
+      <p><strong>Left:</strong> The local resolver asks root, then TLD, then authoritative servers separately. <strong>Right:</strong> The query travels down the chain, and the answer returns through that chain.</p>
+      <div class="key-concept"><p><strong>The usual Internet lookup mixes both:</strong> host &rarr; local resolver requests recursion; the local resolver then normally follows referrals iteratively. Root and TLD servers are not normally used to perform the fully recursive chain shown on the right.</p></div>
+      <p style="color: var(--muted); font-size: 13px;">Definitions: <a href="https://www.rfc-editor.org/rfc/rfc9499.html">RFC 9499 &mdash; DNS Terminology</a>.</p>
+      <div class="worked-result"><strong>Lookup:</strong> Host asks local resolver &rarr; resolver contacts root, TLD and authoritative servers as needed &rarr; resolver returns the answer.<br><strong>Caching:</strong> A valid cached answer can skip the external search; cached referrals can skip some levels.</div>
+      <p style="margin-top: 12px;"><strong>Remember:</strong> The local resolver coordinates the lookup; it is not another level in the namespace. Root and TLD servers are also authoritative for their own zones.</p>
+    </section>
+    <section class="rule" id="email" aria-labelledby="email-heading">
+      <div class="section-heading"><span class="section-number">03</span><h2 id="email-heading">Electronic Mail (E-mail)</h2></div>
+      <p><strong>Email travels through mail servers, not directly from one user's device to another.</strong> The recipient can be offline, and the same server mailbox can be accessed from several devices.</p>
+      <h3 class="graph-subheading">The Complete Journey: Alice Sends to bob@b.org</h3>
+      <figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="Email submission, DNS lookup, transfer, delivery and access">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" role="img" aria-labelledby="email-flow-title email-flow-desc">
+      <title id="email-flow-title">Alice's email travels via SMTP and mail servers to Bob's mailbox</title><desc id="email-flow-desc">Alice composes a message in her MUA, which submits it to the sending server's MSA. Its MTA finds b.org's mail exchanger using DNS MX, then resolves that exchanger's address. SMTP transfers the message to the receiving MTA. An MDA places it in Bob's mailbox. Bob's MUA uses POP3 or IMAP to access the mailbox.</desc>
+      <defs><marker id="email-send-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#395575"/></marker><marker id="email-dns-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8274b8"/></marker></defs>
+      <g font-family="Inter, Segoe UI, sans-serif" fill="#17212f" text-anchor="middle">
+      <rect x="435" y="20" width="280" height="86" rx="10" fill="#ebe1f4" stroke="#94a3b8"/><text x="575" y="48" font-size="17" font-weight="700">DNS: find the destination</text><text x="575" y="72" font-size="13">MX: b.org &#8594; mx.b.org</text><text x="575" y="93" font-size="12">A / AAAA: exchanger name &#8594; IP</text>
+      <path d="M335 193V63H430" fill="none" stroke="#8274b8" stroke-width="2" marker-end="url(#email-dns-arrow)"/><text x="250" y="136" font-size="13" fill="#7564a7">2. Look up mail server</text>
+      <rect x="20" y="205" width="150" height="88" rx="10" fill="#edf3fa" stroke="#94a3b8"/><text x="95" y="237" font-size="17" font-weight="700">Alice's MUA</text><text x="95" y="262" font-size="13">Compose and send</text>
+      <rect x="240" y="195" width="200" height="108" rx="10" fill="#edf3fa" stroke="#94a3b8"/><text x="340" y="223" font-size="17" font-weight="700">Sending mail server</text><text x="340" y="251" font-size="14">MSA accepts submission</text><text x="340" y="278" font-size="14">MTA queues / forwards</text>
+      <rect x="580" y="195" width="200" height="108" rx="10" fill="#edf3fa" stroke="#94a3b8"/><text x="680" y="229" font-size="17" font-weight="700">Receiving MTA</text><text x="680" y="258" font-size="13">Accepts mail for b.org</text><text x="680" y="280" font-size="12">Passes it for local delivery</text>
+      <rect x="910" y="205" width="220" height="88" rx="10" fill="#edf6f1" stroke="#8eaf9b"/><text x="1020" y="239" font-size="17" font-weight="700">Bob's mailbox</text><text x="1020" y="265" font-size="13">Stored on the mail server</text>
+      <path d="M173 250H235M443 250H575M783 250H905M1020 296V365" fill="none" stroke="#395575" stroke-width="2.5" marker-end="url(#email-send-arrow)"/>
+      <g font-size="12"><text x="205" y="182">1. SMTP</text><text x="205" y="198">submission</text><text x="510" y="216">3. SMTP</text><text x="510" y="235">TCP port 25</text><text x="845" y="216">4. MDA</text><text x="845" y="235">local delivery</text><text x="912" y="331">5. POP3 / IMAP</text></g>
+      <rect x="910" y="370" width="220" height="70" rx="10" fill="#edf3fa" stroke="#94a3b8"/><text x="1020" y="400" font-size="17" font-weight="700">Bob's MUA</text><text x="1020" y="424" font-size="13">Read and manage mail</text>
+      <text x="440" y="375" font-size="15" font-weight="700">Submit &#8594; locate &#8594; transfer &#8594; deliver &#8594; access</text><text x="440" y="405" font-size="13" fill="#64748b">Bob need not be online when the server accepts the message.</text><text x="580" y="472" font-size="12" fill="#64748b">Arrows show message flow. Bob's client initiates POP3/IMAP access; the server does not push mail directly to his device here.</text>
+      </g></svg></div><figcaption>Mail-server roles may share one machine. DNS locates the destination; it does not carry the email message.</figcaption></figure>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Agent</th><th scope="col">Full form</th><th scope="col">Job</th></tr></thead><tbody>
+      <tr><td>MUA / UA</td><td>Mail User Agent</td><td>User interface for composing, reading and managing mail; GUI or command-based, such as Outlook or Thunderbird.</td></tr>
+      <tr><td>MSA</td><td>Mail Submission Agent</td><td>Accepts outgoing mail submitted by a user agent.</td></tr>
+      <tr><td>MTA</td><td>Message Transfer Agent</td><td>Transfers messages between mail servers, queuing them when needed.</td></tr>
+      <tr><td>MDA</td><td>Mail Delivery Agent</td><td>Places received mail into the recipient's mailbox.</td></tr>
+      </tbody></table></div>
+      <p><strong>DNS step:</strong> For <code>bob@b.org</code>, the sending server looks up the <strong>MX (Mail Exchange) record for b.org</strong>. That identifies a mail-server name, such as <code>mx.b.org</code>; its A/AAAA records provide the IP address.</p>
+      <h3 class="graph-subheading">Sending vs. Accessing Mail</h3>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Protocol</th><th scope="col">Purpose</th><th scope="col">Main behaviour</th><th scope="col">TCP port</th></tr></thead><tbody>
+      <tr><td><strong>SMTP</strong><br>Simple Mail Transfer Protocol</td><td>Send / transfer mail.</td><td><strong>Push:</strong> the sending side initiates transfer toward the receiving server. TCP provides reliable, ordered transport.</td><td><strong>25</strong> for server-to-server transfer.</td></tr>
+      <tr><td><strong>POP3</strong><br>Post Office Protocol v3</td><td>Retrieve mail.</td><td>Simple download-oriented access; downloaded messages can be read offline. Server copies may be deleted or retained according to configuration.</td><td><strong>110</strong></td></tr>
+      <tr><td><strong>IMAP</strong><br>Internet Message Access Protocol</td><td>Access / manage a server mailbox.</td><td>Supports folders, read/unread and other status flags, server-side search and synchronisation across devices. Offline reading is possible when messages are cached locally.</td><td><strong>143</strong></td></tr>
+      </tbody></table></div>
+      <p><strong>POP3 vs. IMAP:</strong> POP3 suits simple local downloading but lacks IMAP's rich server-side mailbox synchronisation. IMAP keeps the server mailbox central, so a message read on a phone can also appear as read on a laptop.</p>
+      <div class="key-concept"><p><strong>Do not confuse the paths:</strong> SMTP sends outgoing mail; POP3/IMAP access received mail. Client submission commonly uses SMTP port <strong>587</strong>, while <strong>25</strong> is the server-relay port. The table lists the classic POP3/IMAP ports; implicit-TLS services use different ports.</p></div>
+      <p><strong>Webmail:</strong> In Gmail or Outlook in a browser, the browser talks to the provider using <strong>HTTPS</strong>. The provider handles the mail protocols behind that interface; the browser is not necessarily using SMTP or IMAP directly.</p>
+      <div class="worked-result"><strong>Remember:</strong> MUA writes/reads, MSA accepts, MTA transfers, MDA delivers. <strong>SMTP sends; POP3 downloads; IMAP synchronises.</strong> Mail servers allow offline recipients and access from multiple devices.</div>
+      <p style="color: var(--muted); font-size: 13px;">Transfer and MX lookup reference: <a href="https://www.rfc-editor.org/rfc/rfc5321.html">RFC 5321</a>.</p>
+    </section>
+    <section class="rule" id="ftp" aria-labelledby="ftp-heading">
+      <div class="section-heading"><span class="section-number">04</span><h2 id="ftp-heading">FTP &mdash; File Transfer Protocol</h2></div>
+      <p><strong>FTP uploads and downloads files using TCP.</strong> It separates instructions from file contents using a <strong>control connection</strong> and a <strong>data connection</strong>.</p>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Connection</th><th scope="col">Purpose</th><th scope="col">Lifetime in the exam model</th></tr></thead><tbody>
+      <tr><td><strong>Control</strong></td><td>Login, commands and replies; server listens on <strong>TCP port 21</strong>.</td><td>Remains open throughout the FTP session.</td></tr>
+      <tr><td><strong>Data</strong></td><td>File contents and directory listings, separate from control messages.</td><td>A new connection for each transfer; closes afterward.</td></tr>
+      </tbody></table></div>
+      <div class="packet-strip"><strong>N file transfers in one session:</strong> 1 control connection + N data connections.<br>Example: three files &rarr; <strong>1 + 3 = 4 TCP connections over the session</strong>, not four continuously open connections.</div>
+      <h3 class="graph-subheading">Active vs. Passive: Who Starts the Data Connection?</h3>
+      <figure class="compiler-diagram"><div class="compiler-diagram-scroll" tabindex="0" role="region" aria-label="Active and passive FTP connection initiation and example ports">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 455" role="img" aria-labelledby="ftp-mode-title ftp-mode-desc">
+      <title id="ftp-mode-title">FTP active and passive modes use separate control and data connections</title><desc id="ftp-mode-desc">Both modes have the client initiate a control connection from example port 5000 to server port 21. In active mode, PORT advertises client port 6000 and the server initiates a data connection from port 20 to that port. In passive mode, PASV obtains example server port 5555, then the client initiates the data connection from port 6000 to server port 5555. Arrows indicate connection initiation, not file direction.</desc>
+      <defs><marker id="ftp-control-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#395575"/></marker><marker id="ftp-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#30634b"/></marker></defs>
+      <g font-family="Inter, Segoe UI, sans-serif" fill="#17212f" text-anchor="middle">
+      <rect x="12" y="12" width="476" height="431" rx="12" fill="#fcfcfd" stroke="#d9dce1"/><rect x="512" y="12" width="476" height="431" rx="12" fill="#edf6f1" stroke="#b8d3c1"/>
+      <text x="250" y="45" font-size="20" font-weight="700">Active FTP</text><text x="750" y="45" font-size="20" font-weight="700">Passive FTP</text>
+      <g font-size="16" font-weight="700"><text x="85" y="86">Client</text><text x="415" y="86">Server</text><text x="585" y="86">Client</text><text x="915" y="86">Server</text></g>
+      <g fill="#dcecf9" stroke="#94a3b8"><rect x="36" y="111" width="98" height="47" rx="6"/><rect x="366" y="111" width="98" height="47" rx="6"/><rect x="536" y="111" width="98" height="47" rx="6"/><rect x="866" y="111" width="98" height="47" rx="6"/></g>
+      <g font-size="14"><text x="85" y="140">Port 5000</text><text x="415" y="140">Port 21</text><text x="585" y="140">Port 5000</text><text x="915" y="140">Port 21</text></g>
+      <path d="M137 135H360M637 135H860" stroke="#395575" stroke-width="2.5" fill="none" marker-end="url(#ftp-control-arrow)"/>
+      <text x="250" y="119" font-size="13" fill="#395575">1. Control: client starts</text><text x="750" y="119" font-size="13" fill="#395575">1. Control: client starts</text>
+      <g font-size="13"><text x="250" y="199">2. Client sends PORT:</text><text x="250" y="222">&#8220;Connect to my data port 6000.&#8221;</text><text x="750" y="190">2. Client sends PASV.</text><text x="750" y="213">Server returns its data endpoint</text><text x="750" y="236">(example: server port 5555).</text></g>
+      <g fill="#fff" stroke="#8eaf9b"><rect x="36" y="280" width="98" height="47" rx="6"/><rect x="366" y="280" width="98" height="47" rx="6"/><rect x="536" y="280" width="98" height="47" rx="6"/><rect x="866" y="280" width="98" height="47" rx="6"/></g>
+      <g font-size="14"><text x="85" y="309">Port 6000</text><text x="415" y="309">Port 20</text><text x="585" y="309">Port 6000</text><text x="915" y="309">Port 5555</text></g>
+      <path d="M363 304H140M637 304H860" stroke="#30634b" stroke-width="2.5" fill="none" marker-end="url(#ftp-data-arrow)"/>
+      <text x="250" y="275" font-size="13" font-weight="700" fill="#30634b">3. Data: server starts</text><text x="750" y="275" font-size="13" font-weight="700" fill="#30634b">3. Data: client starts</text>
+      <text x="250" y="369" font-size="13">Server connects back to the client.</text><text x="750" y="369" font-size="13">Client initiates both TCP connections.</text>
+      <text x="250" y="410" font-size="12" fill="#64748b">Control stays open while data is transferred.</text><text x="750" y="410" font-size="12" fill="#64748b">5555 is an example, not a fixed FTP port.</text>
+      </g></svg></div><figcaption>Arrows show <strong>who initiates the TCP connection</strong>, not upload/download direction. Either mode supports uploading and downloading. Client ports 5000/6000 are illustrative.</figcaption></figure>
+      <div class="table-wrap"><table class="truth-table notes-table"><thead><tr><th scope="col">Feature</th><th scope="col">Active mode</th><th scope="col">Passive mode</th></tr></thead><tbody>
+      <tr><td>Control connection</td><td>Client initiates to server port 21.</td><td>Client initiates to server port 21.</td></tr>
+      <tr><td>Data connection</td><td><strong>Server initiates</strong>, traditionally from server port 20.</td><td><strong>Client initiates</strong> to a server-selected listening port.</td></tr>
+      <tr><td>Classic command</td><td><strong>PORT:</strong> client advertises its data endpoint.</td><td><strong>PASV:</strong> server supplies its data endpoint.</td></tr>
+      <tr><td>Firewall / NAT issue</td><td>Incoming server connection may be blocked at the client.</td><td>Both connections are outgoing from the client; often easier for client-side NAT/firewalls.</td></tr>
+      </tbody></table></div>
+      <p><strong>Upload example:</strong> The control channel carries the instruction to store <code>notes.pdf</code>; the data channel carries the file's contents. A later file transfer uses another data connection while retaining the same control connection in this model.</p>
+      <div class="key-concept"><p><strong>Port trap:</strong> &ldquo;FTP data uses port 20&rdquo; describes traditional active FTP, not passive FTP. PASV returns an address/port in a protocol reply; &ldquo;use port 5555&rdquo; in the diagram is its meaning, not a literal <code>OK 5555</code> reply.</p></div>
+      <div class="worked-result"><strong>Remember:</strong> Control = commands, server port <strong>21</strong>. Data = file/listing contents. <strong>Active: server starts data. Passive: client starts data.</strong></div>
+      <p style="color: var(--muted); font-size: 13px;">Classic FTP reference: <a href="https://www.rfc-editor.org/rfc/rfc959.html">RFC 959</a>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "All notes and questions follow nondecreasing PDF page order; original topic index and displayed question numbering match the reading sequence; final pointer solutions follow page-53 call-by-value notes",
+    "159 exercises, 34 original topics, 53 source pages, 36 pointer cells, 8 explorers, unique ids and valid anchors",
+    "Correct/incorrect answer feedback, deep links, reveal, bookmark, mastery, and persistence after reload",
+    "Search, empty state, Notes/Questions modes, bookmarks and source-page filters",
+    "All eight explorers, complete/reset traces, input boundaries, matrix interaction and all 36 reveal cells",
+    "Every source-page selection, topic mapping, original text and PDF page link",
+    "Print PDF generated with expanded solutions and complete content despite active search",
+    "Desktop, 390px phone and 768px tablet layouts, no page overflow, no browser errors"
+  ]
+}

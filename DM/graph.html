@@ -168,10 +168,14 @@
         <a class="question-link" href="#planar-six-vertices-q31">Q31. Planarity and Face Degrees</a>
         <a class="sub-link" href="#face-handshaking-theorem">10.8 Handshaking Theorem for Faces</a>
         <a class="question-link" href="#planar-delete-edge-q32">Q32. Delete One Edge: Faces vs Components</a>
+        <a class="question-link" href="#gate-2011-planarity-q42">Q42. GATE 2011: Planarity of K4 and Q3</a>
+        <a class="sub-link" href="#standard-nonplanar-graphs">10.11 Non-Planar Graphs: K3,3 and K5</a>
         <a href="#eulers-formula">11. Euler&rsquo;s Formula</a>
         <a class="sub-link" href="#euler-general-form">11.1 General Planar Graph</a>
         <a class="sub-link" href="#euler-connected-form">11.2 Connected Planar Graph</a>
         <a class="question-link" href="#euler-eight-vertices-q33">Q33. GATE 2021: Number of Edges</a>
+        <a class="question-link" href="#gate-2014-planar-faces-q40">Q40. GATE 2014: Minimum Degree and Faces</a>
+        <a class="question-link" href="#gate-2012-bounded-faces-q41">Q41. GATE 2012: Bounded Faces</a>
         <a href="#graph-colouring">12. Graph Colouring</a>
         <a class="sub-link" href="#proper-vertex-colouring">12.1 Proper Vertex Colouring</a>
         <a class="sub-link" href="#chromatic-number">12.2 Chromatic Number and k-Colourability</a>
@@ -202,6 +206,20 @@
         <a class="sub-link" href="#hh-procedure">14.3 Algorithm and Stopping Conditions</a>
         <a class="sub-link" href="#hh-examples">14.4 Worked Examples</a>
         <a class="question-link" href="#hh-nine-vertices-q39">Q39. Havel&ndash;Hakimi: Nine-Vertex Sequence</a>
+        <a href="#maximal-maximum-minimal-minimum">15. Maximal, Maximum, Minimal, Minimum</a>
+        <a class="sub-link" href="#extremal-set-definitions">15.1 Definitions and Implications</a>
+        <a class="sub-link" href="#minimal-minimum-covering">15.2 Minimal versus Minimum: Covering Example</a>
+        <a href="#covering">16. Covering</a>
+        <a class="sub-link" href="#covering-incidence">16.1 When a Vertex and an Edge Cover Each Other</a>
+        <a class="sub-link" href="#covering-example">16.2 Example: Edges Covered by Each Vertex</a>
+        <a class="sub-link" href="#covering-related-concepts">16.3 Clique, Independent Set, Covers, and Matching</a>
+        <a class="sub-link" href="#covering-clique-independent-examples">16.4 Clique and Independent Set Examples</a>
+        <a class="sub-link" href="#covering-cover-examples">16.5 Vertex Cover and Edge Cover Examples</a>
+        <a class="sub-link" href="#covering-matching-examples">16.6 Matching Examples</a>
+        <a class="sub-link" href="#clique-independence-numbers">16.7 Clique and Independence Numbers</a>
+        <a class="sub-link" href="#clique-independence-optimal-examples">16.8 Maximal versus Maximum Examples</a>
+        <a class="question-link" href="#cycle-clique-independence-q43">Q43. Clique and Independence Numbers of Cycles</a>
+        <a class="question-link" href="#complete-subgraph-q44">Q44. Does Kn Contain Kn−1?</a>
       </nav>
     </aside>
     <main>
@@ -1861,6 +1879,107 @@
             <p>The same reasoning applies to a disconnected graph: deletion affects only the component containing the edge.</p>
           </section>
         </section>
+        <section class="subtopic" id="planar-k4-q3-gate-example">
+          <h3>10.10 Solved Question: Planarity of K<sub>4</sub> and Q<sub>3</sub></h3>
+          <section class="practice-question" id="gate-2011-planarity-q42" aria-labelledby="gate-2011-planarity-q42-heading">
+            <h4 id="gate-2011-planarity-q42-heading">Q42. GATE CSE 2011 &mdash; Question 17</h4>
+            <p><strong>Question:</strong> K<sub>4</sub> and Q<sub>3</sub> are graphs with the following structures. Which one of the following statements is <strong>true</strong> in relation to these graphs?</p>
+            <div class="graph-examples"><figure class="graph-figure">
+              <svg viewBox="0 0 460 350" role="img" aria-labelledby="gate-2011-k4-title gate-2011-k4-caption">
+                <title id="gate-2011-k4-title">Drawing of K4 with diagonals ac and bd crossing without a vertex at their intersection</title>
+                <path data-ends="0-1" d="M 100 60 L 280 60" fill="none" stroke="#667085" stroke-width="2.5"/><path data-ends="0-2" d="M 100 60 L 280 220" fill="none" stroke="#175cd3" stroke-width="2.5"/><path data-ends="0-3" d="M 100 60 L 100 220" fill="none" stroke="#667085" stroke-width="2.5"/><path data-ends="1-2" d="M 280 60 L 280 220" fill="none" stroke="#667085" stroke-width="2.5"/><path data-ends="1-3" d="M 280 60 L 100 220" fill="none" stroke="#b42318" stroke-width="2.5"/><path data-ends="2-3" d="M 280 220 L 100 220" fill="none" stroke="#667085" stroke-width="2.5"/>
+                <g fill="#a5d4ff" stroke="#344054" stroke-width="1.5" font-family="sans-serif" font-size="18" text-anchor="middle"><circle cx="100" cy="60" r="18"/><text x="100" y="66" fill="#111" stroke="none">a</text><circle cx="280" cy="60" r="18"/><text x="280" y="66" fill="#111" stroke="none">b</text><circle cx="280" cy="220" r="18"/><text x="280" y="226" fill="#111" stroke="none">c</text><circle cx="100" cy="220" r="18"/><text x="100" y="226" fill="#111" stroke="none">d</text></g>
+              </svg>
+              <figcaption id="gate-2011-k4-caption"><strong>K<sub>4</sub>:</strong> K<sub>4</sub>, shown with crossing diagonals.</figcaption>
+            </figure><figure class="graph-figure">
+              <svg viewBox="0 0 380 330" role="img" aria-labelledby="gate-2011-q3-title gate-2011-q3-caption">
+                <title id="gate-2011-q3-title">Graph B, the cube graph Q3 drawn with crossing edges</title>
+                
+                <g fill="none" stroke="#667085" stroke-width="2.3"><path data-ends="a-b" d="M 65 40 L 225 40"/><path data-ends="b-f" d="M 225 40 L 225 205"/><path data-ends="f-e" d="M 225 205 L 65 205"/><path data-ends="e-a" d="M 65 205 L 65 40"/><path data-ends="c-d" d="M 145 115 L 305 115"/><path data-ends="d-h" d="M 305 115 L 305 280"/><path data-ends="h-g" d="M 305 280 L 145 280"/><path data-ends="g-c" d="M 145 280 L 145 115"/><path data-ends="a-c" d="M 65 40 L 145 115"/><path data-ends="b-d" d="M 225 40 L 305 115"/><path data-ends="e-g" d="M 65 205 L 145 280"/><path data-ends="f-h" d="M 225 205 L 305 280"/></g>
+                <g fill="#a5d4ff" stroke="#344054" stroke-width="1.3" font-family="sans-serif" font-size="13" text-anchor="middle"><circle cx="65" cy="40" r="13"/><text x="65" y="44.5" fill="#111" stroke="none">a</text><circle cx="225" cy="40" r="13"/><text x="225" y="44.5" fill="#111" stroke="none">b</text><circle cx="145" cy="115" r="13"/><text x="145" y="119.5" fill="#111" stroke="none">c</text><circle cx="305" cy="115" r="13"/><text x="305" y="119.5" fill="#111" stroke="none">d</text><circle cx="65" cy="205" r="13"/><text x="65" y="209.5" fill="#111" stroke="none">e</text><circle cx="225" cy="205" r="13"/><text x="225" y="209.5" fill="#111" stroke="none">f</text><circle cx="145" cy="280" r="13"/><text x="145" y="284.5" fill="#111" stroke="none">g</text><circle cx="305" cy="280" r="13"/><text x="305" y="284.5" fill="#111" stroke="none">h</text></g>
+              </svg>
+              <figcaption id="gate-2011-q3-caption"><strong>Q<sub>3</sub>:</strong> the cube graph Q<sub>3</sub>, in a drawing with crossings.</figcaption>
+            </figure></div>
+            <ol class="question-options" type="A">
+              <li>K<sub>4</sub> is planar while Q<sub>3</sub> is not.</li>
+              <li>Both K<sub>4</sub> and Q<sub>3</sub> are planar.</li>
+              <li>Q<sub>3</sub> is planar while K<sub>4</sub> is not.</li>
+              <li>Neither K<sub>4</sub> nor Q<sub>3</sub> is planar.</li>
+            </ol>
+            <p><strong>Solution:</strong> a graph is planar if it has <em>some</em> drawing without edge crossings. The crossings in the given drawings do not prove non-planarity.</p>
+            <ul>
+              <li><strong>K<sub>4</sub>:</strong> route one diagonal around the outside of the square while keeping the other inside. This preserves all six edges and removes the crossing. See the <a href="#planar-k4-example">crossing-free K<sub>4</sub> redraw in 10.2</a>.</li>
+              <li><strong>Q<sub>3</sub>:</strong> draw its two square faces as nested squares and join corresponding corners. All twelve edges can be drawn without crossings. See the <a href="#planar-cube-embedding-caption">crossing-free cube drawing in 10.3</a>.</li>
+            </ul>
+            <p class="worked-result"><strong>Answer: B &mdash; both K<sub>4</sub> and Q<sub>3</sub> are planar.</strong></p>
+          </section>
+        </section>
+        <section class="subtopic" id="standard-nonplanar-graphs">
+          <h3>10.11 Two Standard Non-Planar Graphs</h3>
+          <div class="graph-examples"><figure class="graph-figure"><svg viewBox="0 0 340 250" role="img" aria-labelledby="utility-graph-k33-title utility-graph-k33-caption"><title id="utility-graph-k33-title">utility graph k33</title><g fill="none" stroke="#667085" stroke-width="2">
+<path data-ends="a-x" d="M 55 45 L 55 200"/>
+<path data-ends="a-y" d="M 55 45 L 170 200"/>
+<path data-ends="a-z" d="M 55 45 L 285 200"/>
+<path data-ends="b-x" d="M 170 45 L 55 200"/>
+<path data-ends="b-y" d="M 170 45 L 170 200"/>
+<path data-ends="b-z" d="M 170 45 L 285 200"/>
+<path data-ends="c-x" d="M 285 45 L 55 200"/>
+<path data-ends="c-y" d="M 285 45 L 170 200"/>
+<path data-ends="c-z" d="M 285 45 L 285 200"/>
+</g>
+<circle cx="55" cy="45" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="55" y="50" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">a</text>
+<circle cx="170" cy="45" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="170" y="50" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">b</text>
+<circle cx="285" cy="45" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="285" y="50" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">c</text>
+<circle cx="55" cy="200" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="55" y="205" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">x</text>
+<circle cx="170" cy="200" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="170" y="205" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">y</text>
+<circle cx="285" cy="200" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="285" y="205" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">z</text>
+</svg><figcaption id="utility-graph-k33-caption"><strong>K<sub>3,3</sub>, the utility graph:</strong> every top vertex joins every bottom vertex; no edges lie within either row.</figcaption></figure><figure class="graph-figure"><svg viewBox="0 0 340 250" role="img" aria-labelledby="five-clique-k5-title five-clique-k5-caption"><title id="five-clique-k5-title">five clique k5</title><g fill="none" stroke="#667085" stroke-width="2">
+<path data-ends="a-b" d="M 170 30 L 295 115"/>
+<path data-ends="a-c" d="M 170 30 L 250 220"/>
+<path data-ends="a-d" d="M 170 30 L 90 220"/>
+<path data-ends="a-e" d="M 170 30 L 45 115"/>
+<path data-ends="b-c" d="M 295 115 L 250 220"/>
+<path data-ends="b-d" d="M 295 115 L 90 220"/>
+<path data-ends="b-e" d="M 295 115 L 45 115"/>
+<path data-ends="c-d" d="M 250 220 L 90 220"/>
+<path data-ends="c-e" d="M 250 220 L 45 115"/>
+<path data-ends="d-e" d="M 90 220 L 45 115"/>
+</g>
+<circle cx="170" cy="30" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="170" y="35" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">a</text>
+<circle cx="295" cy="115" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="295" y="120" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">b</text>
+<circle cx="250" cy="220" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="250" y="225" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">c</text>
+<circle cx="90" cy="220" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="90" y="225" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">d</text>
+<circle cx="45" cy="115" r="15" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="45" y="120" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111">e</text>
+</svg><figcaption id="five-clique-k5-caption"><strong>K<sub>5</sub>, the 5-clique:</strong> every pair of distinct vertices is joined by an edge.</figcaption></figure></div>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Recognize these standard graphs</caption>
+            <thead><tr><th scope="col">Graph</th><th scope="col">Other name</th><th scope="col">Vertices</th><th scope="col">Edges</th><th scope="col">Degree of each vertex</th></tr></thead>
+            <tbody><tr><td>K<sub>3,3</sub></td><td>Utility graph; complete bipartite graph with parts of size 3</td><td>6</td><td>3 &times; 3 = 9</td><td>3</td></tr><tr><td>K<sub>5</sub></td><td>5-clique; complete graph on 5 vertices</td><td>5</td><td>5 &times; 4 / 2 = 10</td><td>4</td></tr></tbody>
+          </table></div>
+          <p><strong>Why K<sub>5</sub> is non-planar:</strong> a simple planar graph with V &ge; 3 satisfies E &le; 3V &minus; 6. For K<sub>5</sub>, this would require 10 &le; 3(5) &minus; 6 = 9, a contradiction.</p>
+          <p><strong>Why K<sub>3,3</sub> is non-planar:</strong> a simple bipartite planar graph with V &ge; 3 satisfies the stronger bound E &le; 2V &minus; 4. For K<sub>3,3</sub>, this would require 9 &le; 2(6) &minus; 4 = 8, a contradiction.</p>
+          <p>These edge bounds follow from Euler&rsquo;s formula and the face handshaking theorem: for these connected, bridgeless graphs, each face in a hypothetical planar embedding has degree at least 3, or at least 4 in the bipartite case.</p>
+          <p class="worked-result"><strong>Both K<sub>3,3</sub> and K<sub>5</sub> are non-planar.</strong><br>No redrawing can remove every crossing while preserving their vertices and edges. Crossings in the diagrams are not additional vertices.</p>
+          <h4>Smallest Non-Planar Graphs: Vertices versus Edges</h4>
+          <p>For simple undirected graphs, the answer to &ldquo;smallest non-planar graph&rdquo; depends on what is being minimized:</p>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Two different minimum-size results</caption>
+            <thead><tr><th scope="col">Quantity minimized</th><th scope="col">Smallest possible value</th><th scope="col">Graph achieving it</th><th scope="col">Vertices</th><th scope="col">Edges</th></tr></thead>
+            <tbody>
+              <tr><td>Number of vertices</td><td>5</td><td>K<sub>5</sub></td><td>5</td><td>10</td></tr>
+              <tr><td>Number of edges</td><td>9</td><td>K<sub>3,3</sub></td><td>6</td><td>9</td></tr>
+            </tbody>
+          </table></div>
+          <p>Every simple graph with at most 4 vertices is a subgraph of the planar graph K<sub>4</sub>, so it is planar. Also, every simple graph with at most 8 edges is planar.</p>
+          <p class="worked-result"><strong>Fewest vertices: K<sub>5</sub> &mdash; 5 vertices, 10 edges.</strong><br><strong>Fewest edges: K<sub>3,3</sub> &mdash; 6 vertices, 9 edges.</strong></p>
+          <h4>Uniqueness at the Minimum Sizes</h4>
+          <ul>
+            <li><strong>Exactly 5 vertices:</strong> the only non-planar simple graph is K<sub>5</sub>, up to isomorphism. Every other simple graph on 5 vertices is planar.</li>
+            <li><strong>Exactly 9 edges:</strong> after removing isolated vertices, the only non-planar simple graph is K<sub>3,3</sub>, up to isomorphism. In particular, if isolated vertices are excluded, K<sub>3,3</sub> is the unique non-planar graph with 9 edges.</li>
+            <li><strong>Excluding K<sub>5</sub> and K<sub>3,3</sub>:</strong> every other non-planar simple graph with no isolated vertices has more than 5 vertices and more than 9 edges.</li>
+          </ul>
+          <p><strong>Qualification to the slide:</strong> isolated vertices must be accounted for. K<sub>3,3</sub> together with one isolated vertex is non-planar and has 7 vertices but still only 9 edges. Thus the unrestricted claim that every other non-planar graph has more than 9 edges is false.</p>
+        </section>
       </section>
       <section class="rule" id="eulers-formula" aria-labelledby="eulers-formula-heading">
         <div class="section-heading">
@@ -1893,6 +2012,42 @@
             <p><strong>V + F = E + 2</strong><br>8 + 5 = E + 2<br>E = 8 + 5 &minus; 2 = <strong>11</strong>.</p>
             <p class="worked-result"><strong>Answer: 11 edges.</strong></p>
             <p>The five faces already include the exterior face; do not add another face.</p>
+          </section>
+        </section>
+        <section class="subtopic" id="euler-minimum-degree-faces">
+          <h3>11.4 Solved Question: Minimum Degree and Number of Faces</h3>
+          <section class="practice-question" id="gate-2014-planar-faces-q40" aria-labelledby="gate-2014-planar-faces-q40-heading">
+            <h4 id="gate-2014-planar-faces-q40-heading">Q40. GATE CSE 2014 Set 3 &mdash; Question 52</h4>
+            <p><strong>Question:</strong> let &delta; denote the minimum degree of a vertex in a graph. For all planar graphs on n vertices with &delta; &ge; 3, which one of the following is <strong>true</strong>?</p>
+            <ol class="question-options" type="A">
+              <li>In any planar embedding, the number of faces is at least n/2 + 2.</li>
+              <li>In any planar embedding, the number of faces is less than n/2 + 2.</li>
+              <li>There is a planar embedding in which the number of faces is less than n/2 + 2.</li>
+              <li>There is a planar embedding in which the number of faces is at most n/(&delta; + 1).</li>
+            </ol>
+            <p><strong>Solution:</strong> let e be the number of edges, f the number of faces (including the exterior face), and c the number of connected components.</p>
+            <p><strong>1. Apply the handshaking theorem.</strong> Every vertex has degree at least 3, so:</p>
+            <p><strong>2e = &sum;<sub>v &isin; V</sub> deg(v) &ge; 3n &nbsp; &rArr; &nbsp; e &ge; 3n/2.</strong></p>
+            <p><strong>2. Use Euler&rsquo;s formula for a possibly disconnected graph.</strong></p>
+            <p><strong>n &minus; e + f = c + 1</strong><br>f = e &minus; n + c + 1<br>f &ge; 3n/2 &minus; n + c + 1 = <strong>n/2 + c + 1</strong>.</p>
+            <p><strong>3. Since c &ge; 1:</strong></p>
+            <p class="worked-result"><strong>f &ge; n/2 + c + 1 &ge; n/2 + 2.</strong><br><strong>Answer: A.</strong> The bound holds in every planar embedding, whether the graph is connected or disconnected.</p>
+            <p><strong>Why the other options fail:</strong> B and C contradict this lower bound. In D, &delta; &ge; 3 implies n/(&delta; + 1) &le; n/4, which is smaller than n/2 + 2.</p>
+            <p><strong>Embedding does not change the face count:</strong> for a fixed planar graph, f = e &minus; n + c + 1 depends only on e, n, and c. A different planar embedding cannot reduce f.</p>
+            <p><strong>The bound is tight:</strong> K<sub>4</sub> has n = 4, &delta; = 3, and f = 4 = n/2 + 2. More generally, equality holds for a connected planar graph in which every vertex has degree 3.</p>
+          </section>
+        </section>
+        <section class="subtopic" id="euler-bounded-faces-example">
+          <h3>11.5 Solved Question: Counting Bounded Faces</h3>
+          <section class="practice-question" id="gate-2012-bounded-faces-q41" aria-labelledby="gate-2012-bounded-faces-q41-heading">
+            <h4 id="gate-2012-bounded-faces-q41-heading">Q41. GATE CSE 2012 &mdash; Question 17</h4>
+            <p><strong>Question:</strong> let G be a simple undirected planar graph on 10 vertices with 15 edges. If G is a connected graph, then the number of <strong>bounded faces</strong> in any embedding of G on the plane is equal to:</p>
+            <ol class="question-options" type="A"><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+            <p><strong>Solution:</strong> G is connected, so C = 1. Euler&rsquo;s formula counts all faces, including the unbounded exterior face:</p>
+            <p><strong>V + F = E + 2</strong><br>10 + F = 15 + 2<br>F = <strong>7 total faces</strong>.</p>
+            <p>Exactly one face is unbounded. Therefore the number of bounded faces is <strong>F &minus; 1 = 7 &minus; 1 = 6</strong>.</p>
+            <p class="worked-result"><strong>Answer: D &mdash; 6 bounded faces.</strong></p>
+            <p><strong>Shortcut for a connected planar graph:</strong> bounded faces = E &minus; V + 1 = 15 &minus; 10 + 1 = 6. The count is the same in every planar embedding.</p>
           </section>
         </section>
       </section>
@@ -2485,6 +2640,259 @@
             <p class="worked-result"><strong>Answer: Yes, the sequence is graphic.</strong><br>The reduction reaches all zeros without any negative entry, so a simple graph with the original degree sequence exists.</p>
             <p><strong>Counting check:</strong> the original sequence has 9 entries and degree sum 26, so any realization has <strong>9 vertices and 13 edges</strong>. The degree-0 vertex is isolated, so the realization is disconnected.</p>
             <p><strong>Correction to the slide:</strong> reordering (0, 0, 1, 1, 0, 0) gives <strong>(1, 1, 0, 0, 0, 0)</strong>. Keep all six entries; the slide drops a zero. After the last reduction, five zeros remain.</p>
+          </section>
+        </section>
+      </section>
+      <section class="rule" id="maximal-maximum-minimal-minimum" aria-labelledby="extremal-sets-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">15</span>
+          <h2 id="extremal-sets-heading">Maximal, Maximum, Minimal, Minimum</h2>
+        </div>
+        <p>In optimization and graph theory, consider sets satisfying a property P. <strong>Maximum and minimum compare sizes across all valid sets; maximal and minimal compare inclusion.</strong> Here, size means the number of elements in a finite set.</p>
+        <section class="subtopic" id="extremal-set-definitions">
+          <h3>15.1 Definitions and Implications</h3>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Four different notions</caption>
+            <thead><tr><th scope="col">Term</th><th scope="col">Definition for a valid set S</th><th scope="col">Key idea</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Maximum</strong></td><td>S has the largest size among all sets satisfying P.</td><td>No valid set is larger.</td></tr>
+              <tr><td><strong>Maximal</strong></td><td>No proper superset of S satisfies P.</td><td>S cannot be extended while retaining P.</td></tr>
+              <tr><td><strong>Minimum</strong></td><td>S has the smallest size among all sets satisfying P.</td><td>No valid set is smaller.</td></tr>
+              <tr><td><strong>Minimal</strong></td><td>No proper subset of S satisfies P.</td><td>S cannot be reduced while retaining P.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="worked-result"><strong>Maximum &rArr; maximal, but maximal does not imply maximum.</strong><br><strong>Minimum &rArr; minimal, but minimal does not imply minimum.</strong></p>
+          <p><strong>Why:</strong> a valid proper superset of a maximum set would be larger, contradicting maximum size. A valid proper subset of a minimum set would be smaller, contradicting minimum size.</p>
+          <p>There may be multiple maximum or minimum sets with the same optimal size. Maximal sets can have different sizes, as can minimal sets. A set that fails P is not a candidate for any of these four classifications.</p>
+        </section>
+        <section class="subtopic" id="minimal-minimum-covering">
+          <h3>15.2 Minimal versus Minimum: Covering Example</h3>
+          <p>Let the base set be <strong>A = {1, 2, 3, 4, 5, 6}</strong>. Selecting an integer n covers n &minus; 1, n, and n + 1. Only elements within A need to be covered.</p>
+          <p><strong>Property P:</strong> a selected subset S of A must cover every element of A.</p>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Coverage supplied by each choice</caption>
+            <thead><tr><th scope="col">Selected integer</th><th scope="col">Elements of A covered</th></tr></thead>
+            <tbody><tr><td>1</td><td>{1, 2}</td></tr><tr><td>2</td><td>{1, 2, 3}</td></tr><tr><td>3</td><td>{2, 3, 4}</td></tr><tr><td>4</td><td>{3, 4, 5}</td></tr><tr><td>5</td><td>{4, 5, 6}</td></tr><tr><td>6</td><td>{5, 6}</td></tr></tbody>
+          </table></div>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Classify the subsets shown in the slide</caption>
+            <thead><tr><th scope="col">Selected subset S</th><th scope="col">Covers A?</th><th scope="col">Minimal?</th><th scope="col">Minimum?</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>{1, 4}</td><td>No</td><td>No</td><td>No</td><td>Covers only {1, 2, 3, 4, 5}; 6 is missing.</td></tr>
+              <tr><td>{1, 2, 3, 4, 5, 6}</td><td>Yes</td><td>No</td><td>No</td><td>Contains redundant choices; the proper subset {2, 5} already covers A.</td></tr>
+              <tr><td>{2, 5}</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Two choices cover all six elements, and no single choice can do so.</td></tr>
+              <tr><td>{1, 3, 4, 6}</td><td>Yes</td><td>No</td><td>No</td><td>Remove 3: {1, 4, 6} still covers A.</td></tr>
+              <tr><td>{1, 3, 5}</td><td>Yes</td><td>Yes</td><td>No</td><td>Every choice is essential, yet the valid set {2, 5} is smaller.</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Why {2, 5} is minimum:</strong> one selected integer covers at most three elements, so covering six elements requires at least two selections. Selecting 2 and 5 achieves this bound.</p>
+          <p><strong>Why {1, 3, 5} is minimal:</strong> removing 1 leaves element 1 uncovered; removing 3 leaves element 3 uncovered; removing 5 leaves elements 5 and 6 uncovered. No choice can be removed while retaining coverage.</p>
+          <p>For this covering property, removing more choices cannot restore a lost element. Thus checking every single-element removal is sufficient to establish minimality.</p>
+          <p class="worked-result"><strong>{2, 5}: both minimum and minimal.</strong><br><strong>{1, 3, 5}: minimal, but not minimum.</strong><br>Minimality means every selected element is necessary within that set; it does not guarantee the smallest possible size.</p>
+        </section>
+      </section>
+      <section class="rule" id="covering" aria-labelledby="covering-heading">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">16</span><h2 id="covering-heading">Covering</h2></div>
+        <section class="subtopic" id="covering-incidence">
+          <h3>16.1 When a Vertex and an Edge Cover Each Other</h3>
+          <p>Given a graph G, a vertex v and an edge e <strong>cover each other</strong> if e is incident to v; that is, v is an endpoint of e.</p>
+          <ul>
+            <li>In a simple undirected graph, a vertex v covers <strong>all edges incident to it</strong>, so it covers exactly <strong>deg(v) edges</strong>.</li>
+            <li>An edge e = {u, v} covers <strong>exactly two vertices</strong>: its endpoints u and v.</li>
+          </ul>
+          <p class="worked-result"><strong>A vertex covers its incident edges; an edge covers its endpoints.</strong></p>
+        </section>
+        <section class="subtopic" id="covering-example">
+          <h3>16.2 Example: Edges Covered by Each Vertex</h3>
+          <figure class="graph-figure"><svg viewBox="0 0 465 245" role="img" aria-labelledby="covering-graph-title covering-graph-caption"><title id="covering-graph-title">Seven-vertex graph illustrating vertex and edge coverage</title><g fill="none" stroke="#667085" stroke-width="2.3">
+<path data-ends="1-2" d="M 60 55 L 175 55"/>
+<path data-ends="2-3" d="M 175 55 L 290 55"/>
+<path data-ends="1-5" d="M 60 55 L 175 185"/>
+<path data-ends="2-5" d="M 175 55 L 175 185"/>
+<path data-ends="2-6" d="M 175 55 L 290 185"/>
+<path data-ends="3-5" d="M 290 55 L 175 185"/>
+<path data-ends="3-6" d="M 290 55 L 290 185"/>
+<path data-ends="4-5" d="M 60 185 L 175 185"/>
+<path data-ends="5-6" d="M 175 185 L 290 185"/>
+<path data-ends="6-7" d="M 290 185 L 405 185"/>
+</g>
+<circle cx="60" cy="55" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="60" y="61" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">1</text>
+<circle cx="175" cy="55" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="175" y="61" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">2</text>
+<circle cx="290" cy="55" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="290" y="61" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">3</text>
+<circle cx="60" cy="185" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="60" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">4</text>
+<circle cx="175" cy="185" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="175" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">5</text>
+<circle cx="290" cy="185" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="290" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">6</text>
+<circle cx="405" cy="185" r="21" fill="#a5d4ff" stroke="#344054" stroke-width="1.5"/><text x="405" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#111">7</text>
+</svg><figcaption id="covering-graph-caption">An edge ij joins vertices i and j. Crossings without a marked vertex are not endpoints.</figcaption></figure>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Coverage table for the seven-vertex graph</caption>
+            <thead><tr><th scope="col">Vertex</th><th scope="col">Edges covered</th><th scope="col">Degree</th></tr></thead>
+            <tbody><tr><td>1</td><td>12, 15</td><td>2</td></tr>
+<tr><td>2</td><td>12, 23, 25, 26</td><td>4</td></tr>
+<tr><td>3</td><td>23, 35, 36</td><td>3</td></tr>
+<tr><td>4</td><td>45</td><td>1</td></tr>
+<tr><td>5</td><td>15, 25, 35, 45, 56</td><td>5</td></tr>
+<tr><td>6</td><td>26, 36, 56, 67</td><td>4</td></tr>
+<tr><td>7</td><td>67</td><td>1</td></tr></tbody>
+          </table></div>
+          <p>For example, vertex 5 covers edges 15, 25, 35, 45, and 56. Edge 67 covers vertices 6 and 7.</p>
+        </section>
+        <section class="subtopic" id="covering-related-concepts">
+          <h3>16.3 Clique, Independent Set, Vertex Cover, Edge Cover, and Matching</h3>
+          <p>The first three concepts are <strong>sets of vertices</strong>; the last two are <strong>sets of edges</strong>.</p>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Definitions and examples from the graph above</caption>
+            <thead><tr><th scope="col">Concept</th><th scope="col">Selects</th><th scope="col">Required property</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Clique</strong></td><td>Vertices</td><td>Every pair of distinct selected vertices is adjacent.</td><td>{2, 3, 5}: edges 23, 25, and 35 all exist.</td></tr>
+              <tr><td><strong>Independent set</strong></td><td>Vertices</td><td>Selected vertices are pairwise non-adjacent.</td><td>{1, 4, 7}: no edge joins any pair.</td></tr>
+              <tr><td><strong>Vertex cover</strong></td><td>Vertices</td><td>Every edge has at least one endpoint in the selected set.</td><td>{2, 3, 5, 6} covers every edge.</td></tr>
+              <tr><td><strong>Edge cover</strong></td><td>Edges</td><td>Every vertex is an endpoint of at least one selected edge.</td><td>{12, 35, 45, 67} covers all seven vertices.</td></tr>
+              <tr><td><strong>Matching</strong></td><td>Edges</td><td>Selected edges are pairwise non-adjacent: no two share an endpoint.</td><td>{12, 35, 67} has no shared endpoints.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="worked-result"><strong>Vertex cover: select vertices to cover all edges.</strong><br><strong>Edge cover: select edges to cover all vertices.</strong><br><strong>Matching: select edges that share no endpoints.</strong></p>
+          <p>An edge cover may contain adjacent edges, as 35 and 45 do above. A matching need not cover every vertex: vertex 4 is uncovered by the displayed matching.</p>
+          <p>An isolated vertex cannot be covered by any edge, so a graph with an isolated vertex has <strong>no edge cover</strong>. Isolated vertices do not need to be included in a vertex cover because they have no incident edges.</p>
+          <p>These definitions do not require optimal size. Terms such as <strong>minimum vertex cover</strong>, <strong>minimum edge cover</strong>, <strong>maximum clique</strong>, and <strong>maximum matching</strong> add a size requirement; minimal and maximal instead refer to inclusion, as in Section 15.</p>
+        </section>
+        <section class="subtopic" id="covering-clique-independent-examples">
+          <h3>16.4 Clique and Independent Set Examples</h3>
+          <p>All examples below use the <a href="#covering-example">seven-vertex graph in 16.2</a>. Sets need not be maximum or maximal to satisfy these definitions.</p>
+          <div class="table-wrap"><table class="truth-table"><caption>Cliques</caption><thead><tr><th scope="col">Vertex set</th><th scope="col">Clique?</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>{2, 3}</td><td>Yes</td><td>Edge 23 exists.</td></tr><tr><td>{1}</td><td>Yes</td><td>A singleton has no pair that can violate the condition.</td></tr><tr><td>{1, 2, 5}</td><td>Yes</td><td>Edges 12, 15, and 25 form a triangle.</td></tr><tr><td>{2, 3, 5, 6}</td><td>Yes</td><td>All six pairwise edges exist; these vertices induce K<sub>4</sub>.</td></tr><tr><td>{6, 7}</td><td>Yes</td><td>Edge 67 exists.</td></tr><tr><td>{2, 5, 6}</td><td>Yes</td><td>Edges 25, 26, and 56 form a triangle.</td></tr></tbody></table></div>
+          <p><strong>A clique induces a complete subgraph K<sub>m</sub></strong>, where m is the number of selected vertices. Every pair must be adjacent.</p>
+          <div class="table-wrap"><table class="truth-table"><caption>Independent sets</caption><thead><tr><th scope="col">Vertex set</th><th scope="col">Independent?</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>{1, 3}</td><td>Yes</td><td>No edge 13.</td></tr><tr><td>{1, 5}</td><td>No</td><td>Edge 15 joins the selected vertices.</td></tr><tr><td>{1, 4, 3}</td><td>Yes</td><td>No selected pair is adjacent.</td></tr><tr><td>{1, 4, 3, 7}</td><td>Yes</td><td>No selected pair is adjacent.</td></tr><tr><td>{2, 4, 7}</td><td>Yes</td><td>No selected pair is adjacent.</td></tr></tbody></table></div>
+        </section>
+        <section class="subtopic" id="covering-cover-examples">
+          <h3>16.5 Vertex Cover and Edge Cover Examples</h3>
+          <p><strong>Vertex cover:</strong> select vertices so every edge has at least one selected endpoint.</p>
+          <div class="table-wrap"><table class="truth-table"><caption>Vertex covers</caption><thead><tr><th scope="col">Vertex set</th><th scope="col">Vertex cover?</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>{1, 2, 3, 4, 5, 6, 7}</td><td>Yes</td><td>All vertices certainly cover all edges.</td></tr><tr><td>{1, 5, 3, 6}</td><td>Yes</td><td>Every edge has a selected endpoint.</td></tr><tr><td>{1, 4, 3, 5, 6}</td><td>Yes</td><td>Every edge has a selected endpoint.</td></tr><tr><td>{1, 4, 5, 3, 7}</td><td>No</td><td>Edge 26 is uncovered: neither 2 nor 6 is selected.</td></tr><tr><td>{2, 5, 6}</td><td>Yes</td><td>Every edge has an endpoint in {2, 5, 6}.</td></tr></tbody></table></div>
+          <p><strong>Edge cover:</strong> select edges so every vertex is an endpoint of at least one selected edge.</p>
+          <div class="table-wrap"><table class="truth-table"><caption>Edge covers</caption><thead><tr><th scope="col">Edge set</th><th scope="col">Edge cover?</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>All edges E</td><td>Yes</td><td>Every vertex in this graph has an incident edge.</td></tr><tr><td>{12, 45, 36, 67}</td><td>Yes</td><td>Endpoints together include every vertex 1 through 7.</td></tr><tr><td>{12, 36, 45}</td><td>No</td><td>Vertex 7 is uncovered.</td></tr><tr><td>{12, 23, 45, 36, 67}</td><td>Yes</td><td>All seven vertices are covered; selected edges may share endpoints.</td></tr></tbody></table></div>
+          <p class="worked-result"><strong>To disprove a vertex cover, find one uncovered edge.</strong><br><strong>To disprove an edge cover, find one uncovered vertex.</strong></p>
+        </section>
+        <section class="subtopic" id="covering-matching-examples">
+          <h3>16.6 Matching Examples</h3>
+          <p>A matching is a set of <strong>pairwise non-adjacent edges</strong>: no endpoint may occur in two selected edges.</p>
+          <div class="table-wrap"><table class="truth-table"><caption>Matchings</caption><thead><tr><th scope="col">Edge set</th><th scope="col">Matching?</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>{12, 23}</td><td>No</td><td>Edges 12 and 23 share vertex 2.</td></tr><tr><td>{12, 45}</td><td>Yes</td><td>The two edges share no endpoint.</td></tr><tr><td>{12}</td><td>Yes</td><td>A single edge is always a matching.</td></tr><tr><td>{12, 45, 36}</td><td>Yes</td><td>The six endpoints are all distinct; vertex 7 may remain unmatched.</td></tr><tr><td>{12, 45, 35, 67}</td><td>No</td><td>Edges 45 and 35 share vertex 5.</td></tr></tbody></table></div>
+          <p class="worked-result"><strong>A matching can leave vertices uncovered.</strong><br>An edge cover must cover every vertex, but may contain edges with common endpoints.</p>
+        </section>
+        <section class="subtopic" id="clique-independence-numbers">
+          <h3>16.7 Clique Number and Independence Number</h3>
+          <p>A <strong>clique</strong> is a set of pairwise adjacent vertices; its induced subgraph is a complete graph K<sub>m</sub>. The <strong>clique number</strong>, denoted <strong>&omega;(G)</strong> (omega of G), is the size of a <strong>maximum clique</strong>.</p>
+          <p>An <strong>independent set</strong>, also called a <strong>stable set</strong>, is a set of pairwise non-adjacent vertices. The <strong>independence number</strong>, or <strong>stability number</strong>, denoted <strong>&alpha;(G)</strong> (alpha of G), is the size of a <strong>maximum independent set</strong>.</p>
+          <p class="worked-result"><strong>&omega;(G) = largest clique size.</strong><br><strong>&alpha;(G) = largest independent-set size.</strong><br>These numbers refer to maximum sets; a merely maximal set may be smaller.</p>
+          <p>The empty set and every singleton satisfy both pairwise conditions: neither contains a pair that could violate the definition. Under this convention the empty set is a clique of size 0 and an independent set of size 0.</p>
+        </section>
+        <section class="subtopic" id="clique-independence-optimal-examples">
+          <h3>16.8 Maximal versus Maximum in the Seven-Vertex Graph</h3>
+          <p>Use the <a href="#covering-example">graph in 16.2</a>.</p>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Clique examples from the slide</caption>
+            <thead><tr><th scope="col">Vertex set</th><th scope="col">Classification</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>&empty;, {1}, {2}</td><td>Cliques</td><td>No pair violates adjacency.</td></tr>
+              <tr><td>{1, 2}, {1, 5}</td><td>Cliques</td><td>Edges 12 and 15 exist.</td></tr>
+              <tr><td>{1, 3}</td><td>Not a clique</td><td>Edge 13 does not exist.</td></tr>
+              <tr><td>{2, 3, 6}</td><td>Clique, not maximal</td><td>Vertex 5 can be added.</td></tr>
+              <tr><td>{1, 2, 5}</td><td>Maximal clique, not maximum</td><td>No outside vertex is adjacent to all three, but a clique of size 4 exists.</td></tr>
+              <tr><td>{2, 3, 5, 6}</td><td>Maximum clique (also maximal)</td><td>All six pairwise edges exist.</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Why &omega;(G) = 4:</strong> {2, 3, 5, 6} is a clique of size 4. Vertices 1, 4, and 7 have degrees 2, 1, and 1, so none can belong to a clique of size 5, whose members would each need at least four neighbours. The remaining four vertices cannot form a 5-clique.</p>
+          <div class="table-wrap"><table class="truth-table">
+            <caption>Independent-set examples from the slide</caption>
+            <thead><tr><th scope="col">Vertex set</th><th scope="col">Classification</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>&empty;, {1}, {2}</td><td>Independent sets</td><td>No pair violates non-adjacency.</td></tr>
+              <tr><td>{1, 3}, {2, 7}</td><td>Independent sets</td><td>No edge joins either selected pair.</td></tr>
+              <tr><td>{2, 6}</td><td>Not independent</td><td>Edge 26 exists.</td></tr>
+              <tr><td>{4, 6, 7}</td><td>Not independent</td><td>Edge 67 exists.</td></tr>
+              <tr><td>{5, 7}</td><td>Maximal independent set, not maximum</td><td>Every outside vertex is adjacent to 5 or 7, so none can be added.</td></tr>
+              <tr><td>{2, 4, 7}</td><td>Maximal independent set, not maximum</td><td>Vertices 1, 3, and 6 are adjacent to 2; vertex 5 is adjacent to 2 or 4. No vertex can be added.</td></tr>
+              <tr><td>{1, 3, 4, 7}</td><td>Maximum independent set (also maximal)</td><td>Four pairwise non-adjacent vertices.</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Why &alpha;(G) = 4:</strong> {1, 3, 4, 7} is independent. An independent set can contain at most one vertex from the clique {2, 3, 5, 6}, plus at most the three other vertices {1, 4, 7}. Thus it cannot have more than four vertices.</p>
+          <p class="worked-result"><strong>&omega;(G) = 4 and &alpha;(G) = 4.</strong><br>Maximal independent sets here can have sizes 2, 3, or 4, illustrating that maximal does not mean maximum.</p>
+        </section>
+        <section class="subtopic" id="cycle-clique-independence">
+          <h3>16.9 Clique and Independence Numbers of Cycles</h3>
+          <section class="practice-question" id="cycle-clique-independence-q43" aria-labelledby="cycle-clique-independence-q43-heading">
+            <h4 id="cycle-clique-independence-q43-heading">Q43. Find &alpha;(C<sub>n</sub>) and &omega;(C<sub>n</sub>)</h4>
+            <p><strong>Question:</strong> what are the independence number and clique number of the simple cycle graph C<sub>n</sub>, for n &ge; 3?</p>
+            <div class="graph-examples"><figure class="graph-figure"><svg viewBox="0 0 260 245" role="img" aria-labelledby="independent-cycle-3-title independent-cycle-3-caption"><title id="independent-cycle-3-title">Cycle C3 with a maximum independent set highlighted</title><g fill="none" stroke="#667085" stroke-width="2.5">
+<path d="M 130.00 35.00 L 203.61 162.50"/>
+<path d="M 203.61 162.50 L 56.39 162.50"/>
+<path d="M 56.39 162.50 L 130.00 35.00"/>
+</g>
+<circle cx="130.00" cy="35.00" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="40.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+<circle cx="203.61" cy="162.50" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="203.61" y="167.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+<circle cx="56.39" cy="162.50" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="56.39" y="167.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+</svg><figcaption id="independent-cycle-3-caption">C<sub>3</sub>: &alpha; = 1, &omega; = 3. Pink vertices form a maximum independent set.</figcaption></figure>
+<figure class="graph-figure"><svg viewBox="0 0 260 245" role="img" aria-labelledby="independent-cycle-4-title independent-cycle-4-caption"><title id="independent-cycle-4-title">Cycle C4 with a maximum independent set highlighted</title><g fill="none" stroke="#667085" stroke-width="2.5">
+<path d="M 130.00 35.00 L 215.00 120.00"/>
+<path d="M 215.00 120.00 L 130.00 205.00"/>
+<path d="M 130.00 205.00 L 45.00 120.00"/>
+<path d="M 45.00 120.00 L 130.00 35.00"/>
+</g>
+<circle cx="130.00" cy="35.00" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="40.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+<circle cx="215.00" cy="120.00" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="215.00" y="125.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+<circle cx="130.00" cy="205.00" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="210.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+<circle cx="45.00" cy="120.00" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="45.00" y="125.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">4</text>
+</svg><figcaption id="independent-cycle-4-caption">C<sub>4</sub>: &alpha; = 2, &omega; = 2. Pink vertices form a maximum independent set.</figcaption></figure>
+<figure class="graph-figure"><svg viewBox="0 0 260 245" role="img" aria-labelledby="independent-cycle-5-title independent-cycle-5-caption"><title id="independent-cycle-5-title">Cycle C5 with a maximum independent set highlighted</title><g fill="none" stroke="#667085" stroke-width="2.5">
+<path d="M 130.00 35.00 L 210.84 93.73"/>
+<path d="M 210.84 93.73 L 179.96 188.77"/>
+<path d="M 179.96 188.77 L 80.04 188.77"/>
+<path d="M 80.04 188.77 L 49.16 93.73"/>
+<path d="M 49.16 93.73 L 130.00 35.00"/>
+</g>
+<circle cx="130.00" cy="35.00" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="40.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+<circle cx="210.84" cy="93.73" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="210.84" y="98.73" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+<circle cx="179.96" cy="188.77" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="179.96" y="193.77" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+<circle cx="80.04" cy="188.77" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="80.04" y="193.77" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">4</text>
+<circle cx="49.16" cy="93.73" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="49.16" y="98.73" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">5</text>
+</svg><figcaption id="independent-cycle-5-caption">C<sub>5</sub>: &alpha; = 2, &omega; = 2. Pink vertices form a maximum independent set.</figcaption></figure>
+<figure class="graph-figure"><svg viewBox="0 0 260 245" role="img" aria-labelledby="independent-cycle-6-title independent-cycle-6-caption"><title id="independent-cycle-6-title">Cycle C6 with a maximum independent set highlighted</title><g fill="none" stroke="#667085" stroke-width="2.5">
+<path d="M 130.00 35.00 L 203.61 77.50"/>
+<path d="M 203.61 77.50 L 203.61 162.50"/>
+<path d="M 203.61 162.50 L 130.00 205.00"/>
+<path d="M 130.00 205.00 L 56.39 162.50"/>
+<path d="M 56.39 162.50 L 56.39 77.50"/>
+<path d="M 56.39 77.50 L 130.00 35.00"/>
+</g>
+<circle cx="130.00" cy="35.00" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="40.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+<circle cx="203.61" cy="77.50" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="203.61" y="82.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+<circle cx="203.61" cy="162.50" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="203.61" y="167.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+<circle cx="130.00" cy="205.00" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="130.00" y="210.00" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">4</text>
+<circle cx="56.39" cy="162.50" r="17" fill="#fbcfe8" stroke="#344054" stroke-width="1.5"/><text x="56.39" y="167.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">5</text>
+<circle cx="56.39" cy="77.50" r="17" fill="#e4e7ec" stroke="#344054" stroke-width="1.5"/><text x="56.39" y="82.50" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">6</text>
+</svg><figcaption id="independent-cycle-6-caption">C<sub>6</sub>: &alpha; = 3, &omega; = 2. Pink vertices form a maximum independent set.</figcaption></figure></div>
+            <p><strong>Independence number:</strong> select alternate vertices around the cycle. This gives n/2 vertices for even n, and (n &minus; 1)/2 for odd n.</p>
+            <p>For the upper bound, each selected vertex must have an unselected successor around the cycle. Different selected vertices have different successors, so the number selected is at most the number unselected: 2|S| &le; n. The alternating selection achieves this bound rounded down.</p>
+            <p><strong>Clique number:</strong> C<sub>3</sub> is K<sub>3</sub>, so its clique number is 3. For n &ge; 4, a cycle has no triangle, but contains an edge, so its largest clique has size 2.</p>
+            <p class="worked-result"><strong>&alpha;(C<sub>n</sub>) = &lfloor;n/2&rfloor;, for n &ge; 3.</strong><br><strong>&omega;(C<sub>3</sub>) = 3.</strong><br><strong>&omega;(C<sub>n</sub>) = 2, for n &ge; 4.</strong></p>
+            <p><strong>Correction to the slide:</strong> the triangle exception is n = 3; the rule &omega; = 2 starts at n = 4.</p>
+          </section>
+        </section>
+        <section class="subtopic" id="complete-graph-smaller-cliques">
+          <h3>16.10 Complete Graphs Contain Smaller Complete Subgraphs</h3>
+          <section class="practice-question" id="complete-subgraph-q44" aria-labelledby="complete-subgraph-q44-heading">
+            <h4 id="complete-subgraph-q44-heading">Q44. True or False: K<sub>n</sub> Contains K<sub>n&minus;1</sub></h4>
+            <p><strong>Statement:</strong> a complete graph K<sub>n</sub> contains a complete subgraph K<sub>n&minus;1</sub> (for n &ge; 2).</p>
+            <p><strong>Proof:</strong> choose any n &minus; 1 vertices of K<sub>n</sub>. Every pair of chosen vertices remains adjacent because every pair in K<sub>n</sub> is adjacent. The subgraph induced by these vertices is therefore K<sub>n&minus;1</sub>.</p>
+            <figure class="graph-figure">
+              <svg viewBox="0 0 340 290" role="img" aria-labelledby="complete-subgraph-example-title complete-subgraph-example-caption">
+                <title id="complete-subgraph-example-title">K4 on a, b, c, d with the triangle on a, c, d highlighted</title>
+                <g fill="none" stroke="#98a2b3" stroke-width="2.3"><path data-ends="a-b" d="M 65 50 L 275 50"/><path data-ends="b-c" d="M 275 50 L 65 235"/><path data-ends="b-d" d="M 275 50 L 275 235"/></g>
+                <g fill="none" stroke="#175cd3" stroke-width="4"><path data-ends="a-c" d="M 65 50 L 65 235"/><path data-ends="c-d" d="M 65 235 L 275 235"/><path data-ends="a-d" d="M 65 50 L 275 235"/></g>
+                <g stroke="#344054" stroke-width="1.5"><circle cx="65" cy="50" r="20" fill="#bae6fd"/><circle cx="275" cy="50" r="20" fill="#e4e7ec"/><circle cx="65" cy="235" r="20" fill="#bae6fd"/><circle cx="275" cy="235" r="20" fill="#bae6fd"/></g>
+                <g fill="#111" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="65" y="56">a</text><text x="275" y="56">b</text><text x="65" y="241">c</text><text x="275" y="241">d</text></g>
+              </svg>
+              <figcaption id="complete-subgraph-example-caption">K<sub>4</sub> contains K<sub>3</sub>: the blue edges on {a, c, d} form a triangle. Delete b and its incident edges to leave this K<sub>3</sub>.</figcaption>
+            </figure>
+            <p class="worked-result"><strong>Answer: True.</strong><br>More generally, K<sub>n</sub> contains an induced K<sub>m</sub> for every 1 &le; m &le; n.</p>
           </section>
         </section>
       </section>

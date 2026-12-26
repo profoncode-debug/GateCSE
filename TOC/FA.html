@@ -36,7 +36,7 @@
     li + li { margin-top: 6px; }
     .sidebar a.sub-link { padding-left: 25px; color: var(--muted); font-size: 12.5px; }
     .sidebar a.question-link { padding-left: 40px; color: var(--muted); font-size: 12px; }
-    .sidebar a.question-link.important-question { color: #7c3aed; font-weight: 750; }
+    .sidebar a.important-question { color: #7c3aed; font-weight: 750; }
     .subtopic { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 82px; }
     h3 { margin: 0 0 12px; font-size: 18px; }
     .table-wrap { overflow-x: auto; margin: 14px 0; }
@@ -106,6 +106,42 @@
         <a class="sub-link" href="#a-count-mod-3-dfa">2.15 Number of a's Divisible by 3</a>
         <a class="sub-link" href="#binary-mod-3-dfa">2.16 Binary Value Divisible by 3</a>
         <a class="sub-link" href="#binary-mod-4-dfa">2.17 Binary Value Divisible by 4</a>
+        <a class="sub-link" href="#second-from-left-a-dfa">2.18 Second Symbol from Left Is a</a>
+        <a class="sub-link important-question" href="#second-last-a-dfa">2.19 Second-Last Symbol Is a</a>
+        <a class="sub-link important-question" href="#third-last-a-dfa">2.20 Third Symbol from Right Is a</a>
+        <a class="sub-link important-question" href="#nth-from-right-a-dfa">2.21 nth Symbol from Right Is a: General Rule</a>
+        <a class="sub-link" href="#all-strings-dfa">2.22 All Strings: &Sigma;*</a>
+        <a class="sub-link" href="#nonempty-strings-dfa">2.23 Nonempty Strings: &Sigma;<sup>+</sup></a>
+        <a class="sub-link" href="#except-length-one-dfa">2.24 All Strings Except a and b</a>
+        <a href="#complementing-dfa">3. Complementing a DFA</a>
+        <a class="sub-link" href="#does-not-contain-abb-dfa">3.1 Strings Not Containing abb</a>
+        <a href="#extended-transition-function">4. Extended Transition Function</a>
+        <a class="sub-link" href="#extended-transition-definition">4.1 Definition</a>
+        <a class="sub-link" href="#extended-transition-example">4.2 Worked Example</a>
+        <a href="#product-dfas">5. Product DFA's</a>
+        <a class="sub-link" href="#language-accepted-by-dfa">5.1 Language Accepted by a DFA</a>
+        <a class="sub-link" href="#product-dfa-construction">5.2 Product Construction</a>
+        <a class="sub-link" href="#product-dfa-intersection-example">5.3 Worked Example: Intersection</a>
+        <a class="sub-link important-question" href="#product-dfa-summary">5.4 Product DFA Summary: GATE Shortcut</a>
+        <a href="#dfa-minimization">6. DFA Minimization</a>
+        <a class="sub-link" href="#dfa-minimization-example">6.1 Worked Example</a>
+        <a class="sub-link" href="#dfa-minimization-example-two">6.2 Worked Example: States 0 to 5</a>
+        <a class="sub-link important-question" href="#gate-2024-dfa-minimization">6.3 GATE 2024: Distinguishable States</a>
+        <a class="sub-link important-question" href="#partition-refinement-algorithm">6.4 Hopcroft's Partition Algorithm: Idea</a>
+        <a class="sub-link" href="#partition-refinement-pqrs">6.5 Partition Refinement: p, q, r, s</a>
+        <a href="#nondeterministic-finite-automata">7. Nondeterministic Finite Automata (NFA's)</a>
+        <a class="sub-link" href="#nfa-definition">7.1 Introduction and Definition</a>
+        <a class="sub-link" href="#nfa-epsilon-transitions">7.2 &epsilon;-Transitions</a>
+        <a class="sub-link" href="#nfa-epsilon-example">7.3 Example: Accepting 00</a>
+        <a href="#construction-of-nfas">8. Construction of NFA's</a>
+        <a class="sub-link" href="#starts-with-a-nfa">8.1 Strings Starting with a</a>
+        <a class="sub-link" href="#starts-with-ab-nfa">8.2 Strings Starting with ab</a>
+        <a class="sub-link" href="#contains-a-nfa">8.3 Strings Containing a</a>
+        <a class="sub-link" href="#ends-with-a-nfa">8.4 Strings Ending with a</a>
+        <a class="sub-link" href="#ends-with-01-nfa">8.5 Strings Ending with 01</a>
+        <a class="sub-link" href="#second-from-left-a-nfa">8.6 Second Symbol from Left Is a</a>
+        <a class="sub-link" href="#second-from-right-a-nfa">8.7 Second Symbol from Right Is a</a>
+        <a class="sub-link" href="#third-from-right-a-nfa">8.8 Third Symbol from Right Is a</a>
       </nav>
     </aside>
     <main>
@@ -826,6 +862,1254 @@
               </g>
             </svg>
           </figure>
+        </section>
+        <section class="subtopic" id="second-from-left-a-dfa" aria-labelledby="second-from-left-a-dfa-heading">
+          <h3 id="second-from-left-a-dfa-heading">2.18 Second Symbol from Left Is a</h3>
+          <p>Construct a <strong>minimal DFA</strong> over &Sigma; = {a, b} for L = {w &isin; &Sigma;* | the second symbol from the left in w is a}.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 330" role="img" aria-labelledby="second-from-left-a-dfa-title">
+              <title id="second-from-left-a-dfa-title">Minimal four-state DFA: q0 reads a or b to q1; q1 reads a to accepting q2 or b to Dead; q2 and Dead loop on a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 150 H 66" />
+                <path d="M 132 150 H 286" />
+                <path d="M 350 139 L 530 87" />
+                <path d="M 350 163 L 530 237" />
+                <path d="M 542 54 C 495 -20 625 -20 578 54" />
+                <path d="M 542 224 C 495 145 625 145 578 224" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="150" r="32" />
+                <circle cx="320" cy="150" r="32" />
+                <circle cx="560" cy="80" r="32" />
+                <circle cx="560" cy="80" r="25" />
+                <circle cx="560" cy="250" r="32" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="156">q0</text>
+                <text x="320" y="156">q1</text>
+                <text x="560" y="86">q2</text>
+                <text x="560" y="256">Dead</text>
+                <text x="210" y="134">a, b</text>
+                <text x="435" y="101">a</text>
+                <text x="435" y="217">b</text>
+                <text x="560" y="17">a, b</text>
+                <text x="560" y="181">a, b</text>
+              </g>
+            </svg>
+            <figcaption>After the first symbol, the second symbol decides acceptance. All later symbols are unrestricted.</figcaption>
+          </figure>
+          <p class="worked-result"><strong>Minimum states: 4.</strong> If the second symbol is a, enter the accepting state and remain there on a or b. If it is b, enter the dead state: no suffix can fix the second symbol. Strings of length less than 2 are rejected.</p>
+        </section>
+        <section class="subtopic" id="second-last-a-dfa" aria-labelledby="second-last-a-dfa-heading">
+          <h3 id="second-last-a-dfa-heading">2.19 Second-Last Symbol Is a</h3>
+          <p>Construct a <strong>minimal DFA</strong> over &Sigma; = {a, b} for L = {w &isin; &Sigma;* | the second-last symbol in w is a}.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 440" role="img" aria-labelledby="second-last-a-dfa-title">
+              <title id="second-last-a-dfa-title">Minimal four-state DFA for strings whose second-last symbol is a. Start state q0; accepting states q2 and q3.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 100 H 124" />
+                <path d="M 194 100 H 474" />
+                <path d="M 510 134 V 314" />
+                <path d="M 476 350 H 196" />
+                <path d="M 160 316 V 136" />
+                <path d="M 480 115 Q 270 165 175 319" />
+                <path d="M 190 335 Q 400 285 495 131" />
+                <path d="M 141 72 C 90 -5 230 -5 179 72" />
+                <path d="M 538 331 C 650 265 650 435 538 369" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="160" cy="100" r="34" />
+                <circle cx="510" cy="100" r="34" />
+                <circle cx="510" cy="350" r="34" />
+                <circle cx="510" cy="350" r="27" />
+                <circle cx="160" cy="350" r="34" />
+                <circle cx="160" cy="350" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="160" y="106">q0</text>
+                <text x="510" y="106">q1</text>
+                <text x="510" y="356">q2</text>
+                <text x="160" y="356">q3</text>
+                <text x="335" y="84">a</text>
+                <text x="530" y="229">a</text>
+                <text x="335" y="375">b</text>
+                <text x="140" y="229">b</text>
+                <text x="285" y="193">b</text>
+                <text x="390" y="277">a</text>
+                <text x="160" y="15">b</text>
+                <text x="635" y="356">a</text>
+              </g>
+            </svg>
+            <figcaption>q0: no a among the last two positions; q1: ends in a but is not yet accepted; q2: ends in aa; q3: ends in ab.</figcaption>
+          </figure>
+          <p class="worked-result"><strong>Minimum states: 4.</strong> The accepting states are q2 and q3, corresponding to endings aa and ab. Keep updating the last two symbols as input arrives. Strings of length less than 2 are rejected.</p>
+        </section>
+        <section class="subtopic" id="third-last-a-dfa" aria-labelledby="third-last-a-dfa-heading">
+          <h3 id="third-last-a-dfa-heading">2.20 Third Symbol from Right Is a</h3>
+          <p>Construct a <strong>minimal DFA</strong> over &Sigma; = {a, b} for L = {w &isin; &Sigma;* | the third symbol from the right in w is a}.</p>
+          <p>Remember the <strong>last three symbols</strong>. Label each state by a three-symbol window xyz. On reading c &isin; {a, b}, shift the window: <strong>&delta;(xyz, c) = yzc</strong>. Start at bbb, treating missing initial symbols as b so that strings shorter than 3 are rejected.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 800 700" role="img" aria-labelledby="third-last-a-dfa-title">
+              <title id="third-last-a-dfa-title">Eight-state minimal DFA remembering the last three symbols, starting at bbb and accepting aaa, aab, aba and abb. Every transition drops the oldest symbol and appends the input.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 165 50 L 238 78" />
+                <path d="M 304 90 H 474" />
+                <path d="M 535 115 L 625 205" />
+                <path d="M 650 264 V 414" />
+                <path d="M 625 475 L 535 565" />
+                <path d="M 476 590 H 306" />
+                <path d="M 245 565 L 155 475" />
+                <path d="M 130 416 V 266" />
+                <path d="M 155 205 L 245 115" />
+                <path d="M 251 62 C 200 -15 340 -15 289 62" />
+                <path d="M 678 431 C 775 370 775 530 678 469" />
+                <path d="M 477 100 Q 220 170 155 425" />
+                <path d="M 633 260 Q 595 425 527 560" />
+                <path d="M 477 580 Q 240 540 151 258" />
+                <path d="M 303 580 Q 540 550 629 258" />
+                <path d="M 140 483 Q 150 595 237 585" />
+                <path d="M 147 200 Q 270 110 475 90" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="270" cy="90" r="34" />
+                <circle cx="510" cy="90" r="34" />
+                <circle cx="650" cy="230" r="34" />
+                <circle cx="650" cy="450" r="34" /><circle cx="650" cy="450" r="27" />
+                <circle cx="510" cy="590" r="34" /><circle cx="510" cy="590" r="27" />
+                <circle cx="270" cy="590" r="34" /><circle cx="270" cy="590" r="27" />
+                <circle cx="130" cy="450" r="34" />
+                <circle cx="130" cy="230" r="34" /><circle cx="130" cy="230" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="270" y="96">bbb</text><text x="510" y="96">bba</text>
+                <text x="650" y="236">baa</text><text x="650" y="456">aaa</text>
+                <text x="510" y="596">aab</text><text x="270" y="596">aba</text>
+                <text x="130" y="456">bab</text><text x="130" y="236">abb</text>
+                <text x="390" y="74">a</text><text x="596" y="150">a</text>
+                <text x="670" y="345">a</text><text x="596" y="530">b</text>
+                <text x="390" y="615">a</text><text x="213" y="510">b</text>
+                <text x="110" y="345">b</text><text x="192" y="150">b</text>
+                <text x="270" y="15">b</text><text x="755" y="456">a</text>
+                <text x="250" y="245">b</text><text x="602" y="405">b</text>
+                <text x="290" y="470">b</text><text x="510" y="465">a</text>
+                <text x="160" y="570">a</text><text x="300" y="119">a</text>
+              </g>
+            </svg>
+            <figcaption>Double circles mark the four accepting states: aaa, aab, aba and abb.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">State</th><th scope="col">On a</th><th scope="col">On b</th><th scope="col">Accepting?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">bbb (start)</th><td>bba</td><td>bbb</td><td>No</td></tr>
+                <tr><th scope="row">bba</th><td>baa</td><td>bab</td><td>No</td></tr>
+                <tr><th scope="row">bab</th><td>aba</td><td>abb</td><td>No</td></tr>
+                <tr><th scope="row">baa</th><td>aaa</td><td>aab</td><td>No</td></tr>
+                <tr><th scope="row">aaa</th><td>aaa</td><td>aab</td><td>Yes</td></tr>
+                <tr><th scope="row">aab</th><td>aba</td><td>abb</td><td>Yes</td></tr>
+                <tr><th scope="row">aba</th><td>baa</td><td>bab</td><td>Yes</td></tr>
+                <tr><th scope="row">abb</th><td>bba</td><td>bbb</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="worked-result"><strong>Minimum states: 2<sup>3</sup> = 8.</strong> Accept exactly when the first symbol of the stored window is a. All eight windows are reachable. Any two different windows differ at some position i (counted from the left); appending i &minus; 1 copies of b moves that position to third from the right, so exactly one resulting string is accepted. Hence no two states can be merged.</p>
+        </section>
+        <section class="subtopic" id="nth-from-right-a-dfa" aria-labelledby="nth-from-right-a-dfa-heading">
+          <h3 id="nth-from-right-a-dfa-heading">2.21 nth Symbol from Right Is a: General Rule</h3>
+          <p>For n &ge; 1, let L = {w &isin; &Sigma;* | the nth symbol from the right in w is a}. The alphabet may be {a, b}, {a, b, c}, {a, b, c, d}, etc.</p>
+          <p>Only two kinds of symbols matter: <strong>a</strong> and <strong>non-a</strong>. Group all non-a symbols under the label <strong>#</strong>. Here # is a shorthand for a class of input symbols, not an extra symbol added to &Sigma;.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Original Alphabet &Sigma;</th><th scope="col">Meaning of #</th><th scope="col">Two Input Classes</th></tr></thead>
+              <tbody>
+                <tr><td>{a, b}</td><td>b</td><td>a and #</td></tr>
+                <tr><td>{a, b, c}</td><td>b or c</td><td>a and #</td></tr>
+                <tr><td>{a, b, c, d}</td><td>b, c or d</td><td>a and #</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The DFA stores a window of the last <strong>n input classes</strong>. Each position is either a or #. Start with an all-# window; on each input, drop the leftmost entry and append its class. Accept when the leftmost entry is a. Strings shorter than n are rejected.</p>
+          <p class="worked-result"><strong>Minimal DFA: 2<sup>n</sup> states.</strong><br><strong>Accepting states: 2<sup>n&minus;1</sup>.</strong> The leftmost entry must be a, while each of the remaining n &minus; 1 entries has two choices. These counts apply whenever the alphabet contains a and at least one non-a symbol.</p>
+          <p><strong>Why minimal?</strong> All 2<sup>n</sup> class windows are reachable. For any two different windows, choose a position i where they differ (counting from the left). Append i &minus; 1 non-a symbols: the differing position becomes nth from the right, so exactly one resulting string is accepted. Thus every pair of states is distinguishable.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Position from Right</th><th scope="col">Minimum DFA States</th><th scope="col">Accepting States</th></tr></thead>
+              <tbody>
+                <tr><td>1st</td><td>2</td><td>1</td></tr>
+                <tr><td>2nd</td><td>4</td><td>2</td></tr>
+                <tr><td>3rd</td><td>8</td><td>4</td></tr>
+                <tr><td>nth</td><td>2<sup>n</sup></td><td>2<sup>n&minus;1</sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="subtopic" id="all-strings-dfa" aria-labelledby="all-strings-dfa-heading">
+          <h3 id="all-strings-dfa-heading">2.22 All Strings: &Sigma;*</h3>
+          <p>For &Sigma; = {a, b}, <strong>&Sigma;*</strong> is the set of all finite strings over &Sigma;, including &epsilon;. Construct a DFA for L = &Sigma;*.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 440 220" role="img" aria-labelledby="all-strings-title">
+              <title id="all-strings-title">One accepting start state q0 loops on a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 40 130 H 186" />
+                <path d="M 202 104 C 155 12 285 12 238 104" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="220" cy="130" r="32" />
+                <circle cx="220" cy="130" r="25" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="220" y="136">q0</text>
+                <text x="220" y="36">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="worked-result"><strong>Minimum states: 1.</strong> The start state is accepting, so &epsilon; is accepted. Every input keeps the DFA in this accepting state.</p>
+        </section>
+        <section class="subtopic" id="nonempty-strings-dfa" aria-labelledby="nonempty-strings-dfa-heading">
+          <h3 id="nonempty-strings-dfa-heading">2.23 Nonempty Strings: &Sigma;<sup>+</sup></h3>
+          <p><strong>&Sigma;<sup>+</sup> = &Sigma;* &minus; {&epsilon;}</strong> is the set of all nonempty strings. Let &Sigma; = {a, b}.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 220" role="img" aria-labelledby="nonempty-strings-title">
+              <title id="nonempty-strings-title">Nonaccepting q0 reads a or b to accepting q1, which loops on a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 130 H 86" />
+                <path d="M 152 130 H 466" />
+                <path d="M 482 104 C 435 12 565 12 518 104" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="120" cy="130" r="32" />
+                <circle cx="500" cy="130" r="32" />
+                <circle cx="500" cy="130" r="25" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="120" y="136">q0</text>
+                <text x="500" y="136">q1</text>
+                <text x="310" y="113">a, b</text>
+                <text x="500" y="36">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="worked-result"><strong>Minimum states: 2.</strong> Reject &epsilon;; after reading the first symbol, accept every possible continuation.</p>
+        </section>
+        <section class="subtopic" id="except-length-one-dfa" aria-labelledby="except-length-one-dfa-heading">
+          <h3 id="except-length-one-dfa-heading">2.24 All Strings Except a and b</h3>
+          <p>For &Sigma; = {a, b}, construct a DFA for <strong>L = &Sigma;* &minus; {a, b}</strong>. This removes exactly the two strings of length 1, so L contains &epsilon; and every string of length at least 2.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 220" role="img" aria-labelledby="except-length-one-title">
+              <title id="except-length-one-title">Accepting q0 reads a or b to nonaccepting q1, which reads a or b to accepting q2; q2 loops on a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 130 H 66" />
+                <path d="M 132 130 H 316" />
+                <path d="M 382 130 H 566" />
+                <path d="M 582 104 C 535 12 665 12 618 104" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="130" r="32" />
+                <circle cx="100" cy="130" r="25" />
+                <circle cx="350" cy="130" r="32" />
+                <circle cx="600" cy="130" r="32" />
+                <circle cx="600" cy="130" r="25" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="136">q0</text>
+                <text x="350" y="136">q1</text>
+                <text x="600" y="136">q2</text>
+                <text x="225" y="113">a, b</text>
+                <text x="475" y="113">a, b</text>
+                <text x="600" y="36">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="worked-result"><strong>Minimum states: 3.</strong> q0 represents length 0 (accept), q1 represents length 1 (reject), and q2 represents length at least 2 (accept).</p>
+        </section>
+      </section>
+      <section class="rule" id="complementing-dfa" aria-labelledby="complementing-dfa-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">03</span>
+          <h2 id="complementing-dfa-heading">Complementing a DFA</h2>
+        </div>
+        <p>If a DFA M = (Q, &Sigma;, q<sub>0</sub>, &delta;, F) recognizes L, its complement recognizes <strong>L&#773; = &Sigma;* &minus; L</strong>.</p>
+        <p class="worked-result"><strong>Complement DFA:</strong> M&#773; = (Q, &Sigma;, q<sub>0</sub>, &delta;, Q &minus; F). Keep the states, alphabet, start state and transitions; make every accepting state nonaccepting and every nonaccepting state accepting.</p>
+        <p>The DFA must be <strong>complete</strong>: every state must have a transition for every input symbol. If transitions are missing, first add a dead state and complete the transition function, then swap acceptance.</p>
+        <p><strong>Minimality is preserved:</strong> if M is a minimal complete DFA for L, then M&#773; is a minimal complete DFA for L&#773;. Swapping acceptance preserves which pairs of states are distinguishable.</p>
+        <section class="subtopic" id="does-not-contain-abb-dfa" aria-labelledby="does-not-contain-abb-dfa-heading">
+          <h3 id="does-not-contain-abb-dfa-heading">3.1 Strings Not Containing abb</h3>
+          <p><strong>Question:</strong> Show that L = {x &isin; {a, b}* | x does not contain the substring abb} is regular.</p>
+          <p>First construct a DFA for strings <strong>containing abb</strong>. Before finding abb, track the longest suffix that is also a prefix of abb: q0 (no matched prefix), q1 (a), and q2 (ab). Once abb appears, stay in q3.</p>
+          <p><strong>DFA for containing abb:</strong> only q3 is accepting.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 275" role="img" aria-labelledby="contains-abb-complement-example-title">
+              <title id="contains-abb-complement-example-title">DFA containing abb: q0 on a to q1 and b to q0; q1 on a to q1 and b to q2; q2 on a to q1 and b to q3; accepting q3 loops on a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 150 H 46" />
+                <path d="M 112 150 H 226" />
+                <path d="M 292 150 H 406" />
+                <path d="M 472 150 H 586" />
+                <path d="M 62 124 C 15 32 145 32 98 124" />
+                <path d="M 242 124 C 195 32 325 32 278 124" />
+                <path d="M 602 124 C 555 32 685 32 638 124" />
+                <path d="M 413 169 Q 350 245 287 169" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="80" cy="150" r="32" />
+                <circle cx="260" cy="150" r="32" />
+                <circle cx="440" cy="150" r="32" />
+                <circle cx="620" cy="150" r="32" />
+                <circle cx="620" cy="150" r="25" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="80" y="156">q0</text>
+                <text x="260" y="156">q1</text>
+                <text x="440" y="156">q2</text>
+                <text x="620" y="156">q3</text>
+                <text x="170" y="133">a</text>
+                <text x="350" y="133">b</text>
+                <text x="530" y="133">b</text>
+                <text x="80" y="56">b</text>
+                <text x="260" y="56">a</text>
+                <text x="620" y="56">a, b</text>
+                <text x="350" y="225">a</text>
+              </g>
+            </svg>
+          </figure>
+          <p><strong>Complement DFA for not containing abb:</strong> make q0, q1 and q2 accepting, and q3 nonaccepting.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 275" role="img" aria-labelledby="not-containing-abb-title">
+              <title id="not-containing-abb-title">DFA not containing abb: accepting states q0, q1 and q2; nonaccepting sink q3. Transitions are unchanged from the DFA containing abb.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 150 H 46" />
+                <path d="M 112 150 H 226" />
+                <path d="M 292 150 H 406" />
+                <path d="M 472 150 H 586" />
+                <path d="M 62 124 C 15 32 145 32 98 124" />
+                <path d="M 242 124 C 195 32 325 32 278 124" />
+                <path d="M 602 124 C 555 32 685 32 638 124" />
+                <path d="M 413 169 Q 350 245 287 169" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="80" cy="150" r="32" />
+                <circle cx="80" cy="150" r="25" />
+                <circle cx="260" cy="150" r="32" />
+                <circle cx="260" cy="150" r="25" />
+                <circle cx="440" cy="150" r="32" />
+                <circle cx="440" cy="150" r="25" />
+                <circle cx="620" cy="150" r="32" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="80" y="156">q0</text>
+                <text x="260" y="156">q1</text>
+                <text x="440" y="156">q2</text>
+                <text x="620" y="156">q3</text>
+                <text x="170" y="133">a</text>
+                <text x="350" y="133">b</text>
+                <text x="530" y="133">b</text>
+                <text x="80" y="56">b</text>
+                <text x="260" y="56">a</text>
+                <text x="620" y="56">a, b</text>
+                <text x="350" y="225">a</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="worked-result"><strong>L is regular</strong> because this DFA recognizes it. It has <strong>4 states</strong> and accepts &epsilon; as well as every string without abb. Once abb occurs, the DFA enters q3 and rejects every continuation.</p>
+        </section>
+      </section>
+      <section class="rule" id="extended-transition-function" aria-labelledby="extended-transition-function-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">04</span>
+          <h2 id="extended-transition-function-heading">Extended Transition Function</h2>
+        </div>
+        <section class="subtopic" id="extended-transition-definition" aria-labelledby="extended-transition-definition-heading">
+          <h3 id="extended-transition-definition-heading">4.1 Definition</h3>
+          <p>In a DFA, the <strong>transition function &delta;</strong> takes a state and a single input symbol and returns the next state. The <strong>extended transition function &delta;*</strong> takes a state and an entire input string and returns the state reached after reading that string.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Function</th><th scope="col">Mapping</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">&delta;</th><td>Q &times; &Sigma; &rarr; Q</td><td>A state and one symbol</td><td>A state</td></tr>
+                <tr><th scope="row">&delta;*</th><td>Q &times; &Sigma;* &rarr; Q</td><td>A state and a string (possibly &epsilon;)</td><td>A state</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The extended transition function is also written as <strong>&delta;&#770;</strong>. It is defined recursively, for q &isin; Q, w &isin; &Sigma;* and a &isin; &Sigma;:</p>
+          <ul>
+            <li><strong>&delta;*(q, &epsilon;) = q.</strong> There is nothing to read, so the state stays the same.</li>
+            <li><strong>&delta;*(q, wa) = &delta;(&delta;*(q, w), a).</strong> Read w first, then take the transition on the last symbol a.</li>
+          </ul>
+          <p class="worked-result"><strong>String acceptance:</strong> a DFA accepts w exactly when &delta;*(q<sub>0</sub>, w) &isin; F. The extended transition function gives the state reached; acceptance depends on whether that state is final.</p>
+        </section>
+        <section class="subtopic" id="extended-transition-example" aria-labelledby="extended-transition-example-heading">
+          <h3 id="extended-transition-example-heading">4.2 Worked Example</h3>
+          <p>For the following DFA over &Sigma; = {0, 1}, evaluate the extended transitions. The initial state q0 is also the only accepting state; q2 is a dead state.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 380" role="img" aria-labelledby="extended-transition-example-title">
+              <title id="extended-transition-example-title">DFA: initial and accepting q0 goes to q3 on 0 and q1 on 1; q1 goes to q0 on 0 and q2 on 1; q3 goes to q2 on 0 and q0 on 1; q2 loops on 0 and 1</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 95 H 114" />
+                <path d="M 181 82 Q 325 15 469 82" />
+                <path d="M 469 109 Q 325 176 181 109" />
+                <path d="M 135 124 Q 60 188 135 251" />
+                <path d="M 165 251 Q 240 188 165 124" />
+                <path d="M 182 280 H 466" />
+                <path d="M 500 127 V 246" />
+                <path d="M 528 261 C 650 195 650 365 528 299" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="150" cy="95" r="32" /><circle cx="150" cy="95" r="25" />
+                <circle cx="500" cy="95" r="32" />
+                <circle cx="150" cy="280" r="32" />
+                <circle cx="500" cy="280" r="32" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="150" y="101">q0</text><text x="500" y="101">q3</text>
+                <text x="150" y="286">q1</text><text x="500" y="286">q2</text>
+                <text x="325" y="34">0</text><text x="325" y="158">1</text>
+                <text x="82" y="193">1</text><text x="215" y="193">0</text>
+                <text x="325" y="264">1</text><text x="520" y="193">0</text>
+                <text x="635" y="286">0, 1</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Expression</th><th scope="col">Trace</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">&delta;*(q1, &epsilon;)</th><td>q1 (no input to read)</td><td>q1</td></tr>
+                <tr><th scope="row">&delta;*(q0, 1011)</th><td>q0 &rarr;<sup>1</sup> q1 &rarr;<sup>0</sup> q0 &rarr;<sup>1</sup> q1 &rarr;<sup>1</sup> q2</td><td>q2</td></tr>
+                <tr><th scope="row">&delta;*(q1, 010)</th><td>q1 &rarr;<sup>0</sup> q0 &rarr;<sup>1</sup> q1 &rarr;<sup>0</sup> q0</td><td>q0</td></tr>
+                <tr><th scope="row">&delta;*(q2, 10)</th><td>q2 &rarr;<sup>1</sup> q2 &rarr;<sup>0</sup> q2</td><td>q2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="worked-result"><strong>Remember:</strong> &epsilon; consumes no input, and &delta;*(q, &epsilon;) = q holds for every state, whether accepting or nonaccepting. Once q2 is reached in this DFA, every remaining input leaves the machine in q2.</p>
+        </section>
+      </section>
+      <section class="rule" id="product-dfas" aria-labelledby="product-dfas-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">05</span>
+          <h2 id="product-dfas-heading">Product DFA's</h2>
+        </div>
+        <section class="subtopic" id="language-accepted-by-dfa" aria-labelledby="language-accepted-by-dfa-heading">
+          <h3 id="language-accepted-by-dfa-heading">5.1 Language Accepted by a DFA</h3>
+          <p>For a DFA M = (Q, &Sigma;, q<sub>0</sub>, &delta;, F), the language accepted by M is the set of strings that take its initial state to an accepting state after the entire input is read.</p>
+          <p class="worked-result"><strong>L(M) = {w &isin; &Sigma;* | &delta;*(q<sub>0</sub>, w) &isin; F}.</strong></p>
+          <p>Here &delta;*(q<sub>0</sub>, w) is the state reached after reading w. The string is accepted exactly when that state is final. In particular, &epsilon; &isin; L(M) if and only if q<sub>0</sub> &isin; F.</p>
+        </section>
+        <section class="subtopic" id="product-dfa-construction" aria-labelledby="product-dfa-construction-heading">
+          <h3 id="product-dfa-construction-heading">5.2 Product Construction</h3>
+          <p>A <strong>product DFA</strong> runs two DFAs on the same input simultaneously. Each product state is an ordered pair recording the current state of each machine.</p>
+          <p>Let M<sub>1</sub> = (Q<sub>1</sub>, &Sigma;, s<sub>1</sub>, &delta;<sub>1</sub>, F<sub>1</sub>) and M<sub>2</sub> = (Q<sub>2</sub>, &Sigma;, s<sub>2</sub>, &delta;<sub>2</sub>, F<sub>2</sub>) be complete DFAs over the same alphabet.</p>
+          <ul>
+            <li><strong>State set:</strong> Q<sub>1</sub> &times; Q<sub>2</sub>.</li>
+            <li><strong>Initial state:</strong> (s<sub>1</sub>, s<sub>2</sub>).</li>
+            <li><strong>Transition:</strong> &delta;((p, q), a) = (&delta;<sub>1</sub>(p, a), &delta;<sub>2</sub>(q, a)), for a &isin; &Sigma;.</li>
+          </ul>
+          <p class="worked-result"><strong>After reading w:</strong> &delta;*((s<sub>1</sub>, s<sub>2</sub>), w) = (&delta;<sub>1</sub>*(s<sub>1</sub>, w), &delta;<sub>2</sub>*(s<sub>2</sub>, w)). Use the language-acceptance rule above to choose which pairs are final.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Required Language</th><th scope="col">When Is (p, q) Accepting?</th><th scope="col">Final-State Set</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">L(M<sub>1</sub>) &cap; L(M<sub>2</sub>)</th><td>p &isin; F<sub>1</sub> and q &isin; F<sub>2</sub></td><td>F<sub>1</sub> &times; F<sub>2</sub></td></tr>
+                <tr><th scope="row">L(M<sub>1</sub>) &cup; L(M<sub>2</sub>)</th><td>p &isin; F<sub>1</sub> or q &isin; F<sub>2</sub></td><td>(F<sub>1</sub> &times; Q<sub>2</sub>) &cup; (Q<sub>1</sub> &times; F<sub>2</sub>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>State count:</strong> the full product has |Q<sub>1</sub>| &times; |Q<sub>2</sub>| states. Some pairs may be unreachable, and the reachable product may still need minimization.</p>
+        </section>
+        <section class="subtopic" id="product-dfa-intersection-example" aria-labelledby="product-dfa-intersection-example-heading">
+          <h3 id="product-dfa-intersection-example-heading">5.3 Worked Example: Intersection</h3>
+          <p><strong>Question:</strong> Given the following DFAs M<sub>1</sub> and M<sub>2</sub> over &Sigma; = {a, b}, construct their product DFA for <strong>L<sub>1</sub> &cap; L<sub>2</sub></strong>, where L<sub>1</sub> = L(M<sub>1</sub>) and L<sub>2</sub> = L(M<sub>2</sub>).</p>
+          <h4 class="graph-subheading">DFA M<sub>1</sub></h4>
+          <p>The initial and only accepting state is 1. Each a switches between 1 and 2; b leaves the state unchanged. Thus L<sub>1</sub> contains exactly the strings with an <strong>even number of a's</strong>.</p>
+          <figure class="graph-figure graph-wide"><svg viewBox="0 0 720 250" role="img" aria-labelledby="product-example-m1-title">
+            <title id="product-example-m1-title">M1: initial and accepting state 1; a toggles between 1 and 2; b loops at both states</title>
+            <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+              <path d="M 20 130 H 114" />
+              <path d="M 182 117 Q 325 65 468 117" />
+              <path d="M 468 144 Q 325 220 182 144" />
+              <path d="M 132 102 C 85 10 215 10 168 102" />
+              <path d="M 482 102 C 435 10 565 10 518 102" />
+            </g>
+            <g fill="white" stroke="#344054" stroke-width="2">
+              <circle cx="150" cy="130" r="34" />
+              <circle cx="150" cy="130" r="27" />
+              <circle cx="500" cy="130" r="34" />
+            </g>
+            <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+              <text x="150" y="136">1</text>
+              <text x="500" y="136">2</text>
+              <text x="325" y="77">a</text>
+              <text x="325" y="205">a</text>
+              <text x="150" y="36">b</text>
+              <text x="500" y="36">b</text>
+            </g>
+          </svg></figure>
+          <h4 class="graph-subheading">DFA M<sub>2</sub></h4>
+          <p>The initial and only accepting state is A. An a moves A to B; b moves B back to A. A second consecutive a reaches the dead state C. Thus L<sub>2</sub> consists of strings with <strong>no aa that do not end in a</strong>, including &epsilon;.</p>
+          <figure class="graph-figure graph-wide"><svg viewBox="0 0 720 250" role="img" aria-labelledby="product-example-m2-title">
+            <title id="product-example-m2-title">M2: initial and accepting A loops on b and goes to B on a; B goes to A on b and to dead state C on a; C loops on a and b</title>
+            <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+              <path d="M 15 130 H 64" />
+              <path d="M 132 117 Q 225 65 318 117" />
+              <path d="M 318 144 Q 225 220 132 144" />
+              <path d="M 384 130 H 564" />
+              <path d="M 82 102 C 35 10 165 10 118 102" />
+              <path d="M 582 102 C 535 10 665 10 618 102" />
+            </g>
+            <g fill="white" stroke="#344054" stroke-width="2">
+              <circle cx="100" cy="130" r="34" />
+              <circle cx="100" cy="130" r="27" />
+              <circle cx="350" cy="130" r="34" />
+              <circle cx="600" cy="130" r="34" />
+            </g>
+            <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+              <text x="100" y="136">A</text>
+              <text x="350" y="136">B</text>
+              <text x="600" y="136">C</text>
+              <text x="225" y="77">a</text>
+              <text x="225" y="205">b</text>
+              <text x="475" y="113">a</text>
+              <text x="100" y="36">b</text>
+              <text x="600" y="36">a, b</text>
+            </g>
+          </svg></figure>
+          <h4 class="graph-subheading">Build the Product</h4>
+          <p>Q = {1, 2} &times; {A, B, C} = {(1, A), (1, B), (1, C), (2, A), (2, B), (2, C)}. The <strong>initial state is (1, A)</strong>. For intersection, both components must be accepting, so <strong>F = {1} &times; {A} = {(1, A)}</strong>.</p>
+          <p>Apply each input to both components. For example, &delta;((1, A), a) = (2, B), and &delta;((2, B), b) = (2, A).</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Product State</th><th scope="col">On a</th><th scope="col">On b</th><th scope="col">Accepting?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">(1, A) (start)</th><td>(2, B)</td><td>(1, A)</td><td>Yes</td></tr>
+                <tr><th scope="row">(2, B)</th><td>(1, C)</td><td>(2, A)</td><td>No</td></tr>
+                <tr><th scope="row">(2, A)</th><td>(1, B)</td><td>(2, A)</td><td>No</td></tr>
+                <tr><th scope="row">(1, B)</th><td>(2, C)</td><td>(1, A)</td><td>No</td></tr>
+                <tr><th scope="row">(1, C)</th><td>(2, C)</td><td>(1, C)</td><td>No</td></tr>
+                <tr><th scope="row">(2, C)</th><td>(1, C)</td><td>(2, C)</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="graph-figure graph-wide"><svg viewBox="0 0 800 570" role="img" aria-labelledby="product-example-intersection-title">
+            <title id="product-example-intersection-title">Six-state product DFA for intersection: initial and only accepting state (1,A). Each input updates both component states as shown in the transition table.</title>
+            <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+              <path d="M 15 140 H 64" />
+              <path d="M 134 140 H 314" />
+              <path d="M 384 140 H 564" />
+              <path d="M 350 174 V 344" />
+              <path d="M 316 380 H 136" />
+              <path d="M 100 346 V 176" />
+              <path d="M 122 407 Q 350 555 578 407" />
+              <path d="M 621 167 Q 705 260 621 353" />
+              <path d="M 579 353 Q 495 260 579 167" />
+              <path d="M 82 112 C 35 20 165 20 118 112" />
+              <path d="M 582 112 C 535 20 665 20 618 112" />
+              <path d="M 378 361 C 475 300 475 460 378 399" />
+              <path d="M 582 408 C 535 500 665 500 618 408" />
+            </g>
+            <g fill="white" stroke="#344054" stroke-width="2">
+              <circle cx="100" cy="140" r="34" />
+              <circle cx="100" cy="140" r="27" />
+              <circle cx="350" cy="140" r="34" />
+              <circle cx="600" cy="140" r="34" />
+              <circle cx="100" cy="380" r="34" />
+              <circle cx="350" cy="380" r="34" />
+              <circle cx="600" cy="380" r="34" />
+            </g>
+            <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+              <text x="100" y="146">(1, A)</text>
+              <text x="350" y="146">(2, B)</text>
+              <text x="600" y="146">(1, C)</text>
+              <text x="100" y="386">(1, B)</text>
+              <text x="350" y="386">(2, A)</text>
+              <text x="600" y="386">(2, C)</text>
+              <text x="225" y="123">a</text>
+              <text x="475" y="123">a</text>
+              <text x="369" y="266">b</text>
+              <text x="225" y="364">a</text>
+              <text x="81" y="266">b</text>
+              <text x="350" y="516">a</text>
+              <text x="684" y="266">a</text>
+              <text x="516" y="266">a</text>
+              <text x="100" y="46">b</text>
+              <text x="600" y="46">b</text>
+              <text x="458" y="386">b</text>
+              <text x="600" y="480">b</text>
+            </g>
+          </svg></figure>
+          <p class="worked-result"><strong>Accepted language:</strong> strings with an even number of a's, no substring aa, and no final a. For example, &epsilon;, b and abab are accepted. The string ab is rejected by M<sub>1</sub>; aa is rejected by M<sub>2</sub>.</p>
+          <p><strong>Example trace:</strong> on abab, (1, A) &rarr;<sup>a</sup> (2, B) &rarr;<sup>b</sup> (2, A) &rarr;<sup>a</sup> (1, B) &rarr;<sup>b</sup> (1, A), so the product accepts.</p>
+          <p><strong>Product versus minimal DFA:</strong> all six product states are reachable. However, (1, C) and (2, C) reject every continuation and can be merged into one dead state during minimization.</p>
+        </section>
+        <section class="subtopic" id="product-dfa-summary" aria-labelledby="product-dfa-summary-heading">
+          <h3 id="product-dfa-summary-heading">5.4 Product DFA Summary: GATE Shortcut</h3>
+          <p>Given M<sub>1</sub> with states {1, 2} and final-state set {1}, and M<sub>2</sub> with states {A, B, C} and final-state set {A}, write each pair compactly: <strong>1A = (1, A)</strong>, etc.</p>
+          <p><strong>Product states:</strong> Q = {1A, 1B, 1C, 2A, 2B, 2C}. <strong>Initial state:</strong> 1A.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Operation</th><th scope="col">Condition</th><th scope="col">Final States</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">L<sub>1</sub> &cap; L<sub>2</sub></th><td>Both final (AND)</td><td>{1A}</td></tr>
+                <tr><th scope="row">L<sub>1</sub> &cup; L<sub>2</sub></th><td>At least one final (OR)</td><td>{1A, 1B, 1C, 2A}</td></tr>
+                <tr><th scope="row">L<sub>1</sub> &minus; L<sub>2</sub></th><td>First final, second nonfinal</td><td>{1B, 1C}</td></tr>
+                <tr><th scope="row">L<sub>2</sub> &minus; L<sub>1</sub></th><td>Second final, first nonfinal</td><td>{2A}</td></tr>
+                <tr><th scope="row"><span style="text-decoration: overline">L<sub>1</sub></span></th><td>First component nonfinal</td><td>{2A, 2B, 2C}</td></tr>
+                <tr><th scope="row"><span style="text-decoration: overline">L<sub>2</sub></span></th><td>Second component nonfinal</td><td>{1B, 1C, 2B, 2C}</td></tr>
+                <tr><th scope="row">L<sub>1</sub> &triangle; L<sub>2</sub></th><td>Exactly one final (XOR)</td><td>{1B, 1C, 2A}</td></tr>
+                <tr><th scope="row"><span style="text-decoration: overline">L<sub>1</sub> &cup; L<sub>2</sub></span></th><td>Neither final (NOR)</td><td>{2B, 2C}</td></tr>
+                <tr><th scope="row"><span style="text-decoration: overline">L<sub>1</sub> &cap; L<sub>2</sub></span></th><td>Not both final (NAND)</td><td>{1B, 1C, 2A, 2B, 2C}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="graph-subheading">Important GATE Shortcut</h4>
+          <p>Let <strong>x</strong> indicate whether the M<sub>1</sub> component is final, and <strong>y</strong> indicate whether the M<sub>2</sub> component is final. Use 1 for final and 0 for nonfinal.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">State(s)</th><th scope="col">x</th><th scope="col">y</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1A</th><td>1</td><td>1</td></tr>
+                <tr><th scope="row">1B, 1C</th><td>1</td><td>0</td></tr>
+                <tr><th scope="row">2A</th><td>0</td><td>1</td></tr>
+                <tr><th scope="row">2B, 2C</th><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="worked-result"><strong>Apply the Boolean operation to x and y:</strong> a product state is final exactly when the result is 1. The transitions and initial state stay the same; choose the final-state set for the required operation. Complements are relative to &Sigma;*.</p>
+          <p><strong>State count:</strong> product construction gives 2 &times; 3 = 6 possible states. In general, some may be unreachable, and reachable states may be equivalent, so the minimized DFA can have fewer states. In the example above all six are reachable, but the two states with second component C can be merged for intersection.</p>
+        </section>
+      </section>
+      <section class="rule" id="dfa-minimization" aria-labelledby="dfa-minimization-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">06</span>
+          <h2 id="dfa-minimization-heading">DFA Minimization</h2>
+        </div>
+        <p><strong>Minimization</strong> converts a DFA D recognizing L into a DFA M with the minimum number of states recognizing the same language L. Remove unreachable states, then merge states that accept exactly the same continuations.</p>
+        <section class="subtopic" id="dfa-minimization-example" aria-labelledby="dfa-minimization-example-heading">
+          <h3 id="dfa-minimization-example-heading">6.1 Worked Example</h3>
+          <p>The given DFA has initial state a and final states {c, g}, over &Sigma; = {0, 1}.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Original State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">a (start)</th><td>b</td><td>f</td><td>No</td></tr>
+                <tr><th scope="row">b</th><td>c</td><td>e</td><td>No</td></tr>
+                <tr><th scope="row">c</th><td>c</td><td>c</td><td>Yes</td></tr>
+                <tr><th scope="row">d</th><td>a</td><td>e</td><td>No</td></tr>
+                <tr><th scope="row">e</th><td>e</td><td>e</td><td>No</td></tr>
+                <tr><th scope="row">f</th><td>g</td><td>e</td><td>No</td></tr>
+                <tr><th scope="row">g</th><td>g</td><td>g</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol>
+            <li><strong>Remove d:</strong> no input string from the start state a reaches d.</li>
+            <li><strong>Merge c and g:</strong> both are accepting sink states, accepting every continuation.</li>
+            <li><strong>Merge b and f:</strong> on 0 both reach the accepting sink class; on 1 both reach e.</li>
+            <li><strong>Keep a and e separate:</strong> a can reach acceptance on 00; e rejects every continuation.</li>
+          </ol>
+          <p><strong>Partition refinement:</strong> {{c, g}, {a, b, e, f}} &rarr; {{c, g}, {b, f}, {a, e}} &rarr; {{c, g}, {b, f}, {a}, {e}}.</p>
+          <p>Name the four classes <strong>A = {a}, B = {b, f}, C = {c, g}, D = {e}</strong>. A is initial, C is accepting, and D is a dead state.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 360" role="img" aria-labelledby="minimized-four-state-dfa-title">
+              <title id="minimized-four-state-dfa-title">Minimal complete DFA: start A reads 0 or 1 to B; B reads 0 to accepting C and 1 to dead D; C and D loop on 0 and 1</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 165 H 66" />
+                <path d="M 134 165 H 286" />
+                <path d="M 351 152 L 548 93" />
+                <path d="M 351 179 L 548 267" />
+                <path d="M 562 52 C 515 -20 645 -20 598 52" />
+                <path d="M 562 252 C 515 165 645 165 598 252" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="165" r="34" />
+                <circle cx="320" cy="165" r="34" />
+                <circle cx="580" cy="80" r="34" /><circle cx="580" cy="80" r="27" />
+                <circle cx="580" cy="280" r="34" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="171">A</text><text x="320" y="171">B</text>
+                <text x="580" y="86">C</text><text x="580" y="286">D</text>
+                <text x="210" y="149">0, 1</text><text x="450" y="107">0</text>
+                <text x="450" y="249">1</text><text x="580" y="16">0, 1</text>
+                <text x="580" y="204">0, 1</text>
+              </g>
+            </svg>
+            <figcaption>Four states remain after removing d and merging equivalent states.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Reduced State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A = {a} (start)</th><td>B</td><td>B</td><td>No</td></tr>
+                <tr><th scope="row">B = {b, f}</th><td>C</td><td>D</td><td>No</td></tr>
+                <tr><th scope="row">C = {c, g}</th><td>C</td><td>C</td><td>Yes</td></tr>
+                <tr><th scope="row">D = {e}</th><td>D</td><td>D</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why no further merging?</strong> C differs from every nonfinal state on &epsilon;. A and B differ on suffix 0; A and D differ on 00; B and D differ on 0. Therefore all four states are pairwise distinguishable.</p>
+          <p class="worked-result"><strong>Minimum complete DFA: 4 states.</strong> Its language is {w &isin; {0, 1}* | |w| &ge; 2 and the second symbol from the left is 0}. A three-state drawing can omit D and the transition from B on 1, treating an undefined transition as rejection; that drawing is a <strong>partial automaton</strong>. A complete DFA needs the fourth, dead state.</p>
+        </section>
+        <section class="subtopic" id="dfa-minimization-example-two" aria-labelledby="dfa-minimization-example-two-heading">
+          <h3 id="dfa-minimization-example-two-heading">6.2 Worked Example: States 0 to 5</h3>
+          <p>Minimize the given DFA over &Sigma; = {a, b}, with <strong>initial state 0</strong> and <strong>final states {1, 2, 5}</strong>.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Original State</th><th scope="col">On a</th><th scope="col">On b</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0 (start)</th><td>1</td><td>2</td><td>No</td></tr>
+                <tr><th scope="row">1</th><td>3</td><td>4</td><td>Yes</td></tr>
+                <tr><th scope="row">2</th><td>4</td><td>3</td><td>Yes</td></tr>
+                <tr><th scope="row">3</th><td>5</td><td>5</td><td>No</td></tr>
+                <tr><th scope="row">4</th><td>5</td><td>5</td><td>No</td></tr>
+                <tr><th scope="row">5</th><td>5</td><td>5</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All six states are reachable. Start by separating final and nonfinal states, then refine according to the destination classes on each symbol:</p>
+          <ol>
+            <li><strong>Initial partition:</strong> {{1, 2, 5}, {0, 3, 4}}.</li>
+            <li><strong>Separate 5 from 1 and 2:</strong> 5 moves to a final state on either input; 1 and 2 move to nonfinal states. This gives {{1, 2}, {5}, {0, 3, 4}}.</li>
+            <li><strong>Separate 0 from 3 and 4:</strong> 0 moves to {1, 2}; 3 and 4 move to {5}. The stable partition is <strong>{{0}, {1, 2}, {3, 4}, {5}}</strong>.</li>
+          </ol>
+          <p><strong>Merge 1 with 2 and 3 with 4.</strong> Let A = {0}, B = {1, 2}, C = {3, 4}, D = {5}. A is initial; B and D are accepting.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 760 230" role="img" aria-labelledby="minimization-example-two-title">
+              <title id="minimization-example-two-title">Minimal four-state DFA: initial A goes to accepting B, B goes to nonaccepting C, C goes to accepting D, and D loops; all transitions are labelled a and b</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 130 H 54" />
+                <path d="M 124 130 H 244" />
+                <path d="M 314 130 H 434" />
+                <path d="M 504 130 H 624" />
+                <path d="M 641 102 C 590 10 730 10 679 102" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="90" cy="130" r="34" />
+                <circle cx="280" cy="130" r="34" /><circle cx="280" cy="130" r="27" />
+                <circle cx="470" cy="130" r="34" />
+                <circle cx="660" cy="130" r="34" /><circle cx="660" cy="130" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="90" y="136">A</text><text x="280" y="136">B</text>
+                <text x="470" y="136">C</text><text x="660" y="136">D</text>
+                <text x="185" y="113">a, b</text><text x="375" y="113">a, b</text>
+                <text x="565" y="113">a, b</text><text x="660" y="36">a, b</text>
+                <text x="90" y="191">{0}</text><text x="280" y="191">{1, 2}</text>
+                <text x="470" y="191">{3, 4}</text><text x="660" y="191">{5}</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Reduced State</th><th scope="col">On a</th><th scope="col">On b</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A = {0} (start)</th><td>B</td><td>B</td><td>No</td></tr>
+                <tr><th scope="row">B = {1, 2}</th><td>C</td><td>C</td><td>Yes</td></tr>
+                <tr><th scope="row">C = {3, 4}</th><td>D</td><td>D</td><td>No</td></tr>
+                <tr><th scope="row">D = {5}</th><td>D</td><td>D</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why four states are necessary:</strong> final and nonfinal states differ on &epsilon;. The two final classes B and D differ on suffix a; the two nonfinal classes A and C differ on suffix aa. Thus no further merging is possible.</p>
+          <p class="worked-result"><strong>Minimum states: 4.</strong> The DFA accepts exactly the strings of length 1 or at least 3: L = {w &isin; {a, b}* | |w| = 1 or |w| &ge; 3}. It rejects &epsilon; and every string of length 2.</p>
+        </section>
+        <section class="subtopic" id="gate-2024-dfa-minimization" aria-labelledby="gate-2024-dfa-minimization-heading">
+          <h3 id="gate-2024-dfa-minimization-heading">6.3 GATE 2024: Distinguishable States</h3>
+          <p><strong>GATE CSE 2024 &middot; Set 1 &middot; Question 40.</strong> Consider the five-state DFA M over {0, 1}, with initial state 1 and final-state set {1}. For a string w, n<sub>0</sub>(w) and n<sub>1</sub>(w) denote the numbers of 0's and 1's in w, respectively.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Original State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1 (start)</th><td>2</td><td>4</td><td>Yes</td></tr>
+                <tr><th scope="row">2</th><td>3</td><td>1</td><td>No</td></tr>
+                <tr><th scope="row">3</th><td>1</td><td>2</td><td>No</td></tr>
+                <tr><th scope="row">4</th><td>1</td><td>5</td><td>No</td></tr>
+                <tr><th scope="row">5</th><td>4</td><td>1</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="practice-question">
+            <h4>Which of the following statements are FALSE?</h4>
+            <ol class="question-options" type="A">
+              <li>States 2 and 4 are distinguishable in M.</li>
+              <li>States 3 and 4 are distinguishable in M.</li>
+              <li>States 2 and 5 are distinguishable in M.</li>
+            </ol>
+          </div>
+          <h4 class="graph-subheading">Minimization</h4>
+          <p>All states are reachable. Initially partition into {{1}, {2, 3, 4, 5}}. On 0, states 3 and 4 reach final state 1, while states 2 and 5 reach nonfinal states. This splits the nonfinal group.</p>
+          <p><strong>Stable partition: {{1}, {2, 5}, {3, 4}}.</strong> Name these classes A = {1}, B = {2, 5}, and C = {3, 4}. A is both initial and accepting.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Reduced State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A = {1} (start)</th><td>B</td><td>C</td><td>Yes</td></tr>
+                <tr><th scope="row">B = {2, 5}</th><td>C</td><td>A</td><td>No</td></tr>
+                <tr><th scope="row">C = {3, 4}</th><td>A</td><td>B</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 420" role="img" aria-labelledby="gate-2024-minimal-dfa-title">
+              <title id="gate-2024-minimal-dfa-title">Minimal three-state DFA: initial and accepting A on 0 goes to B and on 1 to C; B on 0 goes to C and on 1 to A; C on 0 goes to A and on 1 to B</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 200 H 84" />
+                <path d="M 142 174 Q 290 30 464 80" />
+                <path d="M 470 96 Q 310 180 154 196" />
+                <path d="M 154 210 Q 310 220 470 304" />
+                <path d="M 464 320 Q 290 395 142 226" />
+                <path d="M 518 108 Q 630 200 518 292" />
+                <path d="M 500 286 V 116" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="120" cy="200" r="34" /><circle cx="120" cy="200" r="27" />
+                <circle cx="500" cy="80" r="34" /><circle cx="500" cy="320" r="34" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="120" y="206">A</text><text x="500" y="86">B</text><text x="500" y="326">C</text>
+                <text x="300" y="75">0</text><text x="315" y="160">1</text>
+                <text x="315" y="255">1</text><text x="300" y="365">0</text>
+                <text x="595" y="205">0</text><text x="480" y="205">1</text>
+              </g>
+            </svg>
+            <figcaption>Three states remain. B and C are distinguished by input 0; A differs from both on &epsilon;.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Evaluation</th><th scope="col">Reason</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>True</td><td>Suffix 0 distinguishes 2 and 4: 2 goes to nonfinal 3; 4 goes to final 1.</td></tr>
+                <tr><th scope="row">B</th><td>False</td><td>States 3 and 4 belong to the same equivalence class.</td></tr>
+                <tr><th scope="row">C</th><td>False</td><td>States 2 and 5 belong to the same equivalence class.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="worked-result"><strong>False statements: B and C.</strong> The minimal DFA has <strong>3 states</strong>: {1}, {2, 5}, {3, 4}.</p>
+        </section>
+        <section class="subtopic" id="partition-refinement-algorithm" aria-labelledby="partition-refinement-algorithm-heading">
+          <h3 id="partition-refinement-algorithm-heading">6.4 Hopcroft's Partition Algorithm: Idea</h3>
+          <p><strong>Partition refinement</strong> repeatedly separates distinguishable states into different groups. States that remain grouped together in the final, stable partition are equivalent and can be merged. This is the refinement idea behind Hopcroft's algorithm.</p>
+          <ol>
+            <li><strong>Remove all unreachable states.</strong> Work only with states reachable from the initial state.</li>
+            <li><strong>Create the initial partition &Pi;<sub>0</sub>:</strong> separate final states from nonfinal states. Omit any empty group.</li>
+            <li><strong>Refine each group:</strong> for every state, check the destination group on each input symbol, using the current partition &Pi;<sub>m</sub>. Split states with different destination-group patterns into separate groups in &Pi;<sub>m+1</sub>.</li>
+            <li><strong>Repeat until stable:</strong> stop when no group splits. Merge the states in each remaining group to form one state of the minimal DFA.</li>
+          </ol>
+          <h4 class="graph-subheading">Moving from &Pi;<sub>m</sub> to &Pi;<sub>m+1</sub></h4>
+          <p>For &Sigma; = {a, b}, let p and q belong to the same group in &Pi;<sub>m</sub>. They stay together in &Pi;<sub>m+1</sub> exactly when:</p>
+          <ul>
+            <li>&delta;(p, a) and &delta;(q, a) belong to the <strong>same group</strong> in &Pi;<sub>m</sub>, and</li>
+            <li>&delta;(p, b) and &delta;(q, b) belong to the <strong>same group</strong> in &Pi;<sub>m</sub>.</li>
+          </ul>
+          <p class="worked-result"><strong>Split if any symbol gives different destination groups.</strong> The actual destination states may differ; compare their groups in &Pi;<sub>m</sub>. Check each symbol in the alphabet, and never merge groups that have already been separated.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Current Situation</th><th scope="col">On a</th><th scope="col">On b</th><th scope="col">Next Partition</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">p and q are in one group</th><td>Both destinations in G<sub>2</sub></td><td>Both destinations in G<sub>1</sub></td><td>Keep p and q together</td></tr>
+                <tr><th scope="row">p and q are in one group</th><td>Destinations in different groups</td><td>Any destinations</td><td>Separate p and q</td></tr>
+                <tr><th scope="row">p and q are in one group</th><td>Both destinations in G<sub>2</sub></td><td>Destinations in different groups</td><td>Separate p and q</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why only check one symbol at a time?</strong> Earlier refinements already encode distinctions found using shorter continuations. If p and q move on a symbol to groups that are already distinguishable, that symbol followed by a distinguishing suffix also distinguishes p and q. Repetition propagates these distinctions backward.</p>
+          <p><strong>At termination:</strong> each group becomes one state. The group containing the original start state is initial; groups containing final states are accepting. On an input symbol, move to the group containing the original destination state. Stability makes this transition independent of which representative state is chosen.</p>
+          <p class="worked-result"><strong>GATE shortcut:</strong> for &Sigma; = {a, b}, label the groups and write each state's signature as (group reached on a, group reached on b). Within each current group, keep identical signatures together and split different signatures. Recompute signatures after every refinement until the partition is unchanged.</p>
+        </section>
+        <section class="subtopic" id="partition-refinement-pqrs" aria-labelledby="partition-refinement-pqrs-heading">
+          <h3 id="partition-refinement-pqrs-heading">6.5 Partition Refinement: p, q, r, s</h3>
+          <p>Minimize the given DFA using partition refinement. Its initial state is <strong>p</strong>, final-state set is <strong>{q, s}</strong>, and alphabet is {0, 1}.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Original State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">p (start)</th><td>q</td><td>r</td><td>No</td></tr>
+                <tr><th scope="row">q</th><td>s</td><td>r</td><td>Yes</td></tr>
+                <tr><th scope="row">r</th><td>s</td><td>p</td><td>No</td></tr>
+                <tr><th scope="row">s</th><td>q</td><td>p</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="graph-subheading">Step 1: Remove Unreachable States</h4>
+          <p>All four states are reachable from p: p by &epsilon;, q by 0, r by 1, and s by 00. Remove none.</p>
+          <h4 class="graph-subheading">Step 2: Create the Initial Partition</h4>
+          <p>Separate nonfinal and final states: <strong>&Pi;<sub>0</sub> = {G<sub>1</sub>, G<sub>2</sub>}</strong>, where G<sub>1</sub> = {p, r} and G<sub>2</sub> = {q, s}.</p>
+          <h4 class="graph-subheading">Step 3: Compare Destination-Group Signatures</h4>
+          <p>Use &Pi;<sub>0</sub> to write each state's signature in the order <strong>(group on 0, group on 1)</strong>.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Current Group</th><th scope="col">State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Signature</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">G<sub>1</sub></th><td>p</td><td>q &isin; G<sub>2</sub></td><td>r &isin; G<sub>1</sub></td><td>(G<sub>2</sub>, G<sub>1</sub>)</td></tr>
+                <tr><th scope="row">G<sub>1</sub></th><td>r</td><td>s &isin; G<sub>2</sub></td><td>p &isin; G<sub>1</sub></td><td>(G<sub>2</sub>, G<sub>1</sub>)</td></tr>
+                <tr><th scope="row">G<sub>2</sub></th><td>q</td><td>s &isin; G<sub>2</sub></td><td>r &isin; G<sub>1</sub></td><td>(G<sub>2</sub>, G<sub>1</sub>)</td></tr>
+                <tr><th scope="row">G<sub>2</sub></th><td>s</td><td>q &isin; G<sub>2</sub></td><td>p &isin; G<sub>1</sub></td><td>(G<sub>2</sub>, G<sub>1</sub>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Within G<sub>1</sub>, p and r have the same signature. Within G<sub>2</sub>, q and s also have the same signature. Neither group splits, so <strong>&Pi;<sub>1</sub> = &Pi;<sub>0</sub> = {{p, r}, {q, s}}</strong>. The partition is stable.</p>
+          <p class="worked-result"><strong>Compare signatures only within a current group.</strong> Although all four signatures here are identical, G<sub>1</sub> and G<sub>2</sub> cannot be merged: one is nonfinal and the other is final. They are distinguished by &epsilon;.</p>
+          <h4 class="graph-subheading">Step 4: Construct the Minimal DFA</h4>
+          <p>Merge p and r into <strong>A = {p, r}</strong>, the initial nonfinal state. Merge q and s into <strong>B = {q, s}</strong>, the accepting state.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="partition-refinement-pqrs-title">
+              <title id="partition-refinement-pqrs-title">Minimal two-state DFA: initial nonfinal A represents p and r; final B represents q and s. A on 0 goes to B and on 1 loops; B on 0 loops and on 1 goes to A.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 20 140 H 114" />
+                <path d="M 182 127 Q 325 65 468 127" />
+                <path d="M 468 154 Q 325 245 182 154" />
+                <path d="M 132 112 C 85 20 215 20 168 112" />
+                <path d="M 482 112 C 435 20 565 20 518 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="150" cy="140" r="34" />
+                <circle cx="500" cy="140" r="34" /><circle cx="500" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="150" y="146">A</text><text x="500" y="146">B</text>
+                <text x="325" y="88">0</text><text x="325" y="237">1</text>
+                <text x="150" y="46">1</text><text x="500" y="46">0</text>
+                <text x="150" y="275">{p, r}</text><text x="500" y="275">{q, s}</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Reduced State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">Final?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A = {p, r} (start)</th><td>B</td><td>A</td><td>No</td></tr>
+                <tr><th scope="row">B = {q, s}</th><td>B</td><td>A</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="worked-result"><strong>Minimum states: 2.</strong> The language is exactly the set of binary strings ending in 0: L = {w &isin; {0, 1}* | w ends in 0}. Every 0 takes the machine to B; every 1 takes it to A. The empty string is rejected.</p>
+        </section>
+      </section>
+      <section class="rule" id="nondeterministic-finite-automata" aria-labelledby="nondeterministic-finite-automata-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">07</span>
+          <h2 id="nondeterministic-finite-automata-heading">Nondeterministic Finite Automata (NFA's)</h2>
+        </div>
+        <section class="subtopic" id="nfa-definition" aria-labelledby="nfa-definition-heading">
+          <h3 id="nfa-definition-heading">7.1 Introduction and Definition</h3>
+          <p>A <strong>nondeterministic finite automaton (NFA)</strong> is a finite-state machine in which a state may have <strong>zero, one, or several transitions on the same input symbol</strong>. Reading a string can therefore produce several possible computation paths.</p>
+          <p>An NFA is described by <strong>M = (Q, &Sigma;, q<sub>0</sub>, &delta;, F)</strong>, where Q is a finite set of states, &Sigma; is the input alphabet, q<sub>0</sub> is the initial state, &delta; is the transition function, and F &sube; Q is the set of final states.</p>
+          <p>For an NFA without &epsilon;-transitions, <strong>&delta;: Q &times; &Sigma; &rarr; 2<sup>Q</sup></strong>. Here 2<sup>Q</sup> is the power set of Q: the set of all subsets of Q, including &empty;. The function returns a <strong>set of possible next states</strong>.</p>
+          <ul>
+            <li><strong>Acceptance:</strong> at least one path must consume the entire input and end in a final state.</li>
+            <li><strong>Rejection:</strong> no path consumes the entire input and ends in a final state. A path with no applicable transition stops, while other paths may continue.</li>
+            <li><strong>Expressive power:</strong> NFAs and DFAs recognize exactly the regular languages. Every NFA has an equivalent DFA.</li>
+          </ul>
+          <p><strong>A successful path is enough:</strong> other paths may stop or finish in nonfinal states. Reaching a final state while unread input remains does not by itself accept the string.</p>
+        </section>
+        <section class="subtopic" id="nfa-epsilon-transitions" aria-labelledby="nfa-epsilon-transitions-heading">
+          <h3 id="nfa-epsilon-transitions-heading">7.2 &epsilon;-Transitions</h3>
+          <p>An <strong>&epsilon;-transition</strong> changes the state <strong>without consuming any input</strong>. An NFA may follow zero or more such transitions before reading the first symbol, between input symbols, or after the last symbol.</p>
+          <p>An NFA allowing these transitions is often called an <strong>&epsilon;-NFA</strong>; some texts include it under the general term NFA. Its transition function is <strong>&delta;: Q &times; (&Sigma; &cup; {&epsilon;}) &rarr; 2<sup>Q</sup></strong>. The label &epsilon; denotes the empty string, not an additional input symbol.</p>
+          <p><strong>&epsilon;-closure(q)</strong> is the set of states reachable from q using zero or more &epsilon;-transitions. It always includes q itself. For a set of states, take the union of their &epsilon;-closures.</p>
+          <p><strong>Processing rule:</strong> start with &epsilon;-closure(q<sub>0</sub>). For each input symbol, collect all possible destinations from the current states, then take their &epsilon;-closure. After the entire string is read, accept if the resulting set contains a final state.</p>
+          <p>In particular, <strong>&epsilon; is accepted exactly when &epsilon;-closure(q<sub>0</sub>) contains a final state</strong>. Allowing &epsilon;-transitions does not change which languages can be recognized.</p>
+        </section>
+        <section class="subtopic" id="nfa-epsilon-example" aria-labelledby="nfa-epsilon-example-heading">
+          <h3 id="nfa-epsilon-example-heading">7.3 Example: Accepting 00</h3>
+          <p>Consider the following &epsilon;-NFA over {0, 1}. Its initial state is q0, and its final states are <strong>q2 and q5</strong>. Missing transitions have destination set &empty;.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 720 440" role="img" aria-labelledby="nfa-epsilon-example-title">
+              <title id="nfa-epsilon-example-title">Epsilon-NFA: initial q0 goes to q1 on 0 and q3 on epsilon; q1 goes to accepting q2 on 1; q2 returns to q1 on 0; q3 goes to q4 on 0; q4 goes to accepting q5 on 0; q5 returns to q3 on 1</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 15 110 H 64" />
+                <path d="M 134 110 H 284" />
+                <path d="M 354 110 H 504" />
+                <path d="M 518 84 Q 430 -5 342 84" />
+                <path d="M 100 144 V 274" />
+                <path d="M 134 310 H 284" />
+                <path d="M 354 310 H 504" />
+                <path d="M 519 337 Q 320 462 121 337" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="110" r="34" />
+                <circle cx="320" cy="110" r="34" />
+                <circle cx="540" cy="110" r="34" /><circle cx="540" cy="110" r="27" />
+                <circle cx="100" cy="310" r="34" />
+                <circle cx="320" cy="310" r="34" />
+                <circle cx="540" cy="310" r="34" /><circle cx="540" cy="310" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="116">q0</text><text x="320" y="116">q1</text><text x="540" y="116">q2</text>
+                <text x="100" y="316">q3</text><text x="320" y="316">q4</text><text x="540" y="316">q5</text>
+                <text x="210" y="94">0</text><text x="430" y="94">1</text>
+                <text x="430" y="33">0</text><text x="82" y="216">&epsilon;</text>
+                <text x="210" y="294">0</text><text x="430" y="294">0</text>
+                <text x="320" y="421">1</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">State</th><th scope="col">On 0</th><th scope="col">On 1</th><th scope="col">On &epsilon;</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">q0 (start)</th><td>{q1}</td><td>&empty;</td><td>{q3}</td></tr>
+                <tr><th scope="row">q1</th><td>&empty;</td><td>{q2}</td><td>&empty;</td></tr>
+                <tr><th scope="row">q2 (final)</th><td>{q1}</td><td>&empty;</td><td>&empty;</td></tr>
+                <tr><th scope="row">q3</th><td>{q4}</td><td>&empty;</td><td>&empty;</td></tr>
+                <tr><th scope="row">q4</th><td>{q5}</td><td>&empty;</td><td>&empty;</td></tr>
+                <tr><th scope="row">q5 (final)</th><td>&empty;</td><td>{q3}</td><td>&empty;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="graph-subheading">Why Is w = 00 Accepted?</h4>
+          <p><strong>Accepting path:</strong> q0 &rarr;<sup>&epsilon;</sup> q3 &rarr;<sup>0</sup> q4 &rarr;<sup>0</sup> q5. The &epsilon;-move leaves both input symbols unread. The two 0-transitions then consume 00, ending in final state q5.</p>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr><th scope="col">Input Consumed</th><th scope="col">Possible States (Including &epsilon;-Closure)</th><th scope="col">Explanation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">&epsilon;</th><td>{q0, q3}</td><td>Stay at q0 or take the &epsilon;-move to q3.</td></tr>
+                <tr><th scope="row">0</th><td>{q1, q4}</td><td>q0 reaches q1; q3 reaches q4.</td></tr>
+                <tr><th scope="row">00</th><td>{q5}</td><td>q1 has no transition on 0; q4 reaches q5.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Result: 00 is accepted.</strong> The upper path q0 &rarr;<sup>0</sup> q1 stops on the second 0, but the lower path succeeds. Only one accepting path is required.</p>
+        </section>
+      </section>
+      <section class="rule" id="construction-of-nfas" aria-labelledby="construction-of-nfas-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">08</span>
+          <h2 id="construction-of-nfas-heading">Construction of NFA's</h2>
+        </div>
+        <p>Each diagram below has initial state q0 and one accepting state, shown by a double circle. Missing transitions mean &empty;: that path stops. None of these constructions requires &epsilon;-transitions.</p>
+        <p><strong>Construction idea:</strong> a loop on every alphabet symbol can consume an arbitrary prefix or suffix. A chain checks a required pattern. For an ending condition, give the last accepting state no outgoing transitions so that the input must end there.</p>
+        <section class="subtopic" id="starts-with-a-nfa" aria-labelledby="starts-with-a-nfa-heading">
+          <h3 id="starts-with-a-nfa-heading">8.1 Strings Starting with a</h3>
+          <p>L = {w &isin; {a, b}* | w starts with a}. Read a as the first symbol, then allow any suffix.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="starts-with-a-nfa-title">
+              <title id="starts-with-a-nfa-title">Strings Starting with a: initial q0, accepting q1; q0 on a to q1; q1 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 84" />
+                <path d="M 154 140 H 524" />
+                <path d="M 542 112 C 495 20 625 20 578 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="120" cy="140" r="34" />
+                <circle cx="560" cy="140" r="34" />
+                <circle cx="560" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="120" y="146">q0</text>
+                <text x="560" y="146">q1</text>
+                <text x="340" y="124">a</text>
+                <text x="560" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>There is no transition from q0 on b. The accepting state loops on a and b. The empty string is rejected.</p>
+        </section>
+        <section class="subtopic" id="starts-with-ab-nfa" aria-labelledby="starts-with-ab-nfa-heading">
+          <h3 id="starts-with-ab-nfa-heading">8.2 Strings Starting with ab</h3>
+          <p>L = {w &isin; {a, b}* | w starts with ab}. Read the prefix ab, then allow any suffix.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="starts-with-ab-nfa-title">
+              <title id="starts-with-ab-nfa-title">Strings Starting with ab: initial q0, accepting q2; q0 on a to q1; q1 on b to q2; q2 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 64" />
+                <path d="M 134 140 H 314" />
+                <path d="M 384 140 H 564" />
+                <path d="M 582 112 C 535 20 665 20 618 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="140" r="34" />
+                <circle cx="350" cy="140" r="34" />
+                <circle cx="600" cy="140" r="34" />
+                <circle cx="600" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="146">q0</text>
+                <text x="350" y="146">q1</text>
+                <text x="600" y="146">q2</text>
+                <text x="225" y="124">a</text>
+                <text x="475" y="124">b</text>
+                <text x="600" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>Use a three-state chain: q0 on a to q1, then q1 on b to accepting q2. An extra b-transition before acceptance would require the prefix abb instead.</p>
+        </section>
+        <section class="subtopic" id="contains-a-nfa" aria-labelledby="contains-a-nfa-heading">
+          <h3 id="contains-a-nfa-heading">8.3 Strings Containing a</h3>
+          <p>L = {w &isin; {a, b}* | w contains a}. Skip an arbitrary prefix, choose an a, then allow an arbitrary suffix.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="contains-a-nfa-title">
+              <title id="contains-a-nfa-title">Strings Containing a: initial q0, accepting q1; q0 on a to q1; q0 loops on a, b; q1 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 84" />
+                <path d="M 154 140 H 524" />
+                <path d="M 102 112 C 55 20 185 20 138 112" />
+                <path d="M 542 112 C 495 20 625 20 578 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="120" cy="140" r="34" />
+                <circle cx="560" cy="140" r="34" />
+                <circle cx="560" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="120" y="146">q0</text>
+                <text x="560" y="146">q1</text>
+                <text x="340" y="124">a</text>
+                <text x="120" y="46">a, b</text>
+                <text x="560" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>On a, q0 may stay at q0 or move to q1: &delta;(q0, a) = {q0, q1}. At least one path accepts as soon as an a has occurred and the remaining input has been consumed.</p>
+        </section>
+        <section class="subtopic" id="ends-with-a-nfa" aria-labelledby="ends-with-a-nfa-heading">
+          <h3 id="ends-with-a-nfa-heading">8.4 Strings Ending with a</h3>
+          <p>L = {w &isin; {a, b}* | w ends with a}. Skip any prefix and guess which a is the last symbol.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="ends-with-a-nfa-title">
+              <title id="ends-with-a-nfa-title">Strings Ending with a: initial q0, accepting q1; q0 on a to q1; q0 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 84" />
+                <path d="M 154 140 H 524" />
+                <path d="M 102 112 C 55 20 185 20 138 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="120" cy="140" r="34" />
+                <circle cx="560" cy="140" r="34" />
+                <circle cx="560" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="120" y="146">q0</text>
+                <text x="560" y="146">q1</text>
+                <text x="340" y="124">a</text>
+                <text x="120" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>The accepting state has no outgoing transitions. A path that guesses an earlier a stops if more input remains; the path choosing the final a accepts.</p>
+        </section>
+        <section class="subtopic" id="ends-with-01-nfa" aria-labelledby="ends-with-01-nfa-heading">
+          <h3 id="ends-with-01-nfa-heading">8.5 Strings Ending with 01</h3>
+          <p>L = {w &isin; {0, 1}* | w ends with 01}. Skip any prefix, then match exactly 01 at the end.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="ends-with-01-nfa-title">
+              <title id="ends-with-01-nfa-title">Strings Ending with 01: initial q0, accepting q2; q0 on 0 to q1; q1 on 1 to q2; q0 loops on 0, 1. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 64" />
+                <path d="M 134 140 H 314" />
+                <path d="M 384 140 H 564" />
+                <path d="M 82 112 C 35 20 165 20 118 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="140" r="34" />
+                <circle cx="350" cy="140" r="34" />
+                <circle cx="600" cy="140" r="34" />
+                <circle cx="600" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="146">q0</text>
+                <text x="350" y="146">q1</text>
+                <text x="600" y="146">q2</text>
+                <text x="225" y="124">0</text>
+                <text x="475" y="124">1</text>
+                <text x="100" y="46">0, 1</text>
+              </g>
+            </svg>
+          </figure>
+          <p>On 0, q0 may loop or begin matching the suffix: &delta;(q0, 0) = {q0, q1}. The accepting state q2 has no outgoing transitions.</p>
+        </section>
+        <section class="subtopic" id="second-from-left-a-nfa" aria-labelledby="second-from-left-a-nfa-heading">
+          <h3 id="second-from-left-a-nfa-heading">8.6 Second Symbol from Left Is a</h3>
+          <p>L = {w &isin; {a, b}* | the second symbol from the left is a}. Read any first symbol, require a second, then allow any suffix.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="second-from-left-a-nfa-title">
+              <title id="second-from-left-a-nfa-title">Second Symbol from Left Is a: initial q0, accepting q2; q0 on a, b to q1; q1 on a to q2; q2 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 64" />
+                <path d="M 134 140 H 314" />
+                <path d="M 384 140 H 564" />
+                <path d="M 582 112 C 535 20 665 20 618 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="140" r="34" />
+                <circle cx="350" cy="140" r="34" />
+                <circle cx="600" cy="140" r="34" />
+                <circle cx="600" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="146">q0</text>
+                <text x="350" y="146">q1</text>
+                <text x="600" y="146">q2</text>
+                <text x="225" y="124">a, b</text>
+                <text x="475" y="124">a</text>
+                <text x="600" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>This construction uses three states. A missing transition from q1 on b rejects that path, so an explicit dead state is unnecessary. Strings shorter than 2 are rejected.</p>
+        </section>
+        <section class="subtopic" id="second-from-right-a-nfa" aria-labelledby="second-from-right-a-nfa-heading">
+          <h3 id="second-from-right-a-nfa-heading">8.7 Second Symbol from Right Is a</h3>
+          <p>L = {w &isin; {a, b}* | the second symbol from the right is a}. Skip any prefix, guess the required a, then read exactly one more symbol.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="second-from-right-a-nfa-title">
+              <title id="second-from-right-a-nfa-title">Second Symbol from Right Is a: initial q0, accepting q2; q0 on a to q1; q1 on a, b to q2; q0 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 64" />
+                <path d="M 134 140 H 314" />
+                <path d="M 384 140 H 564" />
+                <path d="M 82 112 C 35 20 165 20 118 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="100" cy="140" r="34" />
+                <circle cx="350" cy="140" r="34" />
+                <circle cx="600" cy="140" r="34" />
+                <circle cx="600" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="100" y="146">q0</text>
+                <text x="350" y="146">q1</text>
+                <text x="600" y="146">q2</text>
+                <text x="225" y="124">a</text>
+                <text x="475" y="124">a, b</text>
+                <text x="100" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>The accepting state has no outgoing transitions, ensuring that exactly one symbol follows the chosen a. This NFA has three states; the minimal DFA has four.</p>
+        </section>
+        <section class="subtopic" id="third-from-right-a-nfa" aria-labelledby="third-from-right-a-nfa-heading">
+          <h3 id="third-from-right-a-nfa-heading">8.8 Third Symbol from Right Is a</h3>
+          <p>L = {w &isin; {a, b}* | the third symbol from the right is a}. Skip any prefix, guess the required a, then read exactly two more symbols.</p>
+          <figure class="graph-figure graph-wide">
+            <svg viewBox="0 0 740 230" role="img" aria-labelledby="third-from-right-a-nfa-title">
+              <title id="third-from-right-a-nfa-title">Third Symbol from Right Is a: initial q0, accepting q3; q0 on a to q1; q1 on a, b to q2; q2 on a, b to q3; q0 loops on a, b. All other transitions are absent.</title>
+              <g fill="none" stroke="#344054" stroke-width="2" marker-end="url(#fa-arrow)">
+                <path d="M 10 140 H 44" />
+                <path d="M 114 140 H 234" />
+                <path d="M 304 140 H 424" />
+                <path d="M 494 140 H 614" />
+                <path d="M 62 112 C 15 20 145 20 98 112" />
+              </g>
+              <g fill="white" stroke="#344054" stroke-width="2">
+                <circle cx="80" cy="140" r="34" />
+                <circle cx="270" cy="140" r="34" />
+                <circle cx="460" cy="140" r="34" />
+                <circle cx="650" cy="140" r="34" />
+                <circle cx="650" cy="140" r="27" />
+              </g>
+              <g fill="#111" font-family="sans-serif" font-size="17" text-anchor="middle">
+                <text x="80" y="146">q0</text>
+                <text x="270" y="146">q1</text>
+                <text x="460" y="146">q2</text>
+                <text x="650" y="146">q3</text>
+                <text x="175" y="124">a</text>
+                <text x="365" y="124">a, b</text>
+                <text x="555" y="124">a, b</text>
+                <text x="80" y="46">a, b</text>
+              </g>
+            </svg>
+          </figure>
+          <p>This NFA has four states; the minimal DFA has eight. In general, the same construction for the nth symbol from the right being a uses n + 1 NFA states, compared with 2<sup>n</sup> states in the minimal DFA over {a, b}.</p>
         </section>
       </section>
     </main>
