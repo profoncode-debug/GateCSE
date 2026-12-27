@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GATE Compiler Design study notes: introduction.">
   <title>Compiler Design &mdash; Introduction</title>
   <style>
-    :root { --ink: #111; --muted: #555; --line: #d9dce1; --paper: #fff; --page: #f1f2f4; }
+    :root { --ink: var(--night-ink-111, #111); --muted: var(--night-ink-555, #555); --line: var(--night-edge-d9dce1, #d9dce1); --paper: var(--night-surface-fff, #fff); --page: var(--night-surface-f1f2f4, #f1f2f4); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; color: var(--ink); background: var(--page); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.68; }
     a { color: inherit; }
-    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: #fff; background: #111; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: var(--night-ink-fff, #fff); background: var(--night-surface-111, #111); }
     .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
     .topbar-meta { display: flex; align-items: center; gap: 12px; }
-    .author-credit { color: #bbb; font-size: 12px; }
-    .author-credit strong { color: #fff; }
-    .course-tag { padding: 3px 9px; border: 1px solid #666; border-radius: 999px; color: #ddd; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .author-credit { color: var(--night-ink-bbb, #bbb); font-size: 12px; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
+    .course-tag { padding: 3px 9px; border: 1px solid var(--night-edge-666, #666); border-radius: 999px; color: var(--night-ink-ddd, #ddd); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
     .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; width: min(1280px, calc(100% - 40px)); margin: 24px auto; }
     .sidebar { position: sticky; top: 74px; align-self: start; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px 14px 12px 0; border-right: 1px solid var(--line); }
     .sidebar-title { margin: 0 0 10px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -39,8 +40,8 @@
     .subtopic { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 82px; }
     h3 { margin: 0 0 12px; font-size: 18px; }
     .table-wrap { overflow-x: auto; margin: 14px 0; }
-    .worked-result { margin-top: 16px; padding: 12px 14px; background: #f8fafd; }
-    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: #edf3fa; scroll-margin-top: 82px; }
+    .worked-result { margin-top: 16px; padding: 12px 14px; background: var(--night-surface-f8fafd, #f8fafd); }
+    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: var(--night-surface-edf3fa, #edf3fa); scroll-margin-top: 82px; }
     .practice-question h4 { margin: 0 0 12px; font-size: 16px; }
     .practice-question > :last-child { margin-bottom: 0; }
     .question-options { margin: 12px 0; padding-left: 24px; }
@@ -51,7 +52,7 @@
     .graph-figure svg { display: block; width: 100%; max-width: 520px; height: auto; }
     .graph-figure figcaption { color: var(--muted); font-size: 13px; }
     .graph-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 18px 0; }
-    .graph-examples .graph-figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+    .graph-examples .graph-figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--night-surface-fafbfc, #fafbfc); }
     .graph-examples .graph-figure svg { margin: 0 auto; }
     .graph-wide svg { max-width: 660px; }
     .isomorphism-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -65,7 +66,7 @@
       main { padding: 24px 18px; }
     }
     .compiler-diagram { margin: 22px 0; }
-    .compiler-diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fcfcfd; }
+    .compiler-diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--night-surface-fcfcfd, #fcfcfd); }
     .compiler-diagram svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: Inter, "Segoe UI", sans-serif; }
     .compiler-diagram figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
     @media print {
@@ -77,18 +78,19 @@
     .recursive-descent-notes ul, .recursive-descent-notes ol { margin: 12px 0; }
     .recursive-descent-notes li > p { margin-bottom: 6px; }
     .recursive-descent-notes h4 { margin: 22px 0 10px; font-size: 16px; }
-    .recursive-descent-notes .rd-equation { overflow-x: auto; margin: 14px 0; padding: 12px 16px; background: #f8fafd; border-radius: 6px; }
+    .recursive-descent-notes .rd-equation { overflow-x: auto; margin: 14px 0; padding: 12px 16px; background: var(--night-surface-f8fafd, #f8fafd); border-radius: 6px; }
     .recursive-descent-notes .rd-equation code { white-space: pre; }
-    .recursive-descent-notes blockquote { margin: 16px 0; padding: 14px 16px; background: #edf3fa; border-radius: 6px; }
+    .recursive-descent-notes blockquote { margin: 16px 0; padding: 14px 16px; background: var(--night-surface-edf3fa, #edf3fa); border-radius: 6px; }
     .recursive-descent-notes blockquote p:last-child { margin-bottom: 0; }
     .recursive-descent-notes .rd-table { text-align: left; }
     .recursive-descent-notes .rd-table th { min-width: 160px; }
-    .recursive-descent-notes .rd-mismatch { padding: 12px 16px; background: #f8fafd; border-radius: 6px; }
+    .recursive-descent-notes .rd-mismatch { padding: 12px 16px; background: var(--night-surface-f8fafd, #f8fafd); border-radius: 6px; }
     .stack-strip { display: inline-flex; gap: 4px; white-space: nowrap; }
-    .stack-symbol { display: inline-grid; place-items: center; min-width: 27px; height: 31px; padding: 0 6px; border: 1px solid #d9dce1; border-radius: 5px; background: #fff; font-family: Consolas, monospace; }
-    .handle-symbol { border-color: #d5a83c; background: #fff1c2; color: #674a08; font-weight: 800; }
+    .stack-symbol { display: inline-grid; place-items: center; min-width: 27px; height: 31px; padding: 0 6px; border: 1px solid var(--night-edge-d9dce1, #d9dce1); border-radius: 5px; background: var(--night-surface-fff, #fff); font-family: Consolas, monospace; }
+    .handle-symbol { border-color: var(--night-edge-d5a83c, #d5a83c); background: var(--night-surface-fff1c2, #fff1c2); color: var(--night-ink-674a08, #674a08); font-weight: 800; }
     .handle-trace td { vertical-align: middle; }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -470,25 +472,25 @@
         <h3 id="lexical-questions-heading">Lexical Analyzer: Questions</h3>
         <article class="practice-question" id="lexical-q1" aria-labelledby="lexical-q1-heading">
           <h4 id="lexical-q1-heading">Q1. Token Count: Declaration and Assignment</h4>
-<p>How many tokens are generated for the following C code?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: #fff; border-radius: 6px;"><code>int a;
+<p>How many tokens are generated for the following C code?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>int a;
 a = a + 2;</code></pre><p><strong>Tokens:</strong> <code>int</code> &middot; <code>a</code> &middot; <code>;</code> &middot; <code>a</code> &middot; <code>=</code> &middot; <code>a</code> &middot; <code>+</code> &middot; <code>2</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 9 tokens.</strong> Every occurrence of an identifier counts as a separate token.</div>
         </article>
         <article class="practice-question" id="lexical-q2" aria-labelledby="lexical-q2-heading">
           <h4 id="lexical-q2-heading">Q2. Token Count: while and Increment</h4>
-<p>How many tokens are generated for the following C code?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: #fff; border-radius: 6px;"><code>while (ip &lt; z)
+<p>How many tokens are generated for the following C code?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>while (ip &lt; z)
     ++ip;</code></pre><p><strong>Tokens:</strong> <code>while</code> &middot; <code>(</code> &middot; <code>ip</code> &middot; <code>&lt;</code> &middot; <code>z</code> &middot; <code>)</code> &middot; <code>++</code> &middot; <code>ip</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 9 tokens.</strong> <code>++</code> is one token; <code>+ +</code>, separated by whitespace, is two tokens.</div>
         </article>
         <article class="practice-question" id="lexical-q3" aria-labelledby="lexical-q3-heading">
           <h4 id="lexical-q3-heading">Q3. Token Count: printf and String Literal</h4>
-<p>How many tokens are present in this C statement?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: #fff; border-radius: 6px;"><code>printf(&quot;Total = %d\n&quot;, score);</code></pre><p><strong>Tokens:</strong> <code>printf</code> &middot; <code>(</code> &middot; <code>&quot;Total = %d\n&quot;</code> &middot; <code>,</code> &middot; <code>score</code> &middot; <code>)</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 7 tokens.</strong> The entire string literal is one token, including its spaces, format specifier, and escape sequence.</div>
+<p>How many tokens are present in this C statement?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>printf(&quot;Total = %d\n&quot;, score);</code></pre><p><strong>Tokens:</strong> <code>printf</code> &middot; <code>(</code> &middot; <code>&quot;Total = %d\n&quot;</code> &middot; <code>,</code> &middot; <code>score</code> &middot; <code>)</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 7 tokens.</strong> The entire string literal is one token, including its spaces, format specifier, and escape sequence.</div>
         </article>
         <article class="practice-question" id="lexical-q4" aria-labelledby="lexical-q4-heading">
           <h4 id="lexical-q4-heading">Q4. Token Count: printf and Address Operator</h4>
-<p>How many tokens are present in this C statement?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: #fff; border-radius: 6px;"><code>printf(&quot;i=%d, &amp;i=%x&quot;, i, &amp;i);</code></pre><p><strong>Tokens:</strong> <code>printf</code> &middot; <code>(</code> &middot; <code>&quot;i=%d, &amp;i=%x&quot;</code> &middot; <code>,</code> &middot; <code>i</code> &middot; <code>,</code> &middot; <code>&amp;</code> &middot; <code>i</code> &middot; <code>)</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 10 tokens.</strong> Outside the string, <code>&amp;</code> and <code>i</code> are separate tokens; everything inside the quotes belongs to one string-literal token.</div>
+<p>How many tokens are present in this C statement?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>printf(&quot;i=%d, &amp;i=%x&quot;, i, &amp;i);</code></pre><p><strong>Tokens:</strong> <code>printf</code> &middot; <code>(</code> &middot; <code>&quot;i=%d, &amp;i=%x&quot;</code> &middot; <code>,</code> &middot; <code>i</code> &middot; <code>,</code> &middot; <code>&amp;</code> &middot; <code>i</code> &middot; <code>)</code> &middot; <code>;</code></p>          <div class="worked-result"><strong>Answer: 10 tokens.</strong> Outside the string, <code>&amp;</code> and <code>i</code> are separate tokens; everything inside the quotes belongs to one string-literal token.</div>
         </article>
         <article class="practice-question" id="lexical-q5" aria-labelledby="lexical-q5-heading">
           <h4 id="lexical-q5-heading">Q5. ISRO CSE 2020: Token Count</h4>
-<p>What is the number of tokens in the following code segment?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: #fff; border-radius: 6px;"><code>switch(inputvalue)
+<p>What is the number of tokens in the following code segment?</p><pre style="overflow-x: auto; white-space: pre; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>switch(inputvalue)
 {
     case 1 : b=c*d; break;
     default : b=b++; break;
@@ -510,20 +512,20 @@ a = a + 2;</code></pre><p><strong>Tokens:</strong> <code>int</code> &middot; <co
       <section class="subtopic" id="maximal-munch-questions" aria-labelledby="maximal-munch-heading">
         <h3 id="maximal-munch-heading">Lexical Analyzer: Maximal Munch and Complexity</h3>
         <p><strong>Rules:</strong> Choose the longest matching prefix; if lengths tie, choose the first listed rule. For the slide answers that report lexical errors, assume an explicit error rule for unmatched characters. Plain flex instead echoes unmatched characters by default. <a href="https://westes.github.io/flex/manual/Matching.html">Flex matching reference</a>.</p>
-<article class="practice-question" id="lexical-q9" aria-labelledby="lexical-q9-heading"><h4 id="lexical-q9-heading">Q9. Partitioning Lexemes into Token Classes</h4><p>Over the alphabet <code>{a,b,c}</code>, use these rules to partition <code>caacbaccaaccc</code> into lexemes and label their token classes. Blanks in the slide are only for readability.</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>aac     { return token1; }
+<article class="practice-question" id="lexical-q9" aria-labelledby="lexical-q9-heading"><h4 id="lexical-q9-heading">Q9. Partitioning Lexemes into Token Classes</h4><p>Over the alphabet <code>{a,b,c}</code>, use these rules to partition <code>caacbaccaaccc</code> into lexemes and label their token classes. Blanks in the slide are only for readability.</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>aac     { return token1; }
 ba+c    { return token2; }</code></pre><div class="worked-result"><strong>Slide interpretation:</strong> <code>+</code> means union, so token2 matches <code>ba</code> or <code>c</code>.<br><code>c | aac | ba | c | c | aac | c | c</code><br><strong>Classes:</strong> 2, 1, 2, 2, 2, 1, 2, 2 &mdash; <strong>8 tokens.</strong></div><p style="margin-top:12px;"><strong>Notation:</strong> Literal flex uses <code>ba|c</code> for this union. In flex, <code>ba+c</code> means b followed by one or more a characters, then c, and does not yield the slide's answer.</p></article>
-<article class="practice-question" id="lexical-q10" aria-labelledby="lexical-q10-heading"><h4 id="lexical-q10-heading">Q10. Maximal Munch: Scanner Output</h4><p>What output does this scanner produce for (i) <code>aaabccabbb</code>, (ii) <code>cbbbbac</code>, and (iii) <code>cbabc</code>?</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>a*b       printf(&quot;1&quot;);
+<article class="practice-question" id="lexical-q10" aria-labelledby="lexical-q10-heading"><h4 id="lexical-q10-heading">Q10. Maximal Munch: Scanner Output</h4><p>What output does this scanner produce for (i) <code>aaabccabbb</code>, (ii) <code>cbbbbac</code>, and (iii) <code>cbabc</code>?</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>a*b       printf(&quot;1&quot;);
 (a|b)*b   printf(&quot;2&quot;);
 c*        printf(&quot;3&quot;);</code></pre><div class="worked-result"><strong>(i)</strong> <code>aaab | cc | abbb</code> &rarr; <strong>132</strong>. For <code>aaab</code>, rules 1 and 2 tie, so rule 1 wins.<br><strong>(ii)</strong> <code>c | bbbb | a...</code> &rarr; <strong>32, then lexical error at a</strong> under the error convention below.<br><strong>(iii)</strong> <code>c | bab | c</code> &rarr; <strong>323</strong>.</div><p style="margin-top:12px;">Choose the longest nonempty prefix; break equal-length ties using the earlier rule. An empty match of <code>c*</code> does not consume an unmatched <code>a</code>.</p></article>
-<article class="practice-question" id="lexical-q11" aria-labelledby="lexical-q11-heading"><h4 id="lexical-q11-heading">Q11. Conflict Resolution: No Global Backtracking</h4><p>What token sequence is returned for <code>aab</code>?</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>&quot;aa&quot;   { return 1; }
+<article class="practice-question" id="lexical-q11" aria-labelledby="lexical-q11-heading"><h4 id="lexical-q11-heading">Q11. Conflict Resolution: No Global Backtracking</h4><p>What token sequence is returned for <code>aab</code>?</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>&quot;aa&quot;   { return 1; }
 &quot;a&quot;    { return 2; }
 &quot;ab&quot;   { return 3; }</code></pre><ol class="question-options" type="A"><li>23</li><li>13</li><li>123</li><li>Lexical error</li></ol><div class="worked-result"><strong>Answer: D &mdash; Lexical error</strong> under the error convention below. The longest prefix <code>aa</code> returns 1, leaving unmatched <code>b</code>. The scanner does not reconsider that decision to choose <code>a | ab</code>.</div></article>
-<article class="practice-question" id="lexical-q12" aria-labelledby="lexical-q12-heading"><h4 id="lexical-q12-heading">Q12. GATE CSE 2018: Longest-Prefix Tokenization</h4><p>A lexical analyzer recognizes the following patterns over <code>{a,b,c}</code>. Here <code>?</code> means zero or one occurrence. For input <code>bbaacabc</code>, which token sequence is output using longest-prefix matching?</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>T1: a?(b|c)*a
+<article class="practice-question" id="lexical-q12" aria-labelledby="lexical-q12-heading"><h4 id="lexical-q12-heading">Q12. GATE CSE 2018: Longest-Prefix Tokenization</h4><p>A lexical analyzer recognizes the following patterns over <code>{a,b,c}</code>. Here <code>?</code> means zero or one occurrence. For input <code>bbaacabc</code>, which token sequence is output using longest-prefix matching?</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>T1: a?(b|c)*a
 T2: b?(a|c)*b
 T3: c?(b|a)*c</code></pre><ol class="question-options" type="A"><li>T1 T2 T3</li><li>T1 T1 T3</li><li>T2 T1 T3</li><li>T3 T3</li></ol><div class="worked-result"><strong>Answer: D &mdash; T3 T3.</strong> Partition as <code>bbaac | abc</code>. Both lexemes match T3, and <code>bbaac</code> is the longest matching initial prefix.</div></article>
-<article class="practice-question" id="lexical-q13" aria-labelledby="lexical-q13-heading"><h4 id="lexical-q13-heading">Q13. Scanner Time Complexity: Quadratic Rescanning</h4><p>For a conventional maximal-munch scanner that rescans after backing up, which input takes <strong>&Theta;(n<sup>2</sup>)</strong> time? Here a<sup>n</sup> denotes n copies of a.</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>a*b   { return 1; }
+<article class="practice-question" id="lexical-q13" aria-labelledby="lexical-q13-heading"><h4 id="lexical-q13-heading">Q13. Scanner Time Complexity: Quadratic Rescanning</h4><p>For a conventional maximal-munch scanner that rescans after backing up, which input takes <strong>&Theta;(n<sup>2</sup>)</strong> time? Here a<sup>n</sup> denotes n copies of a.</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>a*b   { return 1; }
 a     { return 2; }</code></pre><ol class="question-options" type="A"><li>a<sup>n</sup></li><li>a<sup>n</sup>b</li><li>a<sup>n<sup>2</sup></sup></li><li>b<sup>n</sup></li></ol><div class="worked-result"><strong>Answer: A &mdash; a<sup>n</sup>.</strong> Each attempt searches for a final b, reaches the end, then backs up to accept one a. Work is <code>n + (n-1) + ... + 1 = n(n+1)/2</code>, hence <strong>&Theta;(n<sup>2</sup>)</strong>. For a<sup>n</sup>b the first rule matches in one pass; a<sup>n<sup>2</sup></sup> takes &Theta;(n<sup>4</sup>) under the same model.</div></article>
-<article class="practice-question" id="lexical-q14" aria-labelledby="lexical-q14-heading"><h4 id="lexical-q14-heading">Q14. Character Reads with Backtracking</h4><p>An artificial language has numbers (one or more digits), short identifiers (one letter), and long identifiers (one or more letters followed by <code>$</code>). Count character reads, including rereads, for each input under maximal munch with backtracking.</p><pre style="overflow-x: auto; padding: 12px; background: #fff; border-radius: 6px;"><code>Number: [0-9]+
+<article class="practice-question" id="lexical-q14" aria-labelledby="lexical-q14-heading"><h4 id="lexical-q14-heading">Q14. Character Reads with Backtracking</h4><p>An artificial language has numbers (one or more digits), short identifiers (one letter), and long identifiers (one or more letters followed by <code>$</code>). Count character reads, including rereads, for each input under maximal munch with backtracking.</p><pre style="overflow-x: auto; padding: 12px; background: var(--night-surface-fff, #fff); border-radius: 6px;"><code>Number: [0-9]+
 Short:  [A-Za-z]
 Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-table"><thead><tr><th scope="col">Input</th><th scope="col">Short solution</th><th scope="col">Reads</th></tr></thead><tbody><tr><td><code>abcde0</code></td><td>Failed long-identifier scans: 6 + 5 + 4 + 3 + 2; then read 0 once.</td><td><strong>21</strong></td></tr><tr><td><code>012345</code></td><td>One number, scanned once.</td><td><strong>6</strong></td></tr><tr><td><code>abcde$</code></td><td>One long identifier, scanned once.</td><td><strong>6</strong></td></tr><tr><td><code>a0b1c2</code></td><td>Each letter-digit pair costs 2 + 1 reads: 3 pairs.</td><td><strong>9</strong></td></tr></tbody></table></div><p><strong>Counting convention:</strong> Count failed long-identifier scans and rescans of consumed input; exclude EOF checks and extra delimiter lookahead for completed number tokens. Low-level scanner read counts depend on implementation. For m letters followed by a digit, this model gives <code>(m+1)(m+2)/2</code> reads, hence quadratic growth.</p></article>
         <p style="margin-top:16px;"><strong>Literal flex behavior:</strong> Without an explicit error rule, Q10(ii) prints <code>32a3</code>; in Q11, the first call returns 1 and a subsequent scan echoes the unmatched b. <a href="https://westes.github.io/flex/manual/Patterns.html">Flex pattern notation</a>.</p>
@@ -954,7 +956,7 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
             <table class="truth-table">
               <thead><tr><th scope="col">M</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th><th scope="col">$</th></tr></thead>
               <tbody>
-                <tr><th scope="row">S</th><td style="background:#fff1f0;"><code>S &rarr; Bc</code><br><code>S &rarr; DB</code><br><strong>Conflict</strong></td><td>&mdash;</td><td style="background:#fff1f0;"><code>S &rarr; Bc</code><br><code>S &rarr; DB</code><br><strong>Conflict</strong></td><td><code>S &rarr; DB</code></td><td>&mdash;</td></tr>
+                <tr><th scope="row">S</th><td style="background:var(--night-surface-fff1f0, #fff1f0);"><code>S &rarr; Bc</code><br><code>S &rarr; DB</code><br><strong>Conflict</strong></td><td>&mdash;</td><td style="background:var(--night-surface-fff1f0, #fff1f0);"><code>S &rarr; Bc</code><br><code>S &rarr; DB</code><br><strong>Conflict</strong></td><td><code>S &rarr; DB</code></td><td>&mdash;</td></tr>
                 <tr><th scope="row">B</th><td><code>B &rarr; ab</code></td><td>&mdash;</td><td><code>B &rarr; cS</code></td><td>&mdash;</td><td>&mdash;</td></tr>
                 <tr><th scope="row">D</th><td><code>D &rarr; &epsilon;</code></td><td>&mdash;</td><td><code>D &rarr; &epsilon;</code></td><td><code>D &rarr; d</code></td><td>&mdash;</td></tr>
               </tbody>
@@ -1375,7 +1377,7 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
             <h4 id="bottom-up-expression-example-heading">Example 1: Expression Reduction</h4>
             <p><code>E &rarr; T | E + T</code><br><code>T &rarr; int | (E)</code></p>
             <p><strong>Input:</strong> <code>int + (int + int + int)</code>.</p>
-<pre style="overflow-x:auto; padding:16px; background:#f8fafd; border-radius:8px;"><code>    int + ( int + int + int )
+<pre style="overflow-x:auto; padding:16px; background:var(--night-surface-f8fafd, #f8fafd); border-radius:8px;"><code>    int + ( int + int + int )
  &rArr; T + ( int + int + int )
  &rArr; E + ( int + int + int )
  &rArr; E + ( T + int + int )
@@ -1391,7 +1393,7 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
           <article class="practice-question" id="bottom-up-abbcde-example" aria-labelledby="bottom-up-abbcde-example-heading">
             <h4 id="bottom-up-abbcde-example-heading">Example 2: Reduce abbcde to S</h4>
             <p><code>S &rarr; aABe</code><br><code>A &rarr; Abc | b</code><br><code>B &rarr; d</code></p>
-<pre style="overflow-x:auto; padding:16px; background:#f8fafd; border-radius:8px;"><code>    abbcde
+<pre style="overflow-x:auto; padding:16px; background:var(--night-surface-f8fafd, #f8fafd); border-radius:8px;"><code>    abbcde
  &rArr; aAbcde
  &rArr; aAde
  &rArr; aABe
@@ -1879,7 +1881,7 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
           <div class="table-wrap"><table class="truth-table">
             <thead><tr><th scope="col">Method</th><th scope="col">State</th><th scope="col">ACTION a</th><th scope="col">ACTION $</th></tr></thead>
             <tbody>
-              <tr><th scope="row">LR(0)</th><td>2</td><td style="background:#fff1f0;"><strong>S4 / R2 &mdash; conflict</strong></td><td>R2</td></tr>
+              <tr><th scope="row">LR(0)</th><td>2</td><td style="background:var(--night-surface-fff1f0, #fff1f0);"><strong>S4 / R2 &mdash; conflict</strong></td><td>R2</td></tr>
               <tr><th scope="row">SLR(1)</th><td>2</td><td>S4</td><td>R2</td></tr>
             </tbody>
           </table></div>
@@ -2590,12 +2592,12 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
           <p style="margin-top:12px;">Let's take them one by one.</p>
           <h4>1. First point: Synthesized attribute</h4>
           <p>The book says:</p>
-          <blockquote style="margin:16px 0; padding:14px 16px; background:#edf3fa; border-radius:6px;">A synthesized attribute for a nonterminal A at a parse-tree node N is defined by a semantic rule associated with the production at N.</blockquote>
+          <blockquote style="margin:16px 0; padding:14px 16px; background:var(--night-surface-edf3fa, #edf3fa); border-radius:6px;">A synthesized attribute for a nonterminal A at a parse-tree node N is defined by a semantic rule associated with the production at N.</blockquote>
           <p>Meaning:</p>
           <p>Suppose we have this production:</p>
           <p><code>A &rarr; B + C</code></p>
           <p>And the parse tree is:</p>
-          <pre style="overflow-x:auto; padding:16px; background:#f8fafd; border-radius:8px; text-align:center;"><code>    A (N)
+          <pre style="overflow-x:auto; padding:16px; background:var(--night-surface-f8fafd, #f8fafd); border-radius:8px; text-align:center;"><code>    A (N)
    / | \
   B  +  C</code></pre>
           <p>N is the node representing A.</p>
@@ -2616,7 +2618,7 @@ Long:   [A-Za-z]+\$</code></pre><div class="table-wrap"><table class="truth-tabl
           <p><code>B.in = A.in + C.val</code></p>
           <p>Here, we are calculating an attribute of B.</p>
           <p>Look at the tree:</p>
-          <pre style="overflow-x:auto; padding:16px; background:#f8fafd; border-radius:8px; text-align:center;"><code>       A (Parent)
+          <pre style="overflow-x:auto; padding:16px; background:var(--night-surface-f8fafd, #f8fafd); border-radius:8px; text-align:center;"><code>       A (Parent)
       /    |    \
  B (N)     +     C
  Target</code></pre>

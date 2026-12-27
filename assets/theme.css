@@ -1,0 +1,232 @@
+/* Shared theme. Page declarations keep their exact light colors as fallbacks.
+   Dark tokens are scoped to screens so Print / Save PDF stays light.
+   Artwork keeps its authored palette; no inversion filters are used. */
+:root { color-scheme: light; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 12px; flex-shrink: 0;
+  border: 1px solid #667085; border-radius: 8px;
+  color: #e8edf5; background: #18212f; font: 600 13px/1.3 system-ui, sans-serif;
+  white-space: nowrap; cursor: pointer;
+}
+.theme-toggle:hover { background: #253247; color: #fff; }
+.theme-toggle:focus-visible { outline: 3px solid #91bcff; outline-offset: 3px; }
+.theme-toggle[aria-pressed="true"] { background: #223552; color: #b6d3ff; border-color: #799bce; }
+.theme-toggle .theme-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.topbar-meta, .topbar-actions { flex-wrap: wrap; }
+.topbar > .brand { min-width: 0; overflow-wrap: anywhere; }
+.topbar:has(> .topbar-meta), .topbar:has(> .topbar-actions) { flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) {
+  .topbar-meta, .topbar-actions { gap: 8px; }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8edf5; --paper: #18212f; --page: #10151e;
+    --line: #2c394c; --soft: #253247; --blue: #91bcff;
+    --bg: #10151e; --surface: #18212f; --text: #e8edf5; --muted: #abb8ca;
+    --border: #2c394c; --border-strong: #42516a; --accent: #91bcff;
+    --accent-soft: #223552; --success: #75dba5; --success-soft: #163b2c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 20%); --topbar: rgb(24 33 47 / 94%);
+    --subtle: #a0aec2; --neutral-text: #bdc9d9; --neutral-soft: #253247;
+    --available-border: #32684e; --focus: rgb(145 188 255 / 55%); --inverse-text: #10151e;
+    --night-edge-000: #42516a;
+    --night-edge-175cd3: #42629a;
+    --night-edge-222: #42516a;
+    --night-edge-377653: #469669;
+    --night-edge-395575: #486b93;
+    --night-edge-666: #42516a;
+    --night-edge-69947b: #5b806b;
+    --night-edge-9a9a9a: #42516a;
+    --night-edge-9c6f2c: #9a7642;
+    --night-edge-aab5c2: #5c6c80;
+    --night-edge-ab5137: #9a5542;
+    --night-edge-b7934e: #9a7b42;
+    --night-edge-b7cfbf: #588466;
+    --night-edge-bacbdd: #486d93;
+    --night-edge-bdcad9: #506c8b;
+    --night-edge-c8cbd1: #42516a;
+    --night-edge-cdd9e7: #476b94;
+    --night-edge-d5a83c: #9a8042;
+    --night-edge-d5b36c: #9a7d42;
+    --night-edge-d6dee8: #4f6a8c;
+    --night-edge-d9dce1: #42516a;
+    --night-edge-dcc99d: #9a7f42;
+    --night-edge-edf0f3: #586e84;
+    --night-ink-000: #e8edf5;
+    --night-ink-067647: #89f0c5;
+    --night-ink-087e8b: #89e6f0;
+    --night-ink-111: #e8edf5;
+    --night-ink-175cd3: #89aff0;
+    --night-ink-20573c: #9edbbd;
+    --night-ink-24583e: #a1d9bd;
+    --night-ink-29496d: #9fbbdb;
+    --night-ink-333: #e8edf5;
+    --night-ink-395575: #a6bbd4;
+    --night-ink-444: #abb8ca;
+    --night-ink-555: #abb8ca;
+    --night-ink-674a08: #f0d189;
+    --night-ink-6938bf: #b398e1;
+    --night-ink-775707: #f0d389;
+    --night-ink-775b26: #dfc79a;
+    --night-ink-7c3aed: #af89f0;
+    --night-ink-855e20: #e5c694;
+    --night-ink-873b29: #e0a799;
+    --night-ink-91371f: #e8a492;
+    --night-ink-aaa: #abb8ca;
+    --night-ink-b42318: #ef918a;
+    --night-ink-b54708: #f0af89;
+    --night-ink-bbb: #bbb;
+    --night-ink-c11574: #f089c2;
+    --night-ink-ddd: #ddd;
+    --night-ink-fff: #fff;
+    --night-ink-white: white;
+    --night-surface-000: #000;
+    --night-surface-111: #111;
+    --night-surface-222: #222;
+    --night-surface-aaa: #18212f;
+    --night-surface-bec8d2: #283039;
+    --night-surface-cbd2d9: #293038;
+    --night-surface-d7dce2: #293038;
+    --night-surface-dceafb: #1e2f43;
+    --night-surface-dceee5: #204130;
+    --night-surface-e0eafa: #1e2c43;
+    --night-surface-e1edfc: #1e2e43;
+    --night-surface-e2f1e8: #20412d;
+    --night-surface-e3edf9: #1e2f43;
+    --night-surface-e4e7eb: #292f38;
+    --night-surface-e5f2e9: #20412a;
+    --night-surface-e8f4ec: #1f422b;
+    --night-surface-ece6f8: #2a1e43;
+    --night-surface-edf3fa: #1e2f43;
+    --night-surface-edf6f1: #20412f;
+    --night-surface-eee8fa: #2a1e43;
+    --night-surface-f0f2f5: #272f3a;
+    --night-surface-f1f2f4: #2b2f36;
+    --night-surface-f1f4f8: #202e41;
+    --night-surface-f1f5fa: #1e2e43;
+    --night-surface-f4e8d3: #43351e;
+    --night-surface-f5f6f8: #282e39;
+    --night-surface-f8fafd: #1e2d43;
+    --night-surface-fafafa: #18212f;
+    --night-surface-fafbfc: #24303d;
+    --night-surface-fcfcfd: #27273a;
+    --night-surface-fff: #18212f;
+    --night-surface-fff1c2: #433a1e;
+    --night-surface-fff1cb: #43391e;
+    --night-surface-fff1eb: #43291e;
+    --night-surface-fff1f0: #43201e;
+    --night-surface-fff4da: #43381e;
+    --night-surface-fff5e5: #43351e;
+    --night-surface-fff8e9: #43371e;
+    --night-surface-fffbf2: #43381e;
+    --night-surface-white: #18212f;
+  }
+  /* Active explorer buttons use the light accent as their background. */
+  :root[data-theme="dark"] button[aria-pressed="true"]:not(.theme-toggle) { color: #10151e; }
+  :root[data-theme="dark"] .result,
+  :root[data-theme="dark"] .solution-answer { color: #e8edf5; background: #223552; }
+  /* Embedded diagrams are self-contained illustrations, like image files. */
+  :root[data-theme="dark"] svg:not(.theme-icon) {
+    color-scheme: light; color: #111; background-color: #fff;
+    --ink: #111; --muted: #555; --paper: #fff; --page: #f1f2f4;
+    --line: #d9dce1; --soft: #f5f6f8; --blue: #395575;
+    --night-edge-000: initial;
+    --night-edge-175cd3: initial;
+    --night-edge-222: initial;
+    --night-edge-377653: initial;
+    --night-edge-395575: initial;
+    --night-edge-666: initial;
+    --night-edge-69947b: initial;
+    --night-edge-9a9a9a: initial;
+    --night-edge-9c6f2c: initial;
+    --night-edge-aab5c2: initial;
+    --night-edge-ab5137: initial;
+    --night-edge-b7934e: initial;
+    --night-edge-b7cfbf: initial;
+    --night-edge-bacbdd: initial;
+    --night-edge-bdcad9: initial;
+    --night-edge-c8cbd1: initial;
+    --night-edge-cdd9e7: initial;
+    --night-edge-d5a83c: initial;
+    --night-edge-d5b36c: initial;
+    --night-edge-d6dee8: initial;
+    --night-edge-d9dce1: initial;
+    --night-edge-dcc99d: initial;
+    --night-edge-edf0f3: initial;
+    --night-ink-000: initial;
+    --night-ink-067647: initial;
+    --night-ink-087e8b: initial;
+    --night-ink-111: initial;
+    --night-ink-175cd3: initial;
+    --night-ink-20573c: initial;
+    --night-ink-24583e: initial;
+    --night-ink-29496d: initial;
+    --night-ink-333: initial;
+    --night-ink-395575: initial;
+    --night-ink-444: initial;
+    --night-ink-555: initial;
+    --night-ink-674a08: initial;
+    --night-ink-6938bf: initial;
+    --night-ink-775707: initial;
+    --night-ink-775b26: initial;
+    --night-ink-7c3aed: initial;
+    --night-ink-855e20: initial;
+    --night-ink-873b29: initial;
+    --night-ink-91371f: initial;
+    --night-ink-aaa: initial;
+    --night-ink-b42318: initial;
+    --night-ink-b54708: initial;
+    --night-ink-bbb: initial;
+    --night-ink-c11574: initial;
+    --night-ink-ddd: initial;
+    --night-ink-fff: initial;
+    --night-ink-white: initial;
+    --night-surface-000: initial;
+    --night-surface-111: initial;
+    --night-surface-222: initial;
+    --night-surface-aaa: initial;
+    --night-surface-bec8d2: initial;
+    --night-surface-cbd2d9: initial;
+    --night-surface-d7dce2: initial;
+    --night-surface-dceafb: initial;
+    --night-surface-dceee5: initial;
+    --night-surface-e0eafa: initial;
+    --night-surface-e1edfc: initial;
+    --night-surface-e2f1e8: initial;
+    --night-surface-e3edf9: initial;
+    --night-surface-e4e7eb: initial;
+    --night-surface-e5f2e9: initial;
+    --night-surface-e8f4ec: initial;
+    --night-surface-ece6f8: initial;
+    --night-surface-edf3fa: initial;
+    --night-surface-edf6f1: initial;
+    --night-surface-eee8fa: initial;
+    --night-surface-f0f2f5: initial;
+    --night-surface-f1f2f4: initial;
+    --night-surface-f1f4f8: initial;
+    --night-surface-f1f5fa: initial;
+    --night-surface-f4e8d3: initial;
+    --night-surface-f5f6f8: initial;
+    --night-surface-f8fafd: initial;
+    --night-surface-fafafa: initial;
+    --night-surface-fafbfc: initial;
+    --night-surface-fcfcfd: initial;
+    --night-surface-fff: initial;
+    --night-surface-fff1c2: initial;
+    --night-surface-fff1cb: initial;
+    --night-surface-fff1eb: initial;
+    --night-surface-fff1f0: initial;
+    --night-surface-fff4da: initial;
+    --night-surface-fff5e5: initial;
+    --night-surface-fff8e9: initial;
+    --night-surface-fffbf2: initial;
+    --night-surface-white: initial;
+  }
+  :root[data-theme="dark"] .diagram-frame > svg { background-color: transparent; }
+  :root[data-theme="dark"] .state-diagram .diagram-frame { background: #fff; }
+}
+@media print {
+  :root { color-scheme: light; }
+  .theme-toggle { display: none !important; }
+}

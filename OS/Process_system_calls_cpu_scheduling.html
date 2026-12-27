@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Detailed GATE Operating Systems notes on processes, system calls, and CPU scheduling.">
   <title>Process, System Calls &amp; CPU Scheduling Notes</title>
   <style>
     :root {
-      --ink: #111;
-      --muted: #555;
-      --line: #d9dce1;
-      --soft: #f5f6f8;
-      --paper: #fff;
-      --page: #f1f2f4;
+      --ink: var(--night-ink-111, #111);
+      --muted: var(--night-ink-555, #555);
+      --line: var(--night-edge-d9dce1, #d9dce1);
+      --soft: var(--night-surface-f5f6f8, #f5f6f8);
+      --paper: var(--night-surface-fff, #fff);
+      --page: var(--night-surface-f1f2f4, #f1f2f4);
     }
 
     * { box-sizing: border-box; }
@@ -38,9 +39,9 @@
       justify-content: space-between;
       min-height: 58px;
       padding: 0 24px;
-      color: #fff;
-      background: #111;
-      border-bottom: 1px solid #000;
+      color: var(--night-ink-fff, #fff);
+      background: var(--night-surface-111, #111);
+      border-bottom: 1px solid var(--night-edge-000, #000);
     }
 
     .brand {
@@ -55,14 +56,14 @@
       gap: 12px;
     }
 
-    .author-credit { color: #bbb; font-size: 12px; }
-    .author-credit strong { color: #fff; }
+    .author-credit { color: var(--night-ink-bbb, #bbb); font-size: 12px; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
 
     .course-tag {
       padding: 3px 9px;
-      border: 1px solid #666;
+      border: 1px solid var(--night-edge-666, #666);
       border-radius: 999px;
-      color: #ddd;
+      color: var(--night-ink-ddd, #ddd);
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -85,14 +86,14 @@
       overflow-y: scroll;
       overscroll-behavior-y: contain;
       scrollbar-gutter: stable;
-      scrollbar-color: #9a9a9a transparent;
+      scrollbar-color: var(--night-edge-9a9a9a, #9a9a9a) transparent;
       padding: 4px 14px 12px 0;
       border-right: 1px solid var(--line);
     }
 
     .sidebar::-webkit-scrollbar { width: 10px; }
     .sidebar::-webkit-scrollbar-thumb {
-      background: #aaa;
+      background: var(--night-surface-aaa, #aaa);
       border: 2px solid var(--page);
       border-radius: 999px;
     }
@@ -112,7 +113,7 @@
       display: block;
       padding: 8px 10px;
       border-left: 3px solid transparent;
-      color: #333;
+      color: var(--night-ink-333, #333);
       font-size: 13.5px;
       font-weight: 650;
       line-height: 1.4;
@@ -121,7 +122,7 @@
 
     .sidebar a:hover,
     .sidebar a:focus-visible {
-      color: #000;
+      color: var(--night-ink-000, #000);
       background: var(--paper);
       border-left-color: var(--ink);
       outline: none;
@@ -203,7 +204,7 @@
     .panel {
       padding: 16px;
       border-top: 2px solid var(--ink);
-      background: #fafafa;
+      background: var(--night-surface-fafafa, #fafafa);
     }
 
     .panel-label {
@@ -304,11 +305,11 @@
     }
 
     .gantt-segment + .gantt-segment { border-left: 1px solid var(--ink); }
-    .gantt-segment:nth-child(1) { background: #f1f2f4; }
-    .gantt-segment:nth-child(2) { background: #e4e7eb; }
-    .gantt-segment:nth-child(3) { background: #d7dce2; }
-    .gantt-segment:nth-child(4) { background: #cbd2d9; }
-    .gantt-segment:nth-child(5) { background: #bec8d2; }
+    .gantt-segment:nth-child(1) { background: var(--night-surface-f1f2f4, #f1f2f4); }
+    .gantt-segment:nth-child(2) { background: var(--night-surface-e4e7eb, #e4e7eb); }
+    .gantt-segment:nth-child(3) { background: var(--night-surface-d7dce2, #d7dce2); }
+    .gantt-segment:nth-child(4) { background: var(--night-surface-cbd2d9, #cbd2d9); }
+    .gantt-segment:nth-child(5) { background: var(--night-surface-bec8d2, #bec8d2); }
 
     .gantt-times {
       position: relative;
@@ -357,8 +358,8 @@
     .lrtf-gantt .gantt-bar {
       grid-template-columns: 1fr 1fr 1fr 1fr 4fr 2fr 2fr 1fr 2fr 1fr 2fr 1fr 1fr 1fr;
     }
-    .lrtf-gantt .gantt-segment:nth-child(odd) { background: #f1f2f4; }
-    .lrtf-gantt .gantt-segment:nth-child(even) { background: #e4e7eb; }
+    .lrtf-gantt .gantt-segment:nth-child(odd) { background: var(--night-surface-f1f2f4, #f1f2f4); }
+    .lrtf-gantt .gantt-segment:nth-child(even) { background: var(--night-surface-e4e7eb, #e4e7eb); }
     .lrtf-gantt .gantt-segment:first-child { color: var(--muted); }
     .lrtf-gantt .gantt-times span:nth-child(2) { left: 4.7619%; }
     .lrtf-gantt .gantt-times span:nth-child(3) { left: 9.5238%; }
@@ -406,7 +407,7 @@
       padding: clamp(16px, 3vw, 24px);
       border: 0;
       border-radius: 8px;
-      background: #edf3fa;
+      background: var(--night-surface-edf3fa, #edf3fa);
     }
 
     .practice-question > :first-child { margin-top: 0; }
@@ -414,8 +415,8 @@
     .practice-question .equation,
     .practice-question .note,
     .practice-question .panel,
-    .practice-question .comparison-table th { background: #f8fafd; }
-    .practice-question .comparison-table td { background: #fff; }
+    .practice-question .comparison-table th { background: var(--night-surface-f8fafd, #f8fafd); }
+    .practice-question .comparison-table td { background: var(--night-surface-fff, #fff); }
 
     .derivation {
       display: grid;
@@ -449,8 +450,8 @@
 
     .diagram-frame {
       overflow-x: auto;
-      background: #000;
-      border: 1px solid #222;
+      background: var(--night-surface-000, #000);
+      border: 1px solid var(--night-edge-222, #222);
     }
 
     .diagram svg {
@@ -461,7 +462,7 @@
     }
 
     .state-diagram .diagram-frame {
-      background: #fff;
+      background: var(--night-surface-fff, #fff);
       border: 1px solid var(--line);
     }
 
@@ -515,6 +516,7 @@
       .course-tag { flex: 0 0 auto; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">

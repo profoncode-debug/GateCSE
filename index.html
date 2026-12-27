@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Subject-wise notes for GATE Computer Science and Engineering.">
   <title>GATE CSE Notes — ProFonCoDe</title>
   <style>
     :root {
+      color-scheme: light;
       --bg: #f7f8fa;
       --surface: #ffffff;
       --text: #182230;
@@ -18,7 +20,15 @@
       --success: #067647;
       --success-soft: #ecfdf3;
       --shadow: 0 1px 2px rgb(16 24 40 / 5%);
+      --topbar: rgb(255 255 255 / 94%);
+      --subtle: #667085;
+      --neutral-text: #475467;
+      --neutral-soft: #f2f4f7;
+      --available-border: #abefc6;
+      --focus: rgb(23 92 211 / 24%);
+      --inverse-text: #fff;
     }
+
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -38,7 +48,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgb(255 255 255 / 94%);
+      background: var(--topbar);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
     }
@@ -66,7 +76,7 @@
       width: 32px;
       height: 32px;
       place-items: center;
-      color: #fff;
+      color: var(--inverse-text);
       background: var(--text);
       border-radius: 7px;
       font-size: 13px;
@@ -75,6 +85,8 @@
 
     .credit { margin: 0; color: var(--muted); font-size: 13px; }
     .credit strong { color: var(--text); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 20px; }
 
     main {
       width: min(1120px, calc(100% - 40px));
@@ -163,10 +175,10 @@
       transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
     }
 
-    .subject-card:hover { border-color: #98a2b3; box-shadow: 0 4px 10px rgb(16 24 40 / 8%); transform: translateY(-1px); }
-    .subject-card:focus-visible { outline: 3px solid rgb(23 92 211 / 24%); outline-offset: 2px; }
-    .subject-card.available { border-color: #abefc6; }
-    .subject-number { color: #98a2b3; font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .subject-card:hover { border-color: var(--subtle); box-shadow: 0 4px 10px rgb(16 24 40 / 8%); transform: translateY(-1px); }
+    .subject-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .subject-card.available { border-color: var(--available-border); }
+    .subject-number { color: var(--subtle); font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
 
     .subject-bottom { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
     .subject-name { display: block; max-width: 230px; font-weight: 650; line-height: 1.35; }
@@ -174,8 +186,8 @@
     .status {
       flex: 0 0 auto;
       padding: 3px 8px;
-      color: #475467;
-      background: #f2f4f7;
+      color: var(--neutral-text);
+      background: var(--neutral-soft);
       border-radius: 999px;
       font-size: 11px;
       font-weight: 650;
@@ -218,15 +230,15 @@
     .topic-list li:last-child .topic-row { border-bottom: 0; }
     a.topic-row { text-decoration: none; transition: background 140ms ease; }
     a.topic-row:hover { background: var(--accent-soft); }
-    a.topic-row:focus-visible { position: relative; outline: 3px solid rgb(23 92 211 / 24%); outline-offset: -3px; }
+    a.topic-row:focus-visible { position: relative; outline: 3px solid var(--focus); outline-offset: -3px; }
 
     .topic-icon {
       display: grid;
       width: 34px;
       height: 34px;
       place-items: center;
-      color: #475467;
-      background: #f2f4f7;
+      color: var(--neutral-text);
+      background: var(--neutral-soft);
       border-radius: 7px;
       font-size: 13px;
       font-weight: 700;
@@ -235,7 +247,7 @@
     a.topic-row .topic-icon { color: var(--accent); background: var(--accent-soft); }
     .topic-title { display: block; font-weight: 650; }
     .topic-description { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
-    .topic-state { color: #98a2b3; font-size: 12px; font-weight: 600; }
+    .topic-state { color: var(--subtle); font-size: 12px; font-weight: 600; }
     a.topic-row .topic-state { color: var(--accent); }
 
     .toast {
@@ -245,7 +257,7 @@
       z-index: 30;
       max-width: min(360px, calc(100% - 44px));
       padding: 13px 16px;
-      color: #fff;
+      color: var(--inverse-text);
       background: var(--text);
       border-radius: 8px;
       box-shadow: 0 12px 28px rgb(16 24 40 / 24%);
@@ -295,6 +307,7 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -303,7 +316,13 @@
         <span class="brand-mark">GC</span>
         <span>GATE CSE Notes</span>
       </a>
-      <p class="credit">Curated by <strong>ProFonCoDe</strong></p>
+      <div class="topbar-actions">
+        <p class="credit">Curated by <strong>ProFonCoDe</strong></p>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" title="Switch to night mode">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg>
+          <span>Night mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -445,7 +464,7 @@
           <span class="count">4 notes</span>
         </div>
         <ul class="topic-list">
-          <li><a class="topic-row" href="Computer%20Network/Intro.html"><span class="topic-icon" aria-hidden="true">01</span><span><span class="topic-title">Introduction to Computer Networks</span><span class="topic-description">Empty file &mdash; notes not added yet.</span></span><span class="topic-state">Open file &rarr;</span></a></li>
+          <li><a class="topic-row" href="Computer%20Network/Intro.html"><span class="topic-icon" aria-hidden="true">01</span><span><span class="topic-title">Introduction to Computer Networks</span><span class="topic-description">Notes not added yet.</span></span><span class="topic-state">Open file &rarr;</span></a></li>
           <li><a class="topic-row" href="Computer%20Network/DLL.html"><span class="topic-icon" aria-hidden="true">02</span><span class="topic-title">Data Link Layer</span><span class="topic-state">Open notes &rarr;</span></a></li>
           <li><a class="topic-row" href="Computer%20Network/NL.html"><span class="topic-icon" aria-hidden="true">03</span><span class="topic-title">Network Layer</span><span class="topic-state">Open notes &rarr;</span></a></li>
           <li><a class="topic-row" href="Computer%20Network/tcp_up.html"><span class="topic-icon" aria-hidden="true">04</span><span class="topic-title">Transport Layer (TCP and UDP)</span><span class="topic-state">Open notes &rarr;</span></a></li>

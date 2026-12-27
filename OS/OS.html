@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GATE Operating Systems notes: processes, system calls, CPU scheduling, synchronisation, memory management, and deadlock.">
   <title>Operating Systems Notes</title>
   <style>
     :root {
-      --ink: #111;
-      --muted: #555;
-      --line: #d9dce1;
-      --soft: #f5f6f8;
-      --paper: #fff;
-      --page: #f1f2f4;
+      --ink: var(--night-ink-111, #111);
+      --muted: var(--night-ink-555, #555);
+      --line: var(--night-edge-d9dce1, #d9dce1);
+      --soft: var(--night-surface-f5f6f8, #f5f6f8);
+      --paper: var(--night-surface-fff, #fff);
+      --page: var(--night-surface-f1f2f4, #f1f2f4);
     }
     * { box-sizing: border-box; }
     body {
@@ -34,19 +35,19 @@
       gap: 16px;
       min-height: 58px;
       padding: 10px 24px;
-      color: #fff;
-      background: #111;
-      border-bottom: 1px solid #000;
+      color: var(--night-ink-fff, #fff);
+      background: var(--night-surface-111, #111);
+      border-bottom: 1px solid var(--night-edge-000, #000);
     }
     .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
     .topbar-meta { display: flex; align-items: center; gap: 12px; }
-    .author-credit { color: #bbb; font-size: 12px; }
-    .author-credit strong { color: #fff; }
+    .author-credit { color: var(--night-ink-bbb, #bbb); font-size: 12px; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
     .course-tag {
       padding: 3px 9px;
-      border: 1px solid #666;
+      border: 1px solid var(--night-edge-666, #666);
       border-radius: 999px;
-      color: #ddd;
+      color: var(--night-ink-ddd, #ddd);
       font-size: 12px;
       letter-spacing: 0.08em;
       white-space: nowrap;
@@ -94,6 +95,7 @@
       .index-heading { align-items: center; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">

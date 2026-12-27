@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GATE Digital Logic notes: introduction to combinational circuits.">
   <title>Combinational Circuits Notes</title>
   <style>
-    :root { --ink: #111; --muted: #555; --line: #d9dce1; --paper: #fff; --page: #f1f2f4; }
+    :root { --ink: var(--night-ink-111, #111); --muted: var(--night-ink-555, #555); --line: var(--night-edge-d9dce1, #d9dce1); --paper: var(--night-surface-fff, #fff); --page: var(--night-surface-f1f2f4, #f1f2f4); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; color: var(--ink); background: var(--page); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.68; }
     a { color: inherit; }
-    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: #fff; background: #111; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: var(--night-ink-fff, #fff); background: var(--night-surface-111, #111); }
     .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
     .topbar-meta { display: flex; align-items: center; gap: 12px; }
-    .author-credit { color: #bbb; font-size: 12px; }
-    .author-credit strong { color: #fff; }
-    .course-tag { padding: 3px 9px; border: 1px solid #666; border-radius: 999px; color: #ddd; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .author-credit { color: var(--night-ink-bbb, #bbb); font-size: 12px; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
+    .course-tag { padding: 3px 9px; border: 1px solid var(--night-edge-666, #666); border-radius: 999px; color: var(--night-ink-ddd, #ddd); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
     .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; width: min(1280px, calc(100% - 40px)); margin: 24px auto; }
     .sidebar { position: sticky; top: 74px; align-self: start; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px 14px 12px 0; border-right: 1px solid var(--line); }
     .sidebar-title { margin: 0 0 10px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -52,8 +53,8 @@
     .selection-table caption { margin-bottom: 10px; font-weight: 650; }
     .selection-table th, .selection-table td { padding: 10px 12px; border: 1px solid var(--line); }
     .selection-table th { background: var(--page); }
-    .selection-table td:last-child { color: #175cd3; font-weight: 750; background: #f8fafd; }
-    .output-expression { padding: 18px 20px; border-left: 3px solid #175cd3; background: #edf3fa; border-radius: 0 5px 5px 0; }
+    .selection-table td:last-child { color: var(--night-ink-175cd3, #175cd3); font-weight: 750; background: var(--night-surface-f8fafd, #f8fafd); }
+    .output-expression { padding: 18px 20px; border-left: 3px solid var(--night-edge-175cd3, #175cd3); background: var(--night-surface-edf3fa, #edf3fa); border-radius: 0 5px 5px 0; }
     .output-expression p:last-child { margin-bottom: 0; }
     .equation { font-family: Cambria, "Times New Roman", serif; font-size: 21px; line-height: 1.9; }
     .equation-term { display: inline-block; white-space: nowrap; }
@@ -61,18 +62,18 @@
     h4 { margin: 0 0 12px; font-size: 16px; }
     .property-reference { min-width: 680px; }
     .property-reference th[scope="row"] { text-align: left; }
-    .property-yes, .property-reference td.property-yes { color: #067647; font-weight: 700; }
-    .property-no, .property-reference td.property-no { color: #b42318; font-weight: 700; }
+    .property-yes, .property-reference td.property-yes { color: var(--night-ink-067647, #067647); font-weight: 700; }
+    .property-no, .property-reference td.property-no { color: var(--night-ink-b42318, #b42318); font-weight: 700; }
     .mux-implementation { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 20px; align-items: center; margin: 20px 0; }
     .mux-implementation .circuit-diagram { margin: 0; }
     .circuit-diagram .logic-gate { fill: #f5f6f8; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: #edf3fa; }
+    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: var(--night-surface-edf3fa, #edf3fa); }
     .answer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
-    .answer-options li { padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+    .answer-options li { padding: 12px 14px; background: var(--night-surface-fff, #fff); border: 1px solid var(--line); border-radius: 4px; }
     .practice-question details { padding-top: 14px; border-top: 1px solid var(--line); }
     .practice-question summary { cursor: pointer; font-weight: 700; }
     .practice-question details[open] summary { margin-bottom: 14px; }
-    .practice-question .output-expression { background: #fff; margin-top: 14px; }
+    .practice-question .output-expression { background: var(--night-surface-fff, #fff); margin-top: 14px; }
     @media (max-width: 760px) {
       .topbar { padding: 10px 16px; }
       .author-credit { display: none; }
@@ -85,6 +86,7 @@
       .answer-options { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">

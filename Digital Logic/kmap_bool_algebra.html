@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Short GATE Digital Logic notes on Boolean algebra and Karnaugh maps.">
   <title>Boolean Algebra and K Map Notes</title>
   <style>
-    :root { --ink: #111; --muted: #555; --line: #d9dce1; --paper: #fff; --page: #f1f2f4; }
+    :root { --ink: var(--night-ink-111, #111); --muted: var(--night-ink-555, #555); --line: var(--night-edge-d9dce1, #d9dce1); --paper: var(--night-surface-fff, #fff); --page: var(--night-surface-f1f2f4, #f1f2f4); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; color: var(--ink); background: var(--page); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.68; }
     a { color: inherit; }
-    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: #fff; background: #111; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 10px 24px; color: var(--night-ink-fff, #fff); background: var(--night-surface-111, #111); }
     .brand { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; }
     .topbar-meta { display: flex; align-items: center; gap: 12px; }
-    .author-credit { color: #bbb; font-size: 12px; }
-    .author-credit strong { color: #fff; }
-    .course-tag { padding: 3px 9px; border: 1px solid #666; border-radius: 999px; color: #ddd; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .author-credit { color: var(--night-ink-bbb, #bbb); font-size: 12px; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
+    .course-tag { padding: 3px 9px; border: 1px solid var(--night-edge-666, #666); border-radius: 999px; color: var(--night-ink-ddd, #ddd); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
     .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; width: min(1280px, calc(100% - 40px)); margin: 24px auto; }
     .sidebar { position: sticky; top: 74px; align-self: start; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px 14px 12px 0; border-right: 1px solid var(--line); }
     .sidebar-title { margin: 0 0 10px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -39,16 +40,16 @@
     .subtopic { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 82px; }
     h3 { margin: 0 0 12px; font-size: 18px; }
     .gate-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 18px; }
-    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: #edf3fa; }
+    .practice-question { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border-radius: 8px; background: var(--night-surface-edf3fa, #edf3fa); }
     .practice-question > :first-child { margin-top: 0; }
     .practice-question > :last-child { margin-bottom: 0; }
-    .practice-question .truth-table th { background: #f8fafd; }
-    .practice-question .truth-table td { background: #fff; }
-    .worked-result { margin-top: 16px; padding: 12px 14px; border-left: 3px solid #175cd3; background: #f8fafd; }
+    .practice-question .truth-table th { background: var(--night-surface-f8fafd, #f8fafd); }
+    .practice-question .truth-table td { background: var(--night-surface-fff, #fff); }
+    .worked-result { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--night-edge-175cd3, #175cd3); background: var(--night-surface-f8fafd, #f8fafd); }
     .grouping-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 16px 0; }
     .grouping-example { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; text-align: center; }
     .grouping-example svg { display: block; width: 100%; max-width: 220px; height: auto; margin: auto; }
-    .grouping-example figcaption { color: #b42318; font-weight: 750; }
+    .grouping-example figcaption { color: var(--night-ink-b42318, #b42318); font-weight: 750; }
     .adjacency-figure { margin: 18px 0; }
     .adjacency-figure svg { display: block; width: 100%; max-width: var(--diagram-width, 420px); height: auto; }
     .adjacency-figure figcaption { color: var(--muted); font-size: 13px; }
@@ -83,6 +84,7 @@
       .gate-details { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -2187,10 +2189,10 @@
               <caption>All prime cubes under the slide&rsquo;s counting convention</caption>
               <thead><tr><th scope="col">Group</th><th scope="col">Cells</th><th scope="col">Product term</th><th scope="col">Why prime?</th></tr></thead>
               <tbody>
-                <tr><td><span style="color: #175cd3">P1</span></td><td>{0}</td><td>A&prime;B&prime;C&prime;D&prime;</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #c11574">P2</span></td><td>{12, 13}</td><td>ABC&prime;</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #087e8b">P3</span></td><td>{13, 15}</td><td>ABD</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #b54708">P4</span></td><td>{3, 7, 11, 15}</td><td>CD</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-175cd3, #175cd3)">P1</span></td><td>{0}</td><td>A&prime;B&prime;C&prime;D&prime;</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-c11574, #c11574)">P2</span></td><td>{12, 13}</td><td>ABC&prime;</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-087e8b, #087e8b)">P3</span></td><td>{13, 15}</td><td>ABD</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-b54708, #b54708)">P4</span></td><td>{3, 7, 11, 15}</td><td>CD</td><td>Cannot expand without including a 0</td></tr>
               </tbody>
             </table>
           </div>
@@ -2216,12 +2218,12 @@
               <caption>All prime cubes under the slide&rsquo;s counting convention</caption>
               <thead><tr><th scope="col">Group</th><th scope="col">Cells</th><th scope="col">Product term</th><th scope="col">Why prime?</th></tr></thead>
               <tbody>
-                <tr><td><span style="color: #175cd3">P1</span></td><td>{0, 1}</td><td>a&prime;b&prime;</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #c11574">P2</span></td><td>{0, 2}</td><td>a&prime;c&prime;</td><td>Cannot expand without including a 0; X-only cube</td></tr>
-                <tr><td><span style="color: #087e8b">P3</span></td><td>{1, 5}</td><td>b&prime;c</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #b54708">P4</span></td><td>{2, 6}</td><td>bc&prime;</td><td>Cannot expand without including a 0; X-only cube</td></tr>
-                <tr><td><span style="color: #6938bf">P5</span></td><td>{5, 7}</td><td>ac</td><td>Cannot expand without including a 0</td></tr>
-                <tr><td><span style="color: #067647">P6</span></td><td>{6, 7}</td><td>ab</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-175cd3, #175cd3)">P1</span></td><td>{0, 1}</td><td>a&prime;b&prime;</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-c11574, #c11574)">P2</span></td><td>{0, 2}</td><td>a&prime;c&prime;</td><td>Cannot expand without including a 0; X-only cube</td></tr>
+                <tr><td><span style="color: var(--night-ink-087e8b, #087e8b)">P3</span></td><td>{1, 5}</td><td>b&prime;c</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-b54708, #b54708)">P4</span></td><td>{2, 6}</td><td>bc&prime;</td><td>Cannot expand without including a 0; X-only cube</td></tr>
+                <tr><td><span style="color: var(--night-ink-6938bf, #6938bf)">P5</span></td><td>{5, 7}</td><td>ac</td><td>Cannot expand without including a 0</td></tr>
+                <tr><td><span style="color: var(--night-ink-067647, #067647)">P6</span></td><td>{6, 7}</td><td>ab</td><td>Cannot expand without including a 0</td></tr>
               </tbody>
             </table>
           </div>
@@ -2302,11 +2304,11 @@
             <caption>PI chart: identify uniquely covered required 1s</caption>
             <thead><tr><th scope="col">PI</th><th scope="col">Cells</th><th scope="col">Unique 1s</th><th scope="col">EPI?</th></tr></thead>
             <tbody>
-              <tr><td><span style="color: #175cd3">y&prime;z&prime;</span></td><td>0, 4, 8, 12</td><td>0, 8, 12</td><td>Yes</td></tr>
-              <tr><td><span style="color: #c11574">xyz</span></td><td>7, 15</td><td>None</td><td>No</td></tr>
-              <tr><td><span style="color: #087e8b">w&prime;xz</span></td><td>5, 7</td><td>None</td><td>No</td></tr>
-              <tr><td><span style="color: #b54708">w&prime;xy&prime;</span></td><td>4, 5</td><td>None</td><td>No</td></tr>
-              <tr><td><span style="color: #6938bf">wyz</span></td><td>11, 15</td><td>11</td><td>Yes</td></tr>
+              <tr><td><span style="color: var(--night-ink-175cd3, #175cd3)">y&prime;z&prime;</span></td><td>0, 4, 8, 12</td><td>0, 8, 12</td><td>Yes</td></tr>
+              <tr><td><span style="color: var(--night-ink-c11574, #c11574)">xyz</span></td><td>7, 15</td><td>None</td><td>No</td></tr>
+              <tr><td><span style="color: var(--night-ink-087e8b, #087e8b)">w&prime;xz</span></td><td>5, 7</td><td>None</td><td>No</td></tr>
+              <tr><td><span style="color: var(--night-ink-b54708, #b54708)">w&prime;xy&prime;</span></td><td>4, 5</td><td>None</td><td>No</td></tr>
+              <tr><td><span style="color: var(--night-ink-6938bf, #6938bf)">wyz</span></td><td>11, 15</td><td>11</td><td>Yes</td></tr>
             </tbody>
           </table>
           <p><strong>5 PIs; 2 EPIs:</strong> y&prime;z&prime; (uniquely covers 0, 8, and 12) and wyz (uniquely covers 11).</p>

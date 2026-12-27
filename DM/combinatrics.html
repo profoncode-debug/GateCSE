@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../assets/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Concise revision notes for combinatorics.">
   <title>Combinatorics Notes</title>
   <style>
     :root {
-      --ink: #111;
-      --muted: #555;
-      --line: #d9dce1;
-      --soft: #f5f6f8;
-      --paper: #fff;
-      --page: #f1f2f4;
+      --ink: var(--night-ink-111, #111);
+      --muted: var(--night-ink-555, #555);
+      --line: var(--night-edge-d9dce1, #d9dce1);
+      --soft: var(--night-surface-f5f6f8, #f5f6f8);
+      --paper: var(--night-surface-fff, #fff);
+      --page: var(--night-surface-f1f2f4, #f1f2f4);
     }
 
     * { box-sizing: border-box; }
@@ -38,9 +39,9 @@
       justify-content: space-between;
       min-height: 58px;
       padding: 0 24px;
-      color: #fff;
-      background: #111;
-      border-bottom: 1px solid #000;
+      color: var(--night-ink-fff, #fff);
+      background: var(--night-surface-111, #111);
+      border-bottom: 1px solid var(--night-edge-000, #000);
     }
 
     .brand {
@@ -56,17 +57,17 @@
     }
 
     .author-credit {
-      color: #bbb;
+      color: var(--night-ink-bbb, #bbb);
       font-size: 12px;
     }
 
-    .author-credit strong { color: #fff; }
+    .author-credit strong { color: var(--night-ink-fff, #fff); }
 
     .course-tag {
       padding: 3px 9px;
-      border: 1px solid #666;
+      border: 1px solid var(--night-edge-666, #666);
       border-radius: 999px;
-      color: #ddd;
+      color: var(--night-ink-ddd, #ddd);
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -89,7 +90,7 @@
       overflow-y: scroll;
       overscroll-behavior-y: contain;
       scrollbar-gutter: stable;
-      scrollbar-color: #9a9a9a transparent;
+      scrollbar-color: var(--night-edge-9a9a9a, #9a9a9a) transparent;
       scrollbar-width: auto;
       padding: 4px 14px 12px 0;
       border-right: 1px solid var(--line);
@@ -97,7 +98,7 @@
 
     .sidebar::-webkit-scrollbar { width: 10px; }
     .sidebar::-webkit-scrollbar-thumb {
-      background: #aaa;
+      background: var(--night-surface-aaa, #aaa);
       border: 2px solid var(--page);
       border-radius: 999px;
     }
@@ -120,7 +121,7 @@
       display: block;
       padding: 8px 10px;
       border-left: 3px solid transparent;
-      color: #333;
+      color: var(--night-ink-333, #333);
       font-size: 13.5px;
       font-weight: 650;
       line-height: 1.4;
@@ -129,7 +130,7 @@
 
     .sidebar a:hover,
     .sidebar a:focus-visible {
-      color: #000;
+      color: var(--night-ink-000, #000);
       background: var(--paper);
       border-left-color: var(--ink);
       outline: none;
@@ -210,7 +211,7 @@
       padding: 16px;
       border: 0;
       border-top: 2px solid var(--ink);
-      background: #fafafa;
+      background: var(--night-surface-fafafa, #fafafa);
     }
 
     .panel-label {
@@ -282,7 +283,7 @@
     .result {
       flex: 0 0 auto;
       padding: 7px 12px;
-      color: #fff;
+      color: var(--night-ink-fff, #fff);
       background: var(--ink);
       border: 0;
       font: 700 16px/1.2 "Cambria Math", Cambria, serif;
@@ -385,7 +386,7 @@
     .solution-answer {
       min-width: 122px;
       padding: 7px 10px;
-      color: #fff;
+      color: var(--night-ink-fff, #fff);
       background: var(--ink);
       border: 0;
       border-radius: 3px;
@@ -487,6 +488,7 @@
       .memory-rule { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
   <header class="topbar">
